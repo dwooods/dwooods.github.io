@@ -91,6 +91,10 @@ The worst one was video. Whenever I watched a show on the wall through Connect, 
 
 The same day had one more trap. Plex was choppy on the wall, so I set it to 720p, and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser decodes it in software, and at 720p it's right at the limit. It settled at 480p, which is fine for a kitchen screen. One good session wasn't proof.
 
+Not everything got a cause. On 1 December the wall went white: the browser's page had died and the browser kept showing a blank one in its place. Claude ruled out memory, a runaway script and the graphics chip, then proposed a leak in the screen service. I tested that on the Pi: twenty cycles, and the count barely moved. The cause is still unknown. What's on the wall instead is a watchdog that restarts the browser when the page goes quiet for two minutes.
+
+There are four watchdogs now, for the browser and for three kinds of Wi-Fi trouble. None of them has found a root cause. They restart things; they don't explain anything. The one built for slow Wi-Fi has never had to act, and the slowdowns stopped after we rolled back a Wi-Fi firmware update on 9 December. That might be the fix. A week of quiet would make me believe it.
+
 **NEED (optional):** what the family actually saw when the wall froze or went white. If there's a good moment here, this section gets it.
 
 ### Nest's seven-day trap
