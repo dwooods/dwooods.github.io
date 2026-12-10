@@ -541,7 +541,7 @@ a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
 }
 
 .mantel-tiles.mantel-tiles-steps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   counter-reset: mstep;
 
   .mantel-tile { position: relative; padding-top: 2.6rem; counter-increment: mstep; }
