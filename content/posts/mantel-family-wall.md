@@ -136,7 +136,7 @@ Even the cautious calls paid off where I could see them. Every change to the cal
 
 ## What's next
 
-Nothing is planned right now. Maybe more apps, once this is out and I've lived with it a while longer.
+Next is a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects, so I'm buying a 4 GB Pi 5 and running it from a microSD card instead of the SSD. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust. After that, maybe more apps, once this is out and I've lived with it a while longer.
 
 ## Try it yourself
 
