@@ -34,14 +34,14 @@ How we use it|#how-our-family-uses-it
 
 {{< head id="plan-the-week" eyebrow="Plan the week" title="The family's week, sorted" >}}
 
-{{< feature id="calendar" label="Calendar" title="The whole week at a glance" clip="6-week-to-month-person" status="works" how="Events live in Skylight. Mantel shows a preview, writes the event to Skylight, reads it back, and Skylight syncs it on to Google Calendar." >}}
+{{< feature id="calendar" label="Calendar" title="Seeing who's where this week" clip="6-week-to-month-person" status="works" how="Events live in Skylight. Mantel shows a preview, writes the event to Skylight, reads it back, and Skylight syncs it on to Google Calendar." >}}
 - Week and Month views, each event in its person's colour
 - Tap a person to see only their events
 - Tap a day for its day sheet
 - Add an event with repeats, and see exactly what will save before it does
 {{< /feature >}}
 
-{{< feature id="meals" label="Meals" title="Dinner is never a question" clip="1-week-with-dinner" status="works" flip="true" how="Meals come from Skylight, the same way as events, and every meal change gets the same preview." >}}
+{{< feature id="meals" label="Meals" title="Ending \"what's for dinner?\"" clip="1-week-with-dinner" status="works" flip="true" how="Meals come from Skylight, the same way as events, and every meal change gets the same preview." >}}
 - Two weeks of meals, by kind
 - Dinner always shows on the calendar, every day
 - A recipe link opens the real recipe page right on the wall
@@ -49,7 +49,7 @@ How we use it|#how-our-family-uses-it
 - Start a kitchen timer straight from a meal
 {{< /feature >}}
 
-{{< feature id="kitchen-timers" label="Kitchen timers" title="Timers that never get buried" clip="4-timer-from-meal" status="works" how="Timers run on the wall itself, so they keep counting over a recipe, the slideshow or an app." >}}
+{{< feature id="kitchen-timers" label="Kitchen timers" title="Juggling three pots at once" clip="4-timer-from-meal" status="works" how="Timers run on the wall itself, so they keep counting over a recipe, the slideshow or an app." >}}
 - Up to three at once
 - Start one from a Timer tile or from a meal
 - The card floats over everything; drag it anywhere
@@ -58,13 +58,13 @@ How we use it|#how-our-family-uses-it
 
 {{< head id="stay-in-touch" eyebrow="Stay in touch" title="Reach the wall from anywhere" >}}
 
-{{< feature id="notes-from-texts" label="Notes from texts" title="Text the wall" clip="5-text-note-drops" status="works" flip="true" how="Google Voice forwards the text to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. About 30 seconds from send to wall." >}}
+{{< feature id="notes-from-texts" label="Notes from texts" title="Texting the kitchen from anywhere" clip="5-text-note-drops" status="works" flip="true" how="Google Voice forwards the text to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. About 30 seconds from send to wall." >}}
 - Anyone on the family list texts the wall's number
 - The words drop onto today as a sticky note, in a handwriting font
 - Tap the x to dismiss it
 {{< /feature >}}
 
-{{< feature id="the-phone-app" label="The phone app" title="The wall, in your pocket" clip="3a-phone-add-event" shape="phone" status="works" status2="the amber \"Having trouble\" warning" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
+{{< feature id="the-phone-app" label="The phone app" title="Taking the wall with us" clip="3a-phone-add-event" shape="phone" status="works" status2="the amber \"Having trouble\" warning" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
 - Calendar, Meals and House on any phone, no app store
 - Add an event or a meal, with the same preview as the wall
 - Choose who can text the wall
@@ -75,21 +75,21 @@ How we use it|#how-our-family-uses-it
 
 {{< head id="enjoy-it" eyebrow="Enjoy it" title="More than a calendar" >}}
 
-{{< feature id="photos-and-the-slideshow" label="Photos" title="Your photos, on the wall, not in someone's cloud" clip="2-slideshow" status="works" flip="true" how="Photos arrive from a phone or USB stick, or from a Synology NAS folder every hour. The Pi resizes them and strips location data, and they keep showing even offline." >}}
+{{< feature id="photos-and-the-slideshow" label="Photos" title="Reliving our favorite moments" clip="2-slideshow" status="works" flip="true" how="Photos arrive from a phone or USB stick, or from a Synology NAS folder every hour. The Pi resizes them and strips location data, and they keep showing even offline." >}}
 - A slideshow when nobody is looking at the calendar
 - The clock, weather, next events and dinner stay in the corner
 - Add photos from a phone by QR code, or from a USB stick
 - The screen sleeps at night and wakes on touch
 {{< /feature >}}
 
-{{< feature id="apps-and-music" label="Apps and music" title="Shows and music while you cook" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the wall; video closes when you leave it." >}}
+{{< feature id="apps-and-music" label="Apps and music" title="Turning up the kitchen" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the wall; video closes when you leave it." >}}
 - Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles
 - Music keeps playing behind the calendar and the slideshow
 - Music or a show in the kitchen while you cook
 - Plex plays at 480p
 {{< /feature >}}
 
-{{< feature id="holiday-themes" label="Holiday themes" title="Every holiday, on every screen" clip="9a-holiday-christmas" status="works" flip="true" how="Themes follow the date, so the wall changes on its own." >}}
+{{< feature id="holiday-themes" label="Holiday themes" title="Decorating for every holiday" clip="9a-holiday-christmas" status="works" flip="true" how="Themes follow the date, so the wall changes on its own." >}}
 - Scenes, a tint and a drawn border for eight holidays
 - Emoji in the side rail, and seasonal art in between
 - In December, a tree always sits in the calendar's corner
@@ -97,19 +97,19 @@ How we use it|#how-our-family-uses-it
 
 {{< head id="run-the-house" eyebrow="Run the house" title="The house, one tap away" >}}
 
-{{< feature id="weather" label="Weather" title="Know what to wear before you leave" img="/images/mantel/still-weather.jpg" alt="The weather screen: today, the next hours, seven days and what to wear" status="works" how="The Pi reads Open-Meteo and the National Weather Service directly, with no sign-in." >}}
+{{< feature id="weather" label="Weather" title="Grabbing the right jacket" img="/images/mantel/still-weather.jpg" alt="The weather screen: today, the next hours, seven days and what to wear" status="works" how="The Pi reads Open-Meteo and the National Weather Service directly, with no sign-in." >}}
 - Today, the next hours and seven days
 - Weather alerts
 - What to wear and take, from fixed rules rather than AI
 {{< /feature >}}
 
-{{< feature id="house" label="House" title="Thermostats and lights, one tap" clip="7-thermostat-tap" status="works" flip="true" how="One tap goes straight to Nest or Smart Life through Mantel's cloud worker. No preview, because these aren't calendar changes." >}}
+{{< feature id="house" label="House" title="Dimming the lights without getting up" clip="7-thermostat-tap" status="works" flip="true" how="One tap goes straight to Nest or Smart Life through Mantel's cloud worker. No preview, because these aren't calendar changes." >}}
 - Nest thermostats: heat, cool and the set point
 - Smart Life lights and plugs, on or off
 - The same controls on the wall and the phone
 {{< /feature >}}
 
-{{< feature id="settings" label="Settings" title="Make it yours" img="/images/mantel/still-settings-display.jpg" alt="Settings, Display tab: switches for each section and the sleep hours" status="works" how="Four tabs: Display, Calendar, Meals and General." >}}
+{{< feature id="settings" label="Settings" title="Making it ours" img="/images/mantel/still-settings-display.jpg" alt="Settings, Display tab: switches for each section and the sleep hours" status="works" how="Four tabs: Display, Calendar, Meals and General." >}}
 - Turn off what your household doesn't use: Meals, Weather, Photos, House or Apps
 - Set sleep hours, and when the calendar shows instead of the slideshow
 - Change Wi-Fi from the wall
