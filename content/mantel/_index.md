@@ -6,16 +6,12 @@ tagline: "The kitchen screen that runs our family: who's where, what's for dinne
 description: "A family wall calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
 type: mantel
-draft: true
+draft: false
 date: 2026-12-10
 toc: false
 outputs: ["HTML"]
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
-
-{{< placeholder "Hero photo: the wall on its 3D-printed cradle. Waiting on the new cradle." >}}
-
-<p class="mantel-caption">A Raspberry Pi 5 and a 15.6 inch touchscreen, on a cradle I printed.</p>
 
 {{< head id="see-it-working" eyebrow="In action" title="Watch our wall at work" >}}
 

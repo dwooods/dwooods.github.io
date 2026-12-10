@@ -3,7 +3,7 @@ title: "Hardware and setup"
 description: "The parts, the printed cradle, the wiring and the accounts it took."
 weight: 4
 type: mantel
-draft: true
+draft: false
 date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
@@ -67,8 +67,6 @@ Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holida
 {{< status designed >}} **The Pi case.** Designed 8 Dec in PLA+, not printed or tested yet. It attaches to the back of the cradle. A closed box about 130 x 130 x 53 mm with a four-screw lid. It slides onto a dovetail rail on the stand's stem and lifts off upward, and holds the Pi (with its cooler and M.2 board), the converter and the splitter, with the cables exiting downward.
 
 Any VESA 75 mount works until the print files are published.
-
-{{< placeholder "Coming with the new cradle: print file links (public repo, Printables or Thingiverse), a photo of the cradle from the front, and the Pi case on its rail." >}}
 
 {{< head id="power-and-wiring" eyebrow="Step 4" title="Power and wiring" >}}
 
