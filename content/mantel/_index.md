@@ -30,15 +30,15 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< head id="what-it-does" eyebrow="Features" title="One wall, nine jobs" sub="Tap any tile for the details." >}}
 
 {{< tiles >}}
-{{< tile label="Calendar and meals" title="Seeing who's where" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Week and month, add with a preview, dinner always shows.{{< /tile >}}
-{{< tile label="Photos" title="Reliving our favorite moments" img="/images/mantel/tile-photos.jpg" href="/mantel/features/#photos-and-the-slideshow" >}}A slideshow when nobody is looking at the calendar.{{< /tile >}}
-{{< tile label="Notes by text" title="Texting the kitchen" img="/images/mantel/tile-notes.jpg" href="/mantel/features/#notes-from-texts" >}}Text a number; it drops onto today as a sticky note.{{< /tile >}}
-{{< tile label="Kitchen timers" title="Juggling three pots" img="/images/mantel/tile-timers.jpg" href="/mantel/features/#kitchen-timers" >}}Up to three, on top of everything, started from a meal.{{< /tile >}}
-{{< tile label="Weather" title="Grabbing the right jacket" img="/images/mantel/tile-weather.jpg" href="/mantel/features/#weather" >}}Today, the week, alerts, what to wear.{{< /tile >}}
-{{< tile label="House" title="Dimming the lights from the couch" img="/images/mantel/tile-house.jpg" href="/mantel/features/#house" >}}Thermostats and lights, one tap.{{< /tile >}}
-{{< tile label="Apps and music" title="Dancing while we cook" img="/images/mantel/tile-apps.jpg" href="/mantel/features/#apps-and-music" >}}Plex, Prime Video, YouTube; music plays on behind the calendar.{{< /tile >}}
-{{< tile label="Holiday themes" title="Decorating for every holiday" img="/images/mantel/tile-holiday.jpg" href="/mantel/features/#holiday-themes" >}}Scenes and borders on every screen, by date.{{< /tile >}}
-{{< tile label="Phone app" title="Taking the wall with us" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Calendar, meals and the house from any phone. No app store: sign in and add.{{< /tile >}}
+{{< tile label="Calendar and meals" title="Seeing who's where" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Everyone's week and every dinner in one glance. Add something and see it before it saves.{{< /tile >}}
+{{< tile label="Photos" title="Reliving our favorite moments" img="/images/mantel/tile-photos.jpg" href="/mantel/features/#photos-and-the-slideshow" >}}When the calendar goes quiet, the family photos take over the wall.{{< /tile >}}
+{{< tile label="Notes by text" title="Texting the kitchen" img="/images/mantel/tile-notes.jpg" href="/mantel/features/#notes-from-texts" >}}Send a text and it lands on today as a sticky note.{{< /tile >}}
+{{< tile label="Kitchen timers" title="Juggling three pots" img="/images/mantel/tile-timers.jpg" href="/mantel/features/#kitchen-timers" >}}Up to three at once, floating over everything. Start one right from dinner.{{< /tile >}}
+{{< tile label="Weather" title="Grabbing the right jacket" img="/images/mantel/tile-weather.jpg" href="/mantel/features/#weather" >}}The forecast, any alerts, and whether you'll need a jacket.{{< /tile >}}
+{{< tile label="House" title="Dimming the lights from the couch" img="/images/mantel/tile-house.jpg" href="/mantel/features/#house" >}}Turn up the heat or switch off the lights with one tap.{{< /tile >}}
+{{< tile label="Apps and music" title="Dancing while we cook" img="/images/mantel/tile-apps.jpg" href="/mantel/features/#apps-and-music" >}}Spotify, Pandora, Plex or Prime Video while dinner cooks. The music keeps going behind the calendar.{{< /tile >}}
+{{< tile label="Holiday themes" title="Decorating for every holiday" img="/images/mantel/tile-holiday.jpg" href="/mantel/features/#holiday-themes" >}}The wall dresses up for the holidays all on its own.{{< /tile >}}
+{{< tile label="Phone app" title="Taking the wall with us" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Add events and meals from anywhere. No app store, just sign in.{{< /tile >}}
 {{< /tiles >}}
 
 {{< admonition type="note" title="Good to know" open=true >}}
