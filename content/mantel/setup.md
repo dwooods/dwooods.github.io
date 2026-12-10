@@ -10,7 +10,6 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 
 What it takes to build one. Read the checklist before buying anything. Every step, account and command is in the full setup guide.
 
-<!-- Placeholder URL: docs/setup.md is being written in dwooods/mantel; confirm the final link before publishing. -->
 <p class="mantel-cta-row"><a class="mantel-btn mantel-btn-primary" href="https://github.com/dwooods/mantel/blob/main/docs/setup.md"><i class="fa-brands fa-github" aria-hidden="true"></i> Full setup guide</a></p>
 
 ## Before you start: a reality check
