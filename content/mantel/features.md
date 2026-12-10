@@ -5,7 +5,7 @@ hero: true
 wide: true
 toc: false
 heroTitle: "Everything the family needs, on one wall"
-tagline: "The week, dinner, photos, notes, timers, weather, the house and your shows and music, on a touchscreen in the kitchen and on every phone in the family. Every clip here is from Mantel's demo mode, with a made-up family."
+tagline: "The week, dinner, photos, notes, timers, weather, the house and your shows and music, on a touchscreen made for the kitchen, and on every phone in the family. Every clip here is from Mantel's demo mode, with a made-up family."
 description: "What Mantel shows on the wall and the phone, how each feature works, and how a family uses it day to day."
 weight: 2
 type: mantel

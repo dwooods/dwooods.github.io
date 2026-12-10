@@ -8,7 +8,7 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on a real wall. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
+Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
 
 ## Timeline
 
@@ -31,7 +31,8 @@ Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy script
 
 ## What's next
 
-Eventually, once Pi prices come down: a 4 GB Pi 5 running Mantel from a microSD card, so the 8 GB Pi 5 is free for other projects. That will also test two things the FAQ marks as untried: whether [a Pi 5 with less memory](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) is enough, and whether [a microSD card](/mantel/faq/#what-hardware-does-it-need) works.
+- Finish the cradle and the Pi case, then hang the screen in the kitchen.
+- Eventually, once Pi prices come down: a 4 GB Pi 5 running Mantel from a microSD card, so the 8 GB Pi 5 is free for other projects. That will also test two things the FAQ marks as untried: whether [a Pi 5 with less memory](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) is enough, and whether [a microSD card](/mantel/faq/#what-hardware-does-it-need) works.
 
 ## Lessons worth borrowing
 
