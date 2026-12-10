@@ -57,7 +57,7 @@ Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy script
 - Dinner is never hidden on the calendar.
 - Texts became loose sticky notes; I redesigned them four times in one morning.
 - Thermostats and lights direct, not through Home Assistant. No lists, chores or night dimming.
-- No polling the doorbell. Ring's alerts never arrived through the library, even with its push receiver fixed, and Claude proposed polling Ring for rings instead. I said no and went to the ring.com website myself: a browser signed in there still gets the alerts, so the wall listens to a hidden ring.com window.
+- No polling the doorbell. Ring's alerts never arrived through the library, even with its push receiver fixed, and Claude proposed polling Ring for rings instead. I said no. Searching ring.com, I found its Notification Preferences and, inside, Web Push Notifications: alerts sent to a browser, switched on per device, Ring on and Motion off. Mantel already runs in Chromium, so the browser's own notifications were the natural way in: the wall listens to a hidden ring.com window.
 
 ## Problems worth telling
 

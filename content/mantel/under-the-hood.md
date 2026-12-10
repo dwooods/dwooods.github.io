@@ -234,7 +234,8 @@ Ring has no public API for this. The working path is the one ring.com's own webs
 **Why the odd route:** Mantel uses the open-source [ring-client-api](https://github.com/dgreif/ring) library (pinned
 to 14.3.0) for the Ring sign-in and live view. For alerts, though, the library registers as if it were an Android
 phone, and Ring stopped sending to that. We tested it on 6 and 7 Dec, even with its push receiver fixed. A real browser
-signed in to ring.com still gets them. So the Pi keeps a hidden Chromium window on ring.com with alerts on. Chromium
+signed in to ring.com still gets them. So the Pi keeps a hidden Chromium window signed in to ring.com, with Web Push Notifications turned on
+(Control Center > Notification Preferences > Web Push Notifications), Ring on and Motion off for the doorbell. Chromium
 hands each alert to the desktop's notification service over D-Bus, and the doorbell service counts only ring.com's
 "Ding Alert", never motion. Polling Ring for rings was rejected.
 
