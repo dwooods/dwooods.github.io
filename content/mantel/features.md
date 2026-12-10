@@ -1,6 +1,12 @@
 ---
 title: "Features"
-description: "What Mantel shows on the wall and the phone, and how our family uses it."
+kicker: "Mantel features"
+hero: true
+wide: true
+toc: false
+heroTitle: "Everything the family needs, on one wall"
+tagline: "The week, dinner, photos, notes, timers, weather, the house and movie night, on a touchscreen in the kitchen and on every phone in the family. Every clip here is from Mantel's demo mode, with a made-up family."
+description: "What Mantel shows on the wall and the phone, how each feature works, and how our family uses it."
 weight: 2
 type: mantel
 draft: true
@@ -8,114 +14,114 @@ date: 2026-12-10
 images: ["/images/mantel/6-week-to-month-person-poster.jpg"]
 ---
 
-Everything on the wall, then the phone app, then how our family actually uses it. Every clip and screenshot here comes from Mantel's demo mode, with a made-up family, so no real calendars or photos show.
+{{< chips >}}
+Plan the week|#plan-the-week
+Stay in touch|#stay-in-touch
+Enjoy it|#enjoy-it
+Run the house|#run-the-house
+How we use it|#how-our-family-uses-it
+{{< /chips >}}
 
-## Calendar
+{{< head id="why-mantel" eyebrow="Why Mantel" title="Built for one family. Better for it." >}}
 
-{{< status works >}}
+{{< tiles values >}}
+{{< tile title="No subscription" icon="fa-solid fa-wallet" >}}Close to $0 a month on free tiers. The one fixed cost is a domain, about $10 a year.{{< /tile >}}
+{{< tile title="Your photos stay home" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
+{{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and movie night share one wall.{{< /tile >}}
+{{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with an emailed code, then a passkey.{{< /tile >}}
+{{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
+{{< /tiles >}}
 
-Week and Month views, each event in its person's colour, a row of people to show one person at a time, a day sheet, and adding an event with a preview before it saves.
+{{< head id="plan-the-week" eyebrow="Plan the week" title="The family's week, sorted" >}}
 
-{{< clip src="6-week-to-month-person" caption="Week to Month, then one person." >}}
+{{< feature id="calendar" label="Calendar" title="The whole week at a glance" clip="6-week-to-month-person" status="works" how="Events live in Skylight. Mantel shows a preview, writes the event to Skylight, reads it back, and Skylight syncs it on to Google Calendar." >}}
+- Week and Month views, each event in its person's colour
+- Tap a person to see only their events
+- Tap a day for its day sheet
+- Add an event with repeats, and see exactly what will save before it does
+{{< /feature >}}
 
-## Meals
+{{< feature id="meals" label="Meals" title="Dinner is never a question" clip="1-week-with-dinner" status="works" flip="true" how="Meals come from Skylight, the same way as events, and every meal change gets the same preview." >}}
+- Two weeks of meals, by kind
+- Dinner always shows on the calendar, every day
+- A recipe link opens the real recipe page right on the wall
+- Start a kitchen timer straight from a meal
+{{< /feature >}}
 
-{{< status works >}}
+{{< feature id="kitchen-timers" label="Kitchen timers" title="Timers that never get buried" clip="4-timer-from-meal" status="works" how="Timers run on the wall itself, so they keep counting over a recipe, the slideshow or an app." >}}
+- Up to three at once
+- Start one from a Timer tile or from a meal
+- The card floats over everything; drag it anywhere
+- When time is up it wakes the wall and beeps through the monitor
+{{< /feature >}}
 
-Two weeks of meals by kind. Dinner always shows on the calendar. A recipe link opens the real page over the wall.
+{{< head id="stay-in-touch" eyebrow="Stay in touch" title="Reach the wall from anywhere" >}}
 
-{{< clip src="1-week-with-dinner" caption="Dinner closes every day on the week." >}}
+{{< feature id="notes-from-texts" label="Notes from texts" title="Text the wall" clip="5-text-note-drops" status="works" flip="true" how="Google Voice forwards the text to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. About 30 seconds from send to wall." >}}
+- Anyone on the family list texts the wall's number
+- The words drop onto today as a sticky note, in a handwriting font
+- Tap the x to dismiss it
+{{< /feature >}}
 
-## Kitchen timers
-
-{{< status works >}}
-
-Up to three at once, from a Timer tile or straight from a meal. The card floats over everything, even a recipe, and when time is up it wakes the wall and beeps through the monitor.
-
-{{< clip src="4-timer-from-meal" caption="A timer from a meal; the minute is cut." >}}
-
-## Weather
-
-{{< status works >}}
-
-Today, the next hours, seven days, alerts, and what to wear and take, from fixed rules rather than AI.
-
-![The weather screen: today, the next hours, seven days and what to wear](/images/mantel/still-weather.jpg)
-
-## Photos and the slideshow
-
-{{< status works >}}
-
-A slideshow with the clock, weather, next events and dinner in the corner. Add photos from a phone by QR code or from a USB stick. The screen sleeps at night and wakes on touch.
-
-![The Photos screen: thumbnails grouped by day](/images/mantel/still-photos.jpg)
-
-{{< clip src="2-slideshow" caption="Photos, then the slideshow." >}}
-
-## Notes from texts
-
-{{< status works >}}
-
-A family member texts the wall's number and the words drop onto today as a sticky note, in a handwriting font. Tap the x to dismiss it.
-
-{{< clip src="5-text-note-drops" caption="A text drops onto today." >}}
-
-## House
-
-{{< status works >}}
-
-Nest thermostats and Smart Life lights and plugs, one tap.
-
-{{< clip src="7-thermostat-tap" caption="A thermostat and a light, made-up device names." >}}
-
-![The House screen: two thermostats and three lights and plugs, made-up names](/images/mantel/still-house.jpg)
-
-## Apps and music
-
-{{< status works >}}
-
-Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles, each in a window limited to that app. Music keeps playing behind the calendar and slideshow; video closes when you leave it. Plex plays at 480p.
-
-{{< clip src="8-music-behind-calendar" caption="Music keeps playing behind the calendar." >}}
-
-## Holiday themes
-
-{{< status works >}}
-
-Emoji in the side rail, a tint, a drawn border and scenes for eight holidays on every screen, with seasonal art in between. In December a tree always sits in the calendar's corner.
-
-{{< clip src="9a-holiday-christmas" caption="25 December." >}}
-
-## Settings
-
-{{< status works >}}
-
-Four tabs: Display, Calendar, Meals and General. Display turns off what your household does not use (Meals, Weather, Photos, House or Apps) and holds Sleep, including the times the calendar shows instead of the slideshow. Wi-Fi is set under General.
-
-![Settings, Display tab: switches for each section and the sleep hours](/images/mantel/still-settings-display.jpg)
-
-## The phone app
-
-{{< status works >}} {{< status unproven "the amber \"Having trouble\" warning" >}}
-
-A family website, no app store: Calendar, Meals, House, who can text the wall, and a Manage page whose tiles show whether the wall itself is healthy, not just the services behind it. Family sign in with an emailed code, then a passkey.
-
-{{< clip src="3a-phone-add-event" caption="Adding an event on a phone, with the preview." >}}
+{{< feature id="the-phone-app" label="The phone app" title="The wall, in your pocket" clip="3a-phone-add-event" shape="phone" status="works" status2="the amber \"Having trouble\" warning" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
+- Calendar, Meals and House on any phone, no app store
+- Add an event or a meal, with the same preview as the wall
+- Choose who can text the wall
+- A Manage page shows whether the wall itself is healthy
+{{< /feature >}}
 
 <div class="mantel-phones"><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure></div>
 
-## How our family uses it
+{{< head id="enjoy-it" eyebrow="Enjoy it" title="More than a calendar" >}}
 
-The six things we do most, step by step.
+{{< feature id="photos-and-the-slideshow" label="Photos" title="Your photos, on the wall, not in someone's cloud" clip="2-slideshow" status="works" flip="true" how="Photos arrive from a phone or USB stick, or from a Synology NAS folder every hour. The Pi resizes them and strips location data, and they keep showing even offline." >}}
+- A slideshow when nobody is looking at the calendar
+- The clock, weather, next events and dinner stay in the corner
+- Add photos from a phone by QR code, or from a USB stick
+- The screen sleeps at night and wakes on touch
+{{< /feature >}}
 
-**Add an event from the wall.** Tap + Add, type the title, pick the day, times, people and calendar, optionally set Repeats, then Preview and Add it.
+{{< feature id="apps-and-music" label="Apps and music" title="Movie night and music, built in" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the wall; video closes when you leave it." >}}
+- Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles
+- Music keeps playing behind the calendar and the slideshow
+- Plex plays at 480p
+{{< /feature >}}
 
-**Add an event from your phone.** {{< status parts >}} Open the family Mantel address and sign in, tap Add on a day, fill in the form, then Preview and Add it. Tested in parts: sign-in and the Add page on an iPhone, the preview and save from a browser. One full run on today's version isn't recorded yet.
+{{< feature id="holiday-themes" label="Holiday themes" title="Every holiday, on every screen" clip="9a-holiday-christmas" status="works" flip="true" how="Themes follow the date, so the wall changes on its own." >}}
+- Scenes, a tint and a drawn border for eight holidays
+- Emoji in the side rail, and seasonal art in between
+- In December, a tree always sits in the calendar's corner
+{{< /feature >}}
 
-**Add photos from your phone.** On the wall: Photos, + Add, From a phone. Scan the QR code, choose photos, Upload. They appear within about a minute. Home Wi-Fi only.
+{{< head id="run-the-house" eyebrow="Run the house" title="The house, one tap away" >}}
 
-**Text the wall.** Send a text to the wall's number. Within a minute or two it drops onto today.
+{{< feature id="weather" label="Weather" title="Know what to wear before you leave" img="/images/mantel/still-weather.jpg" alt="The weather screen: today, the next hours, seven days and what to wear" status="works" how="The Pi reads Open-Meteo and the National Weather Service directly, with no sign-in." >}}
+- Today, the next hours and seven days
+- Weather alerts
+- What to wear and take, from fixed rules rather than AI
+{{< /feature >}}
 
-**Start a kitchen timer.** Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.
+{{< feature id="house" label="House" title="Thermostats and lights, one tap" clip="7-thermostat-tap" status="works" flip="true" how="One tap goes straight to Nest or Smart Life through Mantel's cloud worker. No preview, because these aren't calendar changes." >}}
+- Nest thermostats: heat, cool and the set point
+- Smart Life lights and plugs, on or off
+- The same controls on the wall and the phone
+{{< /feature >}}
 
-**Open a recipe from a meal.** Tap a day's meals, then the meal, then the recipe link. Tap Close to come back.
+{{< feature id="settings" label="Settings" title="Make it yours" img="/images/mantel/still-settings-display.jpg" alt="Settings, Display tab: switches for each section and the sleep hours" status="works" how="Four tabs: Display, Calendar, Meals and General." >}}
+- Turn off what your household doesn't use: Meals, Weather, Photos, House or Apps
+- Set sleep hours, and when the calendar shows instead of the slideshow
+- Change Wi-Fi from the wall
+{{< /feature >}}
+
+{{< head id="how-our-family-uses-it" eyebrow="Day to day" title="How our family uses it" sub="The six things we do most." >}}
+
+{{< tiles steps >}}
+{{< tile title="Add an event from the wall" >}}Tap + Add, type the title, pick the day, times, people and calendar, optionally set Repeats, then Preview and Add it.{{< /tile >}}
+{{< tile title="Add an event from your phone" >}}Open the family Mantel address and sign in, tap Add on a day, fill in the form, then Preview and Add it. {{< status parts >}}{{< /tile >}}
+{{< tile title="Add photos from your phone" >}}On the wall: Photos, + Add, From a phone. Scan the QR code, choose photos, Upload. They appear within about a minute. Home Wi-Fi only.{{< /tile >}}
+{{< tile title="Text the wall" >}}Send a text to the wall's number. Within a minute or two it drops onto today.{{< /tile >}}
+{{< tile title="Start a kitchen timer" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
+{{< tile title="Open a recipe from a meal" >}}Tap a day's meals, then the meal, then the recipe link. Tap Close to come back.{{< /tile >}}
+{{< /tiles >}}
+
+{{< cta title="Want one on your wall?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the build story" secondaryHref="/mantel/story/" >}}

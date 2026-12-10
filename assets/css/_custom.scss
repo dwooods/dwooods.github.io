@@ -411,3 +411,205 @@ a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
 }
 
 .mantel-cta-row { margin: 1rem 0 1.5rem; }
+
+// ---- Features page: jump chips, value cards, zig-zag feature rows, steps, closing band ----
+.mantel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 0 0 1rem;
+}
+
+.mantel-chip {
+  padding: .35rem .9rem;
+  @include border-radius(999px);
+  border: 1px solid rgba(45, 150, 189, .4);
+  background: rgba(45, 150, 189, .06);
+  color: #2d96bd;
+  font-size: .85rem;
+  font-weight: 600;
+
+  &:hover { background: #2d96bd; color: #fff; }
+}
+
+.mantel-tiles.mantel-tiles-values {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+
+  .mantel-card { min-height: 0; padding: 1.2rem 1rem; text-align: center; align-items: center; }
+  .mantel-card-icon { margin-bottom: .7rem; }
+  .mantel-card strong { font-size: 1rem; }
+  .mantel-tile-text { font-size: .85rem; }
+}
+
+.mantel-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin: 2.5rem 0 3.5rem;
+  scroll-margin-top: 5rem;
+
+  &.mantel-feature-flip .mantel-feature-media { order: 2; }
+
+  .mantel-feature-media {
+    position: relative;
+
+    video, img {
+      display: block;
+      width: 100%;
+      height: auto;
+      @include border-radius(12px);
+      box-shadow: 0 12px 32px rgba(20, 40, 80, .18);
+    }
+  }
+
+  &.mantel-feature-phone {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+
+    .mantel-feature-media video, .mantel-feature-media img {
+      width: auto;
+      max-width: 100%;
+      max-height: 560px;
+      margin: 0 auto;
+      @include border-radius(22px);
+    }
+  }
+
+  .mantel-feature-caption { display: block; margin-top: .5rem; font-size: .8rem; opacity: .7; text-align: center; }
+
+  .mantel-feature-label {
+    display: inline-block;
+    margin-bottom: .4rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #7b5cd6;
+  }
+
+  .mantel-feature-title {
+    margin: 0 0 .6rem !important;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .mantel-feature-sub { margin: 0 0 .8rem; opacity: .8; }
+
+  .mantel-feature-list ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin: .4rem 0;
+      padding-left: 1.7rem;
+      line-height: 1.5;
+
+      &::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: .05rem;
+        width: 1.2rem;
+        height: 1.2rem;
+        @include border-radius(50%);
+        background: rgba(45, 150, 189, .15);
+        color: #2d96bd;
+        font-size: .75rem;
+        font-weight: 800;
+        line-height: 1.2rem;
+        text-align: center;
+      }
+    }
+  }
+
+  .mantel-feature-how {
+    margin: 0 0 .9rem;
+    padding: .7rem .9rem;
+    @include border-radius(8px);
+    background: rgba(123, 92, 214, .07);
+    border-left: 3px solid #7b5cd6;
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+
+  .mantel-feature-status { display: flex; flex-wrap: wrap; gap: .4rem; }
+}
+
+.mantel-tiles.mantel-tiles-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  counter-reset: mstep;
+
+  .mantel-tile { position: relative; padding-top: 2.6rem; counter-increment: mstep; }
+  .mantel-tile::before {
+    content: counter(mstep);
+    position: absolute;
+    top: .8rem;
+    left: 1rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    @include border-radius(50%);
+    background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    line-height: 1.6rem;
+    text-align: center;
+  }
+}
+
+.mantel-cta-band {
+  margin: 4rem 0 2rem;
+  padding: 2.75rem 1.5rem;
+  @include border-radius(16px);
+  background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+  color: #fff;
+  text-align: center;
+
+  h2 { margin: 0 0 .5rem !important; color: #fff; font-size: 2rem; font-weight: 800; }
+  p { margin: 0 auto 1.4rem !important; max-width: 36rem; text-align: center !important; opacity: .92; }
+  a { color: inherit; }
+}
+
+.mantel-btn.mantel-btn-white { background: #fff; border-color: #fff; color: #2d6fa0 !important; &:hover { background: #eef4ff; } }
+.mantel-btn.mantel-btn-light { border-color: rgba(255, 255, 255, .8); color: #fff !important; &:hover { background: rgba(255, 255, 255, .15); } }
+
+.mantel-head { scroll-margin-top: 5rem; }
+
+@media only screen and (max-width: 960px) {
+  .mantel-tiles.mantel-tiles-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mantel-tiles.mantel-tiles-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media only screen and (max-width: 680px) {
+  .mantel-feature,
+  .mantel-feature.mantel-feature-phone { grid-template-columns: 1fr; gap: 1.2rem; margin: 2rem 0 2.5rem; }
+  .mantel-feature.mantel-feature-flip .mantel-feature-media { order: 0; }
+  .mantel-feature .mantel-feature-title { font-size: 1.45rem; }
+  .mantel-feature.mantel-feature-phone .mantel-feature-media video { max-height: 460px; }
+  .mantel-tiles.mantel-tiles-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mantel-tiles.mantel-tiles-values .mantel-card:last-child { grid-column: 1 / -1; }
+  .mantel-tiles.mantel-tiles-steps { grid-template-columns: 1fr; }
+}
+
+// Back to top: LoveIt's button, made obvious on Mantel pages and kept on mobile.
+body:has(.mantel-page) #fixed-buttons.animate__fadeOut { animation: none !important; opacity: 1 !important; }
+body:has(.mantel-page) #back-to-top {
+  width: 2.8rem;
+  height: 2.8rem;
+  @include border-radius(50%);
+  background: #2d96bd !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(20, 40, 80, .25);
+  font-size: 1.1rem;
+  line-height: 2.8rem;
+  text-align: center;
+  padding: 0 !important;
+
+  &:hover { background: #237a9b !important; }
+  i, svg { color: #fff; }
+}
