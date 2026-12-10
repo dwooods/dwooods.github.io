@@ -48,6 +48,8 @@ Today, the next hours, seven days, alerts, and what to wear and take, from fixed
 
 A slideshow with the clock, weather, next events and dinner in the corner. Add photos from a phone by QR code or from a USB stick. The screen sleeps at night and wakes on touch.
 
+![The Photos screen: thumbnails grouped by day](/images/mantel/still-photos.jpg)
+
 {{< clip src="2-slideshow" caption="Photos, then the slideshow." >}}
 
 ## Notes from texts
@@ -65,6 +67,8 @@ A family member texts the wall's number and the words drop onto today as a stick
 Nest thermostats and Smart Life lights and plugs, one tap.
 
 {{< clip src="7-thermostat-tap" caption="A thermostat and a light, made-up device names." >}}
+
+![The House screen: two thermostats and three lights and plugs, made-up names](/images/mantel/still-house.jpg)
 
 ## Apps and music
 
@@ -97,6 +101,8 @@ Four tabs: Display, Calendar, Meals and General. Display turns off what your hou
 A family website, no app store: Calendar, Meals, House, who can text the wall, and a Manage page whose tiles show whether the wall itself is healthy, not just the services behind it. Family sign in with an emailed code, then a passkey.
 
 {{< clip src="3a-phone-add-event" caption="Adding an event on a phone, with the preview." >}}
+
+<div class="mantel-phones"><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure></div>
 
 ## How our family uses it
 

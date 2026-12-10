@@ -263,3 +263,34 @@ a.mantel-tile:hover { border-color: currentColor; }
   font-size: .9rem;
   color: #2d96bd;
 }
+
+// Tiles with a screenshot on top.
+.mantel-tile.mantel-tile-pic {
+  padding: 0 0 .9rem;
+  overflow: hidden;
+
+  .mantel-tile-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top left;
+    margin-bottom: .75rem;
+    border-bottom: 1px solid $global-border-color;
+  }
+
+  strong, .mantel-tile-text { padding: 0 1rem; }
+}
+
+a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
+
+// Two phone screenshots side by side.
+.mantel-phones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+
+  figure { margin: 0; flex: 0 1 260px; }
+  img { width: 100%; border: 1px solid $global-border-color; @include border-radius(12px); }
+}

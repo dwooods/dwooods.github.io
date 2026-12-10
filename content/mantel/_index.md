@@ -35,15 +35,15 @@ Skylight has no official API. Mantel uses [skylight-mcp](https://github.com/dwoo
 ## What it does
 
 {{< tiles >}}
-{{< tile title="Calendar and meals" href="/mantel/features/#calendar" >}}Week and month, add with a preview, dinner always shows.{{< /tile >}}
-{{< tile title="Photos" href="/mantel/features/#photos-and-the-slideshow" >}}A slideshow when nobody is looking at the calendar.{{< /tile >}}
-{{< tile title="Notes by text" href="/mantel/features/#notes-from-texts" >}}Text a number; it drops onto today as a sticky note.{{< /tile >}}
-{{< tile title="Kitchen timers" href="/mantel/features/#kitchen-timers" >}}Up to three, on top of everything, started from a meal.{{< /tile >}}
-{{< tile title="Weather" href="/mantel/features/#weather" >}}Today, the week, alerts, what to wear.{{< /tile >}}
-{{< tile title="House" href="/mantel/features/#house" >}}Thermostats and lights, one tap.{{< /tile >}}
-{{< tile title="Apps and music" href="/mantel/features/#apps-and-music" >}}Plex, Prime Video, YouTube; music plays on behind the calendar.{{< /tile >}}
-{{< tile title="Holiday themes" href="/mantel/features/#holiday-themes" >}}Scenes and borders on every screen, by date.{{< /tile >}}
-{{< tile title="Phone app" href="/mantel/features/#the-phone-app" >}}Calendar, meals and the house from any phone. No app store: sign in and add.{{< /tile >}}
+{{< tile title="Calendar and meals" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Week and month, add with a preview, dinner always shows.{{< /tile >}}
+{{< tile title="Photos" img="/images/mantel/tile-photos.jpg" href="/mantel/features/#photos-and-the-slideshow" >}}A slideshow when nobody is looking at the calendar.{{< /tile >}}
+{{< tile title="Notes by text" img="/images/mantel/tile-notes.jpg" href="/mantel/features/#notes-from-texts" >}}Text a number; it drops onto today as a sticky note.{{< /tile >}}
+{{< tile title="Kitchen timers" img="/images/mantel/tile-timers.jpg" href="/mantel/features/#kitchen-timers" >}}Up to three, on top of everything, started from a meal.{{< /tile >}}
+{{< tile title="Weather" img="/images/mantel/tile-weather.jpg" href="/mantel/features/#weather" >}}Today, the week, alerts, what to wear.{{< /tile >}}
+{{< tile title="House" img="/images/mantel/tile-house.jpg" href="/mantel/features/#house" >}}Thermostats and lights, one tap.{{< /tile >}}
+{{< tile title="Apps and music" img="/images/mantel/tile-apps.jpg" href="/mantel/features/#apps-and-music" >}}Plex, Prime Video, YouTube; music plays on behind the calendar.{{< /tile >}}
+{{< tile title="Holiday themes" img="/images/mantel/tile-holiday.jpg" href="/mantel/features/#holiday-themes" >}}Scenes and borders on every screen, by date.{{< /tile >}}
+{{< tile title="Phone app" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Calendar, meals and the house from any phone. No app store: sign in and add.{{< /tile >}}
 {{< /tiles >}}
 
 ## Explore Mantel
