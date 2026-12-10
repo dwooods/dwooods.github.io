@@ -124,7 +124,7 @@ How we use it|#how-our-family-uses-it
 {{< tile title="Start a kitchen timer" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
 {{< tile title="Cook along with a recipe or video" >}}Tap a day's meals, then the meal, then its recipe or cooking video, and follow along while we prep. Tap Close to come back.{{< /tile >}}
 {{< tile title="Music while we cook" >}}Open Apps and tap Spotify or Pandora. The music keeps playing when we go back to the calendar.{{< /tile >}}
-{{< tile title="A show while we cook" >}}Prime Video, Plex or YouTube TV on the wall while dinner comes together.{{< /tile >}}
+{{< tile title="Entertainment while we cook" >}}Prime Video, Plex or YouTube TV on the wall while dinner comes together.{{< /tile >}}
 {{< /tiles >}}
 
 {{< cta title="Want one on your wall?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the build story" secondaryHref="/mantel/story/" >}}
