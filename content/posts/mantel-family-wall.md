@@ -11,7 +11,7 @@ summary: "Claude wrote nearly all the code for our new kitchen screen. The parts
 
 I wanted a family calendar that works the way we do, without every new feature sitting behind another subscription. So I built one.
 
-Five weeks later, a Raspberry Pi touchscreen in our kitchen shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music while we cook, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
+Five weeks later, a Raspberry Pi touchscreen on my office desk shows the family's week with dinner on every day, waiting for its spot in the kitchen. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
 
 I call it Mantel. The product pages show [what it does](/mantel/). This post is the story of building it.
 
@@ -106,7 +106,7 @@ No polling, and no traffic Ring didn't already send to every browser that asks f
 
 ### A show while we cook
 
-The wall doubles as our kitchen TV: music or a show while dinner cooks, and the cooking video from the night's recipe. That turned out to be the hardest thing to get right.
+The wall is meant to double as our kitchen TV: music or a show while dinner cooks, and the cooking video from the night's recipe. That turned out to be the hardest thing to get right.
 
 Whenever I watched something on the wall while testing from my Mac, the network collapsed for minutes at a time. Claude was sure it was the Pi's Wi-Fi chip and drafted a bug report. When we measured both directions, the Pi was barely downloading and uploading up to 100 Mbps: the screen-sharing tool I was testing with was streaming the moving picture back to my Mac. On 8 December I disconnected it mid-stall, and the upload dropped to nearly nothing within two seconds. The Wi-Fi chip was innocent.
 
@@ -124,7 +124,7 @@ It worked, and then a week later the wall said the thermostats were signed out. 
 
 You could see it in the Settings screen. Over three weeks it kept getting worse: a new group pushed Status 63 pixels off the screen, and one section needed up to 250 pixels of scrolling. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
 
-You could see it in the timers. Keeping a timer visible took six pull requests over two days. Each version passed its tests, and each failed in the kitchen: a sheet covered it, then a recipe hid it entirely, because recipes open in a second browser window. It ended as a floating card above everything, with the countdown in the recipe window's close bar too. Each change came from me using it while cooking.
+You could see it in the timers. Keeping a timer visible took six pull requests over two days. Each version passed its tests, and each failed once I used it like I would at the stove: a sheet covered it, then a recipe hid it entirely, because recipes open in a second browser window. It ended as a floating card above everything, with the countdown in the recipe window's close bar too.
 
 And you could see it in the design grade. Claude gave its own layout 20 out of 20. It had checked everything it could measure, but nobody had stood across the room and tried to read it.
 
@@ -136,7 +136,7 @@ Even the cautious calls paid off where I could see them. Every change to the cal
 
 ## What's next
 
-Eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust. After that, maybe more apps, once this is out and I've lived with it a while longer.
+First, finishing the printed cradle and the case for the Pi, so Mantel can leave my office and go on the wall. Then, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust. After that, maybe more apps, once this is out and I've lived with it a while longer.
 
 ## Try it yourself
 
@@ -150,6 +150,6 @@ If something doesn't work for your setup, open an issue.
 
 ## The real test
 
-It hasn't happened yet. Mantel still sits on its printed cradle, and the Skylight is still on the wall. The real test is the day I take the Skylight down and hang Mantel in its place, in the kitchen or the living room.
+It hasn't happened yet. Mantel still sits in my office while I finish its cradle and the Pi's case, and the Skylight is still on the wall. The real test is the day I take the Skylight down and hang Mantel in its place, in the kitchen or the living room.
 
 Claude can tell me the tests pass, and I can tell you the screen fits. Whether it works is my wife's call. She'll let me know.
