@@ -21,11 +21,16 @@ enableGitInfo = false
     url = "/about/"
   [[menu.main]]
     weight = 2
+    identifier = "mantel"
+    name = "Mantel"
+    url = "/mantel/"
+  [[menu.main]]
+    weight = 3
     identifier = "posts"
     name = "Posts"
     url = "/posts/"
   [[menu.main]]
-    weight = 3
+    weight = 4
     identifier = "tags"
     name = "Tags"
     url = "/tags/"
