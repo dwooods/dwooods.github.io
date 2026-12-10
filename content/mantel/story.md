@@ -35,7 +35,7 @@ Claude wrote nearly all the code. I made the decisions, and checked its work on 
 
 ## What Claude did
 
-Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy scripts, plus the docs, a dated build log and 246 numbered lessons. Across the old private repo and the public one, that's 458 commits and 257 merged pull requests, as of 8 Dec. Debugged on the real hardware from journals and screenshots I pasted. Rendered the wall in a headless browser to review layouts.
+Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy scripts, plus the docs, a dated build log and 250 numbered lessons. Across the old private repo and the public one, that's 458 commits and 257 merged pull requests, as of 8 Dec. Debugged on the real hardware from journals and screenshots I pasted. Rendered the wall in a headless browser to review layouts.
 
 ## Where Claude got it wrong
 
@@ -96,7 +96,7 @@ From [`worker/session.ts`](https://github.com/dwooods/mantel/blob/acc86b2/worker
 
 ### The wall that turned white
 
-The root cause is still unknown. What's in place is a watchdog: the page asks the screen service about the screen every few seconds, and when those questions stop for two minutes, the browser is restarted, waiting twice as long after each try.
+The root cause is still unknown. What's in place is a watchdog: the page asks the screen service about the screen every few seconds, and when those questions stop for two minutes, the browser is restarted, waiting longer after each try, from 10 minutes up to an hour. It hasn't yet been seen firing on its own.
 
 ```ts
     const silent = now - lastAsked;

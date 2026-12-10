@@ -246,7 +246,7 @@ memory for 10 minutes and never saved to disk.
 
 ### Sleep and wake
 
-{{< status works >}} Off means off: the monitor really goes to standby.
+{{< status works >}} {{< status unproven "the browser watchdog" >}} Off means off: the monitor really goes to standby.
 
 {{< flow steps="home:Sleep hours start|home:Screen service powers HDMI off|home:Monitor goes to standby|person:A touch powers it back on|home:A watchdog restarts the browser if the page stops checking in" >}}
 
@@ -274,7 +274,7 @@ never say "Nothing planned" when the truth is "couldn't read".
 | What breaks | What you see | What fixes it |
 |---|---|---|
 | Home Wi-Fi drops | Last good week with its time; retries within seconds | A watchdog rejoins after 2 minutes offline; another reloads the Wi-Fi driver when throughput stalls |
-| The wall's browser page dies | White screen, briefly | A watchdog restarts the browser |
+| The wall's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser |
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
 | Skylight sign-in lost (a refresh token spent) | "Signed out" at once | Sign in again on the Manage page |
