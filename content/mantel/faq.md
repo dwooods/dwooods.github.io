@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-description: "What it costs to run, what hardware works, and what it doesn't do."
+description: "What it costs to run, what hardware works, what happens when things go wrong, and what it doesn't do."
 weight: 3
 type: mantel
 draft: true
@@ -8,56 +8,64 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-The questions people ask first.
+The questions people ask first. Tap a question to open it.
 
-### Is this a product I can buy?
+{{< chips >}}
+Getting one|#getting-one
+Hardware|#hardware
+Family and privacy|#family-and-privacy
+When things go wrong|#when-things-go-wrong
+What it won't do|#what-it-wont-do
+{{< /chips >}}
 
-No. It's open source (MIT) as a reference build for one family's wall, with no installer or support.
+## Getting one
 
-### Does it need a Skylight account?
+{{< q "Is this a product I can buy?" >}}No. It's open source (MIT) as a reference build for one family's wall, with no installer or support.{{< /q >}}
 
-Yes, for the calendar and meals as built. The Skylight calendar features it uses are free.
+{{< q "Do I need to know how to code?" >}}No, but you need to be comfortable in a terminal. You clone the repo, set up a few cloud accounts and a domain, and follow the setup guide. Claude wrote most of the code; the [Build story](/mantel/story/) says how. Start at [Hardware and setup](/mantel/setup/).{{< /q >}}
 
-### Is it allowed? Will Skylight break it?
+{{< q "Does it need a Skylight account?" >}}Yes, for the calendar and meals as built. The Skylight calendar features it uses are free.{{< /q >}}
 
-Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours.
+{{< q "Is it allowed? Will Skylight break it?" >}}Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours.{{< /q >}}
 
-### What hardware does it need?
+{{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (a domain, Access for sign-in, Workers and Durable Objects, Email Routing and R2 for photo backups). Google Cloud with the Places API for address search. Only for the features you want: Google Voice and Gmail for texts to the wall, Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts-and-setup-it-took).{{< /q >}}
 
-A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's next on my list to try. See [Hardware and setup](/mantel/setup/).
+{{< q "What does it cost to run?" >}}No monthly subscription. Running it costs close to $0 a month, because everything fits in free tiers. The one fixed cost is a domain name, about $10 a year, which texts to the wall need. The parts are a one-time cost.{{< /q >}}
 
-### Can I use a Pi 5 with less memory?
+{{< q "Will Google Cloud bill me?" >}}Mantel's Google Cloud project covers Nest and address search (Places), and Places is the part that can bill. Before you turn it on, set a budget with email alerts, cap Places' daily requests and restrict the API key to Places only.{{< /q >}}
 
-Maybe, but only the 8 GB model has run it. Measured on ours in November, the browser peaked at about 1 GB with the calendar, meals and slideshow, before apps, music and the doorbell existed. That points to 2 GB for those alone. For everything the wall does now I'd suggest 4 GB, untested. On a smaller board, turn off Apps in Settings > Display and leave the doorbell off, since each opens its own browser window.
+{{< q "Will it work outside the US?" >}}Not without changes. Fahrenheit and mph, US English with a 12-hour clock, US holidays, the Tuya Americas server and Google Voice (US numbers) are built in. The setup guide lists what to change.{{< /q >}}
 
-### What does it cost to run?
+## Hardware
 
-No monthly subscription. Running it costs close to $0 a month, because everything fits in free tiers. The one fixed cost is a domain name, about $10 a year, which texts to the wall need. The parts are a one-time cost.
+{{< q "What hardware does it need?" >}}A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's next on my list to try. See [Hardware and setup](/mantel/setup/).{{< /q >}}
 
-### Where do my photos go?
+{{< q "Can I use a Pi 5 with less memory?" >}}Maybe, but only the 8 GB model has run it. Measured on ours in November, the browser peaked at about 1 GB with the calendar, meals and slideshow, before apps, music and the doorbell existed. That points to 2 GB for those alone. For everything the wall does now I'd suggest 4 GB, untested. On a smaller board, turn off Apps in Settings > Display and leave the doorbell off, since each opens its own browser window.{{< /q >}}
 
-They stay home, on the Pi (and the NAS if you have one), with a backup copy in your own Cloudflare storage. Never through Skylight or Google.
+{{< q "Is the screen on all night?" >}}No. Set sleep hours in Settings > Display; the screen sleeps at night and wakes on touch.{{< /q >}}
 
-### Who can change the calendar?
+{{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. Settings > Display turns Meals, Weather, Photos, House or Apps off, and the NAS is optional.{{< /q >}}
 
-Anyone at the wall (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.
+## Family and privacy
 
-### Does the Pi hold my passwords?
+{{< q "How does the rest of the family get in?" >}}Add their email to the family sign-in list. They sign in on their phone with an emailed code, then a passkey, so there are no passwords to manage. Who can text the wall is a separate list you choose from the phone.{{< /q >}}
 
-No. It holds one revocable Cloudflare token. Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own box.
+{{< q "Who can change the calendar?" >}}Anyone at the wall (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
-### Does it work offline?
+{{< q "Where do my photos go?" >}}They stay home, on the Pi (and the NAS if you have one), with a backup copy in your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
 
-Photos and the last good calendar (up to six hours, marked with its time) keep showing. Changes need the internet.
+{{< q "Where are passwords and keys kept?" >}}Not on the Pi. The wall holds one revocable Cloudflare service token. Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own locked box (a Cloudflare Durable Object). Skylight is signed in once through Mantel's own setup page, so no token is ever pasted anywhere.{{< /q >}}
 
-### Can it run without a NAS, smart home or streaming?
+## When things go wrong
 
-Yes. Settings > Display turns Meals, Weather, Photos, House or Apps off, and the NAS is optional.
+{{< q "Does it work offline?" >}}Photos and the last good calendar (up to six hours, marked with its time) keep showing. Changes need the internet.{{< /q >}}
 
-### What doesn't it do?
+{{< q "What if Skylight goes down?" >}}The wall keeps showing the last good calendar and meals for up to six hours, marked with their time. Photos, weather, timers, the house and the apps keep working. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back. If Skylight changes its API for good, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
 
-On purpose: no chores or rewards, no shopping lists (we use another app), no camera, microphone or voice, no PIN on the wall, and no undo, because a confirm before delete is enough.
+{{< q "What happens when the Wi-Fi drops?" >}}It switches to a backup Wi-Fi network if you've set one; the first real switch, on 9 Dec, took about 20 seconds. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help. {{< status unproven "the watchdog hasn't had to fire yet" >}}{{< /q >}}
 
-### Is there voice control?
+## What it won't do
 
-No. The Pi has no microphone.
+{{< q "What doesn't it do?" >}}On purpose: no chores or rewards, no shopping lists (we use another app), no camera, microphone or voice, no PIN on the wall, and no undo, because a confirm before delete is enough.{{< /q >}}
+
+{{< q "Is there voice control?" >}}No. The Pi has no microphone.{{< /q >}}

@@ -66,6 +66,8 @@ The parts nobody sees. Two that bit me: use a Personal-type Google client for Ne
 
 **Google, for the Nest thermostats.** A Device Access project, a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. Left in Testing mode, Google signed it out every 7 days; reconnected with a different project type to stop that.
 
+**Google, for address search.** The Places API turned on in Google Cloud, so typing an event's location suggests real addresses.
+
 **Tuya, for the Smart Life lights.** A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. The free cloud plan needs renewing now and then; the wall warns ahead.
 
 **Google Voice and Gmail, for texts.** A Voice number that forwards texts to email, and a Gmail filter that sends them on to an address on your domain.

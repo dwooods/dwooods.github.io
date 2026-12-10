@@ -1,0 +1,4 @@
+{{- /* One collapsible FAQ entry. Usage: {{< q "Question?" >}}Markdown answer.{{< /q >}} Optional second arg: "open". One line of output so markdown doesn't re-parse it. */ -}}
+{{- $id := .Get 0 | anchorize -}}
+{{- $body := .Inner | .Page.RenderString (dict "display" "block") | replaceRE "\n" " " -}}
+{{- printf `<details class="mantel-faq" id="%s"%s><summary>%s</summary><div class="mantel-faq-a">%s</div></details>` $id (cond (eq (.Get 1) "open") " open" "") (.Get 0) $body | safeHTML -}}

@@ -644,3 +644,41 @@ body:has(.mantel-page) #back-to-top {
     &::before { content: "✓"; margin-right: .45rem; color: #2d96bd; font-weight: 800; }
   }
 }
+
+// FAQ: collapsible questions.
+.mantel-faq {
+  margin: .6rem 0;
+  border: 1px solid $global-border-color;
+  @include border-radius(10px);
+  scroll-margin-top: 5rem;
+
+  [theme=dark] & { border-color: $global-border-color-dark; }
+
+  summary {
+    position: relative;
+    padding: .85rem 2.6rem .85rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "+";
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #2d96bd;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    &:hover { color: #2d96bd; }
+  }
+
+  &[open] { border-color: rgba(45, 150, 189, .5); background: rgba(45, 150, 189, .04); }
+  &[open] summary::after { content: "−"; }
+
+  .mantel-faq-a { padding: 0 1rem .9rem; p:last-child { margin-bottom: 0; } }
+}
+
+.mantel-page h2[id] { scroll-margin-top: 5rem; }
