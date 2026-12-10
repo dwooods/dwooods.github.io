@@ -46,10 +46,6 @@ Skylight has no official API. Mantel uses [skylight-mcp](https://github.com/dwoo
 {{< tile title="Wall health" href="/mantel/features/#the-phone-app" >}}The phone shows the wall's own health; the early warning is still unproven.{{< /tile >}}
 {{< /tiles >}}
 
-{{< admonition type="note" title="Where Claude got it wrong" open=true >}}
-The photo swipe passed every simulated test and failed on the real touchscreen. Claude wrote nearly all the code; it also needed checking. [Read the build story →](/mantel/story/)
-{{< /admonition >}}
-
 ## Explore Mantel
 
 {{< tiles cards >}}
