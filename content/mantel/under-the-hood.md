@@ -231,10 +231,17 @@ Ring has no public API for this. The working path is the one ring.com's own webs
 
 ![Doorbell: Ring's web push reaches a hidden ring.com browser window, whose notification the doorbell service turns into a popup on the wall](/images/mantel/mantel-doorbell.svg)
 
-**Why the odd route:** the open-source Ring library registers for alerts as if it were an Android phone, and Ring
-stopped sending those. A real browser signed in to ring.com still gets them. So the Pi keeps a hidden browser window
-on ring.com and listens for the desktop notification it raises. The picture is one frame from live view, because a
-battery doorbell without a Ring plan has no snapshot of the ring itself. Polling Ring for rings was rejected.
+**Why the odd route:** Mantel uses the open-source [ring-client-api](https://github.com/dgreif/ring) library (pinned
+to 14.3.0) for the Ring sign-in and live view. For alerts, though, the library registers as if it were an Android
+phone, and Ring stopped sending to that. We tested it on 6 and 7 Dec, even with its push receiver fixed. A real browser
+signed in to ring.com still gets them. So the Pi keeps a hidden Chromium window on ring.com with alerts on. Chromium
+hands each alert to the desktop's notification service over D-Bus, and the doorbell service counts only ring.com's
+"Ding Alert", never motion. Polling Ring for rings was rejected.
+
+**The picture:** a battery doorbell without a Ring plan has no snapshot of the ring itself. So on each ring, the
+doorbell service opens live view through the library, and ffmpeg turns the first whole frame into a JPEG. A picture is
+shown only if it was taken at or after the ring, so an old frame never passes for the person at the door. It's kept in
+memory for 10 minutes and never saved to disk.
 
 ### Sleep and wake
 
