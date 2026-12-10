@@ -8,7 +8,10 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-What it takes to build one. Read the checklist before buying anything.
+What it takes to build one. Read the checklist before buying anything. Every step, account and command is in the full setup guide.
+
+<!-- Placeholder URL: docs/setup.md is being written in dwooods/mantel; confirm the final link before publishing. -->
+<p class="mantel-cta-row"><a class="mantel-btn mantel-btn-primary" href="https://github.com/dwooods/mantel/blob/main/docs/setup.md"><i class="fa-brands fa-github" aria-hidden="true"></i> Full setup guide</a></p>
 
 ## Before you start: a reality check
 
@@ -75,7 +78,9 @@ The parts nobody sees. Two that bit me: use a Personal-type Google client for Ne
 
 ## Builder outline
 
-{{< status mysetup >}} Only ever run by me, for one household. Treat it as an outline; the repo docs have the details.
+{{< status mysetup >}} Only ever run by me, for one household. Treat it as an outline; the full setup guide has every step.
+
+<p class="mantel-cta-row"><a class="mantel-btn mantel-btn-primary" href="https://github.com/dwooods/mantel/blob/main/docs/setup.md"><i class="fa-brands fa-github" aria-hidden="true"></i> Full setup guide</a></p>
 
 Start by cloning the repo:
 
