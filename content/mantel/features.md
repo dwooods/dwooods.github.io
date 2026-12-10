@@ -25,7 +25,7 @@ How we use it|#how-our-family-uses-it
 {{< head id="why-mantel" eyebrow="Why Mantel" title="Built for one family. Better for it." >}}
 
 {{< tiles values >}}
-{{< tile title="No subscription" icon="fa-solid fa-wallet" >}}Close to $0 a month on free tiers. The one fixed cost is a domain, about $10 a year.{{< /tile >}}
+{{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel adds no monthly fee: close to $0 a month on free tiers, plus a domain at about $10 a year. Meals use the Skylight Plus plan we already have.{{< /tile >}}
 {{< tile title="Your photos stay home" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
 {{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one wall.{{< /tile >}}
 {{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}

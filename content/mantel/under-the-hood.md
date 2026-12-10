@@ -18,7 +18,7 @@ How the pieces fit: what lives at home, what runs in the cloud, which outside se
 
 **Cloudflare.** Access guards every page: family sign in with an emailed code, then a passkey, and the wall uses a service token. The Worker runs the phone website under /app/, every calendar and meal write, smart-home taps, and the inbox for texts. Durable Objects keep one locked box per kind of secret: SkylightSession, GoogleSession, HomeSession, TextsBox. R2 keeps an off-site copy of uploaded photos, and Email Routing hands forwarded texts to the Worker.
 
-**Outside services.** Skylight is where events and meals live, reached through [@davidwoods/skylight-mcp](https://github.com/dwooods/skylight-mcp); Skylight syncs on to Google Calendar. Google also provides Places (address search), Voice and Gmail (texts) and Nest Device Access (thermostats). Tuya / Smart Life runs the lights and plugs. Open-Meteo and the National Weather Service provide the forecast, air quality and alerts, read by the Pi directly.
+**Outside services.** Skylight is where events and meals live, reached through [@davidwoods/skylight-mcp](https://github.com/dwooods/skylight-mcp); Skylight syncs on to Google Calendar. That package is the one Skylight integration, used two ways: as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. Google also provides Places (address search), Voice and Gmail (texts) and Nest Device Access (thermostats). Tuya / Smart Life runs the lights and plugs. Open-Meteo and the National Weather Service provide the forecast, air quality and alerts, read by the Pi directly.
 
 ## How each feature flows
 

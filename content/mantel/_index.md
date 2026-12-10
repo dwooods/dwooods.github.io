@@ -25,7 +25,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< clip src="3a-phone-add-event" caption="Anyone can add to it from their phone." >}}
 {{< /clips >}}
 
-<div class="mantel-badges"><span>No subscription</span><span>Photos stay home</span><span>No app to install</span><span>Open source</span></div>
+<div class="mantel-badges"><span>No new subscription</span><span>Photos stay home</span><span>No app to install</span><span>Open source</span></div>
 
 {{< head id="what-it-does" eyebrow="Features" title="One wall, nine jobs" sub="Tap any tile for the details." >}}
 
@@ -42,7 +42,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< /tiles >}}
 
 {{< admonition type="note" title="Good to know" open=true >}}
-Events and meals live in Skylight, a family calendar app whose calendar is free; Mantel adds the extras on top. Skylight has no official API, so Mantel uses [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client I also wrote, and it can break whenever Skylight changes. Built for one family's wall: not for sale, no installer, no support. To build one you'll need a terminal, a few cloud accounts and a domain; see [Hardware and setup](/mantel/setup/).
+Events and meals live in Skylight, a family calendar app. The calendar is free; meals are part of Skylight Plus, which we pay for. Mantel adds the extras on top. Skylight has no official API, so Mantel uses [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client I also wrote, and it can break whenever Skylight changes. It's one Skylight integration, used two ways: the same package runs as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. It is not two separate integrations. Built for one family's wall: not for sale, no installer, no support. To build one you'll need a terminal, a few cloud accounts and a domain; see [Hardware and setup](/mantel/setup/).
 {{< /admonition >}}
 
 {{< head id="explore-mantel" eyebrow="Go deeper" title="Want the whole story?" >}}

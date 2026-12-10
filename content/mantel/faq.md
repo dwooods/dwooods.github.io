@@ -24,13 +24,13 @@ What it won't do|#what-it-wont-do
 
 {{< q "Do I need to know how to code?" >}}No, but you need to be comfortable in a terminal. You clone the repo, set up a few cloud accounts and a domain, and follow the setup guide. Claude wrote most of the code; the [Build story](/mantel/story/) says how. Start at [Hardware and setup](/mantel/setup/).{{< /q >}}
 
-{{< q "Does it need a Skylight account?" >}}Yes, for the calendar and meals as built. The Skylight calendar features it uses are free.{{< /q >}}
+{{< q "Does it need a Skylight account?" >}}Yes. Events and calendar sync are on Skylight's free plan. Meals are a Skylight Plus feature, which we pay for; without Plus, turn Meals off in Settings > Display.{{< /q >}}
 
-{{< q "Is it allowed? Will Skylight break it?" >}}Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours.{{< /q >}}
+{{< q "Is it allowed? Will Skylight break it?" >}}Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours. One Skylight integration, used two ways: [skylight-mcp](https://github.com/dwooods/skylight-mcp) runs as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. It is not two separate integrations.{{< /q >}}
 
 {{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (a domain, Access for sign-in, Workers and Durable Objects, Email Routing and R2 for photo backups). Google Cloud with the Places API for address search. Only for the features you want: Google Voice and Gmail for texts to the wall, Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts-and-setup-it-took).{{< /q >}}
 
-{{< q "What does it cost to run?" >}}No monthly subscription. Running it costs close to $0 a month, because everything fits in free tiers. The one fixed cost is a domain name, about $10 a year, which texts to the wall need. The parts are a one-time cost.{{< /q >}}
+{{< q "What does it cost to run?" >}}Mantel adds no subscription of its own (meals need Skylight Plus, which we already pay for). Running it costs close to $0 a month, because everything fits in free tiers. The one fixed cost is a domain name, about $10 a year, which texts to the wall need. The parts are a one-time cost.{{< /q >}}
 
 {{< q "Will Google Cloud bill me?" >}}Places (address search) is the one part that can bill, so fence it in. Ours sits in its own Google Cloud project with a $1 budget alert (Google offers no hard cap), Autocomplete capped at 300 requests a day and every other Places method at 0, plus Mantel's own cap of 250 a day. The key only works for Places API (New).{{< /q >}}
 
