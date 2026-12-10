@@ -32,6 +32,8 @@ enableGitInfo = false
 
 [params]
   defaultTheme = "auto"
+  # Cache-busting: CSS/JS URLs change whenever their content changes, so browsers never keep an old stylesheet
+  fingerprint = "sha256"
   title = "David Woods"
   description = "Notes from hardware, software, and whatever else I'm building."
   images = []
