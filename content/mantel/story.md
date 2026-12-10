@@ -58,6 +58,10 @@ Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy script
 - Dinner is never hidden on the calendar.
 - Texts became loose sticky notes; I redesigned them four times in one morning.
 - Thermostats and lights direct, not through Home Assistant. No lists, chores or night dimming.
+- **Music plays on; films don't.** Spotify and Pandora keep playing behind the wall with a Back to wall button ("music keeps on, wall comes back"). Plex, Prime Video and YouTube close when the wall goes idle and never play unseen.
+- **Timers float over everything.** A kitchen timer runs across every screen as a card you drag anywhere, like a sticky note, and it sits on top of every other sheet.
+- **Photos with no app and no sign-in.** Anyone on the home Wi-Fi scans the QR code and uploads from their phone's browser. There's no PIN and no account.
+- **A year of calendar, not two months.** You can browse four weeks back and 52 forward (it was eight), and tapping the dates opens a month picker that jumps to any week.
 - No polling the doorbell. Ring's alerts never arrived through the library, even with its push receiver fixed, and Claude proposed polling Ring for rings instead. I said no. Searching ring.com, I found its Notification Preferences and, inside, Web Push Notifications: alerts sent to a browser, switched on per device, Ring on and Motion off. Mantel already runs in Chromium, so the browser's own notifications were the natural way in: the wall listens to a hidden ring.com window.
 
 ## Problems worth telling
