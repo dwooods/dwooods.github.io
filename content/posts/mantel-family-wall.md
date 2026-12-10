@@ -83,7 +83,7 @@ No polling, and no traffic Ring didn't already send to every browser that asks f
 
 ### The tool I tested with was the problem
 
-Testing over Connect got me far, and then it started lying. When the network collapsed during shows, Claude blamed the Pi's Wi-Fi chip and drafted a bug report. Measuring both directions showed the real load: Connect itself, uploading the moving picture to my Mac at up to 100 Mbps. That was one of several confident theories that only testing at the wall disproved. They have their own post: **NEED: link to the verification post once it has a slug**.
+Testing over Connect got me far, and then it started lying. When the network collapsed during shows, Claude blamed the Pi's Wi-Fi chip and drafted a bug report. Measuring both directions showed the real load: Connect itself, uploading the moving picture to my Mac at up to 100 Mbps. That was one of several confident theories that only testing at the wall disproved. They have [their own post](/posts/mantel-testing-at-the-wall/).
 
 ### Nest's seven-day trap
 
