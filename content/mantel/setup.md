@@ -59,6 +59,7 @@ Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holida
 | UCTRONICS 12 V to 5 V buck converter | 5 V 5 A over USB-C, which is what the Pi 5 wants |
 | 3D-printed cradle (PLA+) | Y-shaped VESA stand that holds the screen (in use) |
 | 3D-printed Pi case (PLA+) | Holds the Pi, converter and splitter (designed, not yet printed) |
+| Synology DS918+ (already ours) | Photo source and backup for Mantel; also our Plex server. Optional; any Synology running DSM 7 with Synology Photos should do |
 
 {{< head id="print-and-assemble" eyebrow="Step 3" title="Print and assemble" >}}
 
