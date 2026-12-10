@@ -30,7 +30,7 @@ The questions people ask first. Tap one to open it.
 
 {{< head id="hardware" eyebrow="The build" title="Hardware" >}}
 
-{{< q "What hardware does it need?" >}}A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's next on my list to try. See [Hardware and setup](/mantel/setup/).{{< /q >}}
+{{< q "What hardware does it need?" >}}A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's something I plan to try. See [Hardware and setup](/mantel/setup/).{{< /q >}}
 
 {{< q "Can I use a Pi 5 with less memory?" >}}Maybe, but only the 8 GB model has run it. Measured on ours in November, the browser peaked at about 1 GB with the calendar, meals and slideshow, before apps, music and the doorbell existed. That points to 2 GB for those alone. For everything the wall does now I'd suggest 4 GB, untested. On a smaller board, turn off Apps in Settings > Display and leave the doorbell off, since each opens its own browser window.{{< /q >}}
 
