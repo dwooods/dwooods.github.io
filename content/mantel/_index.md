@@ -2,6 +2,7 @@
 title: "Mantel"
 navTitle: "Overview"
 kicker: "Personal project · open source reference build"
+tagline: "A shared screen on our kitchen wall that shows the family's week at a glance: the calendar, what's for dinner, photos and the weather, plus the thermostats and lights. I built it with Claude in about five weeks, on a Raspberry Pi and a 15.6 inch touchscreen."
 description: "A family wall calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
 type: mantel
@@ -12,7 +13,9 @@ outputs: ["HTML"]
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-A shared screen on our kitchen wall that shows the family's week at a glance: the calendar, what's for dinner, photos and the weather, plus the thermostats and lights. I built it with Claude in about five weeks, on a Raspberry Pi and a 15.6 inch touchscreen.
+{{< placeholder "Hero photo: the wall on its 3D-printed cradle. Waiting on the new cradle." >}}
+
+<p class="mantel-caption">A Raspberry Pi 5 and a 15.6 inch touchscreen, on a cradle I printed.</p>
 
 Events and meals live in Skylight, a family calendar app whose calendar is free. Mantel adds the extras on top.
 
@@ -20,11 +23,7 @@ Events and meals live in Skylight, a family calendar app whose calendar is free.
 Skylight has no official API. Mantel uses [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client I also wrote, so it can break whenever Skylight changes. Built for one family's wall: no installer, no support. To build one you'll need a terminal, a few cloud accounts and a domain; see [Hardware and setup](/mantel/setup/).
 {{< /admonition >}}
 
-{{< placeholder "Hero photo: the wall on its 3D-printed cradle. Waiting on the new cradle." >}}
-
-<p class="mantel-caption">A Raspberry Pi 5 and a 15.6 inch touchscreen, on a cradle I printed.</p>
-
-## See it working
+{{< head id="see-it-working" eyebrow="In action" title="See it working" >}}
 
 {{< clips >}}
 {{< clip src="1-week-with-dinner" caption="The week at a glance, dinner included." >}}
@@ -32,7 +31,7 @@ Skylight has no official API. Mantel uses [skylight-mcp](https://github.com/dwoo
 {{< clip src="3a-phone-add-event" caption="The family changes it from their phones." >}}
 {{< /clips >}}
 
-## What it does
+{{< head id="what-it-does" eyebrow="Features" title="What it does" sub="Tap any tile for the details." >}}
 
 {{< tiles >}}
 {{< tile title="Calendar and meals" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Week and month, add with a preview, dinner always shows.{{< /tile >}}
@@ -46,7 +45,7 @@ Skylight has no official API. Mantel uses [skylight-mcp](https://github.com/dwoo
 {{< tile title="Phone app" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Calendar, meals and the house from any phone. No app store: sign in and add.{{< /tile >}}
 {{< /tiles >}}
 
-## Explore Mantel
+{{< head id="explore-mantel" eyebrow="Go deeper" title="Explore Mantel" >}}
 
 {{< tiles cards >}}
 {{< tile title="Hardware and setup" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}What you need before you start, the parts, the printed cradle and Pi case, and the accounts.{{< /tile >}}

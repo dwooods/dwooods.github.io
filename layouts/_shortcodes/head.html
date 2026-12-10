@@ -1,0 +1,6 @@
+{{- /* A product-page section header: small eyebrow, big title, optional one-line subtitle.
+       Usage: {{< head id="see-it-working" eyebrow="In action" title="See it working" sub="..." >}} */ -}}
+{{- $id := .Get "id" | default (.Get "title" | urlize) -}}
+{{- $eyebrow := "" -}}{{- with .Get "eyebrow" -}}{{- $eyebrow = printf `<span class="mantel-head-eyebrow">%s</span>` . -}}{{- end -}}
+{{- $sub := "" -}}{{- with .Get "sub" -}}{{- $sub = printf `<p class="mantel-head-sub">%s</p>` (. | markdownify) -}}{{- end -}}
+{{- printf `<div class="mantel-head" id="%s">%s<h2 class="mantel-head-title">%s</h2>%s</div>` $id $eyebrow (.Get "title") $sub | safeHTML -}}

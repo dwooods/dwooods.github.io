@@ -294,3 +294,118 @@ a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
   figure { margin: 0; flex: 0 1 260px; }
   img { width: 100%; border: 1px solid $global-border-color; @include border-radius(12px); }
 }
+
+// ---------- Overview as a product page ----------
+@media only screen and (min-width: 961px) {
+  .page.mantel-overview { width: 80%; max-width: 1080px; }
+}
+
+.mantel-hero {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+
+  .mantel-kicker { color: #2d96bd; opacity: 1; font-weight: 600; }
+}
+
+.mantel-hero-title {
+  margin: .35rem 0 .75rem;
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  background: linear-gradient(90deg, #2d96bd, #7b5cd6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mantel-hero-tagline {
+  max-width: 44rem;
+  margin: 0 auto 1.5rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  opacity: .85;
+}
+
+.mantel-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+}
+
+.mantel-btn {
+  display: inline-block;
+  padding: .6rem 1.3rem;
+  @include border-radius(999px);
+  border: 1px solid #2d96bd;
+  color: #2d96bd;
+  font-weight: 600;
+
+  &:hover { background: rgba(45, 150, 189, .08); }
+
+  &.mantel-btn-primary {
+    background: #2d96bd;
+    color: #fff;
+
+    &:hover { background: #237a9b; color: #fff; }
+  }
+}
+
+.mantel-head {
+  margin: 3.5rem 0 1.5rem;
+  text-align: center;
+
+  .mantel-head-eyebrow {
+    display: block;
+    margin-bottom: .35rem;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #2d96bd;
+  }
+
+  .mantel-head-title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.15;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 3.5rem;
+      height: 4px;
+      margin: .75rem auto 0;
+      @include border-radius(2px);
+      background: linear-gradient(90deg, #2d96bd, #7b5cd6);
+    }
+  }
+
+  .mantel-head-sub {
+    margin: .75rem 0 0;
+    opacity: .75;
+  }
+}
+
+@media only screen and (max-width: 680px) {
+  .mantel-hero-title { font-size: 2.6rem; }
+  .mantel-head .mantel-head-title { font-size: 1.7rem; }
+}
+
+// Even grids on the overview: 3 x 3 feature tiles, 2 x 2 explore cards.
+.mantel-overview {
+  .mantel-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .mantel-tiles.mantel-tiles-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media only screen and (max-width: 960px) {
+  .mantel-overview .mantel-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media only screen and (max-width: 560px) {
+  .mantel-overview .mantel-tiles,
+  .mantel-overview .mantel-tiles.mantel-tiles-cards { grid-template-columns: 1fr; }
+}

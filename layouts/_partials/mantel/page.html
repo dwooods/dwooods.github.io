@@ -16,13 +16,23 @@
     </div>
 {{- end -}}
 
-<article class="page single mantel-page">
+<article class="page single mantel-page{{ if .IsSection }} mantel-overview{{ end }}">
     {{- partial "mantel/bar.html" . -}}
 
-    {{- with .Params.kicker -}}
-        <p class="mantel-kicker">{{ . }}</p>
+    {{- if .IsSection -}}
+        <section class="mantel-hero">
+            {{- with .Params.kicker -}}<p class="mantel-kicker">{{ . }}</p>{{- end -}}
+            <h1 class="mantel-hero-title">{{ .Title }}</h1>
+            {{- with .Params.tagline -}}<p class="mantel-hero-tagline">{{ . | markdownify }}</p>{{- end -}}
+            <div class="mantel-hero-ctas">
+                <a class="mantel-btn mantel-btn-primary" href="#see-it-working">See it working</a>
+                <a class="mantel-btn" href="https://github.com/dwooods/mantel"><i class="fa-brands fa-github" aria-hidden="true"></i> Get the code</a>
+            </div>
+        </section>
+    {{- else -}}
+        {{- with .Params.kicker -}}<p class="mantel-kicker">{{ . }}</p>{{- end -}}
+        <h1 class="single-title">{{ .Title }}</h1>
     {{- end -}}
-    <h1 class="single-title">{{ .Title }}</h1>
     {{- with $params.subtitle -}}
         <h2 class="single-subtitle">{{ . }}</h2>
     {{- end -}}
