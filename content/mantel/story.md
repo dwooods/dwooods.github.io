@@ -31,11 +31,7 @@ Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy script
 
 ## What's next
 
-- Print and test the Pi case, and fix the cradle's VESA holes.
-- Set up the USB Wi-Fi adapter.
-- Watch for a week whether rolling back the Wi-Fi firmware ended the slowdowns.
-- Prove the Wi-Fi watchdog and the amber warning on the first real slowdown.
-- Try running from a microSD card.
+Buy a 4 GB Pi 5 and run Mantel from a microSD card, so the 8 GB Pi 5 is free for other projects. That will also test two things the FAQ marks as untried: whether [a Pi 5 with less memory](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) is enough, and whether [a microSD card](/mantel/faq/#what-hardware-does-it-need) works.
 
 ## Lessons worth borrowing
 
