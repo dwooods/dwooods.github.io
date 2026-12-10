@@ -48,6 +48,7 @@ Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy script
 - Blamed the Pi's Wi-Fi chip when the network collapsed during films. The real load was screen sharing, sending the picture to my Mac while I tested remotely.
 - Called choppy Plex "fixed" at 720p after one smooth afternoon; it was choppy again that evening. It settled at 480p.
 - Graded its own design 20 out of 20; a later review found the text too small to read across the room.
+- Spread Settings across six tabs, with Sleep and "Keep the calendar up" on different ones and nothing saying which wins, so a correctly dark screen at 6:00 looked like the wall failing to wake. It's now four tabs: Display, Calendar, Meals, General.
 
 ## Calls I made
 
