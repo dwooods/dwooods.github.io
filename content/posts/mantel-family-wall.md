@@ -1,5 +1,5 @@
 ---
-title: "We Already Pay for Skylight. I Had Claude Build Our Own Kitchen Screen Anyway"
+title: "Claude Was the Workhorse. The Kitchen Screen Was My Idea."
 date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
