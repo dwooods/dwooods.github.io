@@ -60,14 +60,14 @@ same as Duet does through the MCP server. What Skylight charges for, from Skylig
 | Skylight feature | Free or Plus | Used by Mantel? |
 |---|---|---|
 | Events: add, edit, delete | Free | Yes, read and write |
-| Calendar sync (Google, iCloud) | Free | Yes, reads the synced events |
+| Calendar sync (Google, iCloud, calendar feeds from a link) | Free | Yes, reads the synced events |
 | Chores, lists | Free | Chores read for today only; lists no |
 | Meals and recipes | Plus | Yes, read and write |
 | Sidekick | Plus | No, we use it in the Skylight app |
 | Photo screensaver | Plus | No, Mantel has its own slideshow |
-| Subscribed calendars from a link, messages, people and labels, rewards | Unknown | Calendar links, people and labels yes; messages and rewards no |
+| Messages, people and labels, rewards | Unknown | People and labels yes; messages and rewards no |
 
-Skylight's own list of Plus features says it is incomplete, so the last row stays unknown until checked.
+Free and Plus come from Skylight's support articles, checked 31 Oct 2026. Skylight's own list of Plus features says it is incomplete, so the last row stays unknown until checked.
 
 ## The big picture
 
