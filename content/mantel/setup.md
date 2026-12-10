@@ -10,21 +10,21 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 
 What it takes to build one, in the order you'd do it. This page is the map; every command is in the full setup guide. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood.
 
-<p class="mantel-cta-row"><a class="mantel-btn mantel-btn-primary" href="https://github.com/dwooods/mantel/blob/main/docs/setup.md"><i class="fa-brands fa-github" aria-hidden="true"></i> Full setup guide</a></p>
-
-<ol class="mantel-path">
-<li><a href="#what-you-need"><span>1</span>What you need</a></li>
-<li><a href="#parts"><span>2</span>Parts</a></li>
-<li><a href="#print-and-assemble"><span>3</span>Print and assemble</a></li>
-<li><a href="#power-and-wiring"><span>4</span>Power</a></li>
-<li><a href="#accounts"><span>5</span>Accounts</a></li>
-<li><a href="#domain-and-access"><span>6</span>Domain and Access</a></li>
-<li><a href="#deploy"><span>7</span>Worker, then Pi</a></li>
-<li><a href="#sign-ins"><span>8</span>Sign-ins</a></li>
-<li class="mantel-path-optional"><a href="#photos-and-texts"><span>9</span>Photos and texts</a></li>
-<li><a href="#check-it-works"><span>10</span>Check it works</a></li>
+<nav class="mantel-steps" aria-label="Build steps">
+<p class="mantel-steps-title">The build in 10 steps</p>
+<ol>
+<li><a href="#what-you-need"><span class="n">1</span><span class="t">What you need</span></a></li>
+<li><a href="#parts"><span class="n">2</span><span class="t">Parts</span></a></li>
+<li><a href="#print-and-assemble"><span class="n">3</span><span class="t">Print and assemble</span></a></li>
+<li><a href="#power-and-wiring"><span class="n">4</span><span class="t">Power and wiring</span></a></li>
+<li><a href="#accounts"><span class="n">5</span><span class="t">Accounts</span></a></li>
+<li><a href="#domain-and-access"><span class="n">6</span><span class="t">Domain and Access</span></a></li>
+<li><a href="#deploy"><span class="n">7</span><span class="t">Worker, then Pi</span></a></li>
+<li><a href="#sign-ins"><span class="n">8</span><span class="t">Sign-ins</span></a></li>
+<li><a href="#photos-and-texts"><span class="n">9</span><span class="t">Photos and texts <em>Optional</em></span></a></li>
+<li><a href="#check-it-works"><span class="n">10</span><span class="t">Check it works</span></a></li>
 </ol>
-<p class="mantel-caption">Dashed: optional. Turn off what you skip in Settings &gt; Display.</p>
+</nav>
 
 {{< head id="what-you-need" eyebrow="Step 1" title="What you need" >}}
 

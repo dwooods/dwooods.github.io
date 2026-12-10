@@ -707,44 +707,71 @@ body:has(.mantel-page) #back-to-top {
 .mantel-page a.mantel-btn.mantel-btn-white, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-white { color: #2d6fa0 !important; border-color: #fff; }
 .mantel-page a.mantel-btn.mantel-btn-light, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-light { color: #fff !important; border-color: rgba(255, 255, 255, .8); }
 
-// Setup: the build path as a row of numbered steps.
-.mantel-path {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin: 1.5rem 0 .4rem !important;
-  padding: 0 !important;
-  list-style: none;
-  counter-reset: mpath;
+// Setup: the 10 build steps as a two-column jump list (1-5 left, 6-10 right).
+.mantel-steps {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.1rem 1.3rem 1.2rem;
+  border: 1px solid rgba(45, 150, 189, .25);
+  @include border-radius(12px);
+  background: rgba(45, 150, 189, .04);
 
-  li {
-    margin: 0;
+  .mantel-steps-title {
+    margin: 0 0 .7rem !important;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #2d96bd;
+  }
 
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      padding: .35rem .8rem .35rem .4rem;
-      @include border-radius(999px);
-      border: 1.5px solid rgba(45, 150, 189, .5);
-      background: rgba(45, 150, 189, .06);
-      font-size: .85rem;
-      font-weight: 600;
-      color: #2d96bd !important;
+  ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    column-gap: 2rem;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+  }
 
-      span {
-        display: inline-block;
-        width: 1.4rem;
-        height: 1.4rem;
-        @include border-radius(50%);
-        background: linear-gradient(135deg, #2d96bd, #7b5cd6);
-        color: #fff !important;
-        font-size: .75rem;
-        line-height: 1.4rem;
-        text-align: center;
-      }
+  li { margin: 0; }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .4rem .5rem;
+    @include border-radius(8px);
+    color: inherit !important;
+    font-weight: 600;
+    font-size: .95rem;
+
+    &:hover { background: rgba(45, 150, 189, .1); }
+
+    .n {
+      flex: 0 0 1.6rem;
+      height: 1.6rem;
+      @include border-radius(50%);
+      background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+      color: #fff;
+      font-size: .8rem;
+      line-height: 1.6rem;
+      text-align: center;
     }
 
-    &.mantel-path-optional a { border-style: dashed; background: transparent; }
+    em {
+      margin-left: .4rem;
+      font-style: normal;
+      font-weight: 500;
+      font-size: .75rem;
+      color: #888;
+    }
+  }
+
+  @media (max-width: 680px) {
+    ol { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
   }
 }
+[theme=dark] .mantel-steps { border-color: rgba(85, 189, 226, .25); background: rgba(85, 189, 226, .05); }
+[theme=dark] .mantel-steps .mantel-steps-title { color: #55bde2; }

@@ -9,7 +9,8 @@
     {{- $toc = dict "enable" false -}}
 {{- end -}}
 
-{{- if ne $toc.enable false -}}
+{{- /* Skip the sidebar when the page has no markdown headings: an empty CONTENTS box helps no one. */ -}}
+{{- if and (ne $toc.enable false) (strings.Contains .TableOfContents "<li>") -}}
     <div class="toc" id="toc-auto">
         <h2 class="toc-title">{{ T "contents" }}</h2>
         <div class="toc-content{{ if eq $toc.auto false }} always-active{{ end }}" id="toc-content-auto"></div>
@@ -39,7 +40,7 @@
         <h2 class="single-subtitle">{{ . }}</h2>
     {{- end -}}
 
-    {{- if ne $toc.enable false -}}
+    {{- if and (ne $toc.enable false) (strings.Contains .TableOfContents "<li>") -}}
         <div class="details toc" id="toc-static" data-kept="{{ if $toc.keepStatic }}true{{ end }}">
             <div class="details-summary toc-title">
                 <span>{{ T "contents" }}</span>
