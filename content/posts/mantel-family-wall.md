@@ -83,9 +83,13 @@ From [`src/ring-alerts.ts`](https://github.com/dwooods/mantel/blob/36d413a/src/r
 
 No polling, and no traffic Ring didn't already send to every browser that asks for alerts. The catch is that it depends on the wording of Ring's alert. If Ring changes "Ding Alert", the popup stops, and the wall's status line says it's not getting rings.
 
-### The tool I tested with was the problem
+### A show while we cook
 
-Testing over Connect got me far, and then it started lying. When the network collapsed during shows, Claude blamed the Pi's Wi-Fi chip and drafted a bug report. Measuring both directions showed the real load: Connect itself, uploading the moving picture to my Mac at up to 100 Mbps. That was one of several confident theories that only testing at the wall disproved. They have [their own post](/posts/mantel-testing-at-the-wall/).
+The wall is our kitchen TV too: music or a show while dinner cooks, and the cooking video from the night's recipe. That turned out to be the hardest thing to get right.
+
+Whenever I watched something on the wall while testing from my Mac, the network collapsed for minutes at a time. Claude was sure it was the Pi's Wi-Fi chip and drafted a bug report. When we measured both directions, the Pi was barely downloading and uploading up to 100 Mbps: the screen-sharing tool I was testing with was streaming the moving picture back to my Mac. On 8 December I disconnected it mid-stall, and the upload dropped to nearly nothing within two seconds. The Wi-Fi chip was innocent.
+
+The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p. On a kitchen screen, across the room from the stove, nobody notices.
 
 ### Nest's seven-day trap
 
