@@ -296,7 +296,7 @@ Pi's files change, but waits while someone is using it.
 | One skylight-mcp package, used as an MCP server and as a library | Mantel's own Skylight client | One reverse-engineered client to keep working, not two |
 | All sign-ins in a Cloudflare Worker's Durable Objects | Keys on the Pi | A stolen or broken Pi gives away nothing; one place refreshes each token |
 | Cloudflare Access in front of everything | Mantel's own logins | Family email sign-in and a revocable service token, with no passwords to store |
-| `workers.dev`, no custom domain | The Worker on our domain | Nothing to gain, and Access, bookmarks and redirects would all move |
+| `workers.dev`, no custom domain | The Worker on a custom domain | Nothing to gain, and Access, bookmarks and redirects would all move |
 | Preview, then commit, with a read-back | Write and hope | Writes reach other people's phones; never a duplicate, never a blind retry |
 | Google Voice, Gmail, Email Routing for texts | A rented SMS number | Free, and needs no phone left on |
 | Nest and Tuya direct from the Worker | Home Assistant | No extra box to run; the keys sit beside the others |
@@ -312,7 +312,7 @@ Pi's files change, but waits while someone is using it.
 | Cloudflare Workers | The phone website and every write. |
 | Cloudflare Durable Objects | One home per secret, so a sign-in never leaves its box. |
 | Cloudflare Access | Family sign-in and the wall's service token. |
-| Cloudflare Email Routing | Receives forwarded texts on the family domain. |
+| Cloudflare Email Routing | Receives forwarded texts on the domain. |
 | Cloudflare R2 | Off-site copy of uploaded photos. |
 | Skylight + skylight-mcp | Events and meals; the library is the only way in. |
 | Google Calendar | Gets events through Skylight's own sync. |

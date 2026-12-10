@@ -100,7 +100,7 @@ Every host name, address and id below is a placeholder: `mantel-worker.your-subd
 `your-team.cloudflareaccess.com`.
 
 The Worker does not have a custom domain. It runs on its `workers.dev` address with Cloudflare Access switched on
-for that route. A domain was bought for one reason: texts to the wall need Cloudflare Email Routing, and Email Routing
+for that route. Mantel needs a domain for one reason: texts to the wall need Cloudflare Email Routing, and Email Routing
 needs a domain on Cloudflare.
 
 ![Cloudflare setup: the Worker on workers.dev behind an Access application with Family and Pi display policies, and a domain used only for Email Routing](/images/mantel/mantel-domain-dns-access.svg)
