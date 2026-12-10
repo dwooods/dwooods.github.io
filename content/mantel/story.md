@@ -31,7 +31,7 @@ Wrote the wall, the Pi server, the cloud Worker, the tests and the deploy script
 
 ## What's next
 
-Buy a 4 GB Pi 5 and run Mantel from a microSD card, so the 8 GB Pi 5 is free for other projects. That will also test two things the FAQ marks as untried: whether [a Pi 5 with less memory](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) is enough, and whether [a microSD card](/mantel/faq/#what-hardware-does-it-need) works.
+Eventually, once Pi prices come down: a 4 GB Pi 5 running Mantel from a microSD card, so the 8 GB Pi 5 is free for other projects. That will also test two things the FAQ marks as untried: whether [a Pi 5 with less memory](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) is enough, and whether [a microSD card](/mantel/faq/#what-hardware-does-it-need) works.
 
 ## Lessons worth borrowing
 
