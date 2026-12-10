@@ -5,7 +5,7 @@ hero: true
 wide: true
 toc: false
 heroTitle: "Everything the family needs, on one wall"
-tagline: "The week, dinner, photos, notes, timers, weather, the house and movie night, on a touchscreen in the kitchen and on every phone in the family. Every clip here is from Mantel's demo mode, with a made-up family."
+tagline: "The week, dinner, photos, notes, timers, weather, the house and your shows and music, on a touchscreen in the kitchen and on every phone in the family. Every clip here is from Mantel's demo mode, with a made-up family."
 description: "What Mantel shows on the wall and the phone, how each feature works, and how our family uses it."
 weight: 2
 type: mantel
@@ -27,7 +27,7 @@ How we use it|#how-our-family-uses-it
 {{< tiles values >}}
 {{< tile title="No subscription" icon="fa-solid fa-wallet" >}}Close to $0 a month on free tiers. The one fixed cost is a domain, about $10 a year.{{< /tile >}}
 {{< tile title="Your photos stay home" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
-{{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and movie night share one wall.{{< /tile >}}
+{{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one wall.{{< /tile >}}
 {{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with an emailed code, then a passkey.{{< /tile >}}
 {{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
 {{< /tiles >}}
@@ -82,7 +82,7 @@ How we use it|#how-our-family-uses-it
 - The screen sleeps at night and wakes on touch
 {{< /feature >}}
 
-{{< feature id="apps-and-music" label="Apps and music" title="Movie night and music, built in" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the wall; video closes when you leave it." >}}
+{{< feature id="apps-and-music" label="Apps and music" title="Shows and music while you cook" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the wall; video closes when you leave it." >}}
 - Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles
 - Music keeps playing behind the calendar and the slideshow
 - Music or a show in the kitchen while you cook
