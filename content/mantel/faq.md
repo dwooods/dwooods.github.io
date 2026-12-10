@@ -8,17 +8,9 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-The questions people ask first. Tap a question to open it.
+The questions people ask first. Tap one to open it.
 
-{{< chips >}}
-Getting one|#getting-one
-Hardware|#hardware
-Family and privacy|#family-and-privacy
-When things go wrong|#when-things-go-wrong
-What it won't do|#what-it-wont-do
-{{< /chips >}}
-
-## Getting one
+{{< head id="getting-one" eyebrow="Start here" title="Getting one" >}}
 
 {{< q "Is this a product I can buy?" >}}No. It's open source (MIT) as a reference build for one family's wall, with no installer or support.{{< /q >}}
 
@@ -36,7 +28,7 @@ What it won't do|#what-it-wont-do
 
 {{< q "Will it work outside the US?" >}}Not without changes. Fahrenheit and mph, US English with a 12-hour clock, US holidays, the Tuya Americas server and Google Voice (US numbers) are built in. The setup guide lists what to change.{{< /q >}}
 
-## Hardware
+{{< head id="hardware" eyebrow="The build" title="Hardware" >}}
 
 {{< q "What hardware does it need?" >}}A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's next on my list to try. See [Hardware and setup](/mantel/setup/).{{< /q >}}
 
@@ -48,7 +40,7 @@ What it won't do|#what-it-wont-do
 
 {{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. Settings > Display turns Meals, Weather, Photos, House or Apps off, and the NAS is optional.{{< /q >}}
 
-## Family and privacy
+{{< head id="family-and-privacy" eyebrow="Your household" title="Family and privacy" >}}
 
 {{< q "How does the rest of the family get in?" >}}Add their email to the Cloudflare Zero Trust list "Family" with one command (`npm run family -- add`); Mantel keeps no list of its own. They sign in on their phone with a PIN sent by email, then can save a passkey, so there are no passwords to manage. Who can text the wall is a separate list you choose from the phone.{{< /q >}}
 
@@ -58,7 +50,7 @@ What it won't do|#what-it-wont-do
 
 {{< q "Where are passwords and keys kept?" >}}Not on the Pi. The wall holds one revocable Cloudflare service token. Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own locked box (a Cloudflare Durable Object). Skylight is signed in once through Mantel's own setup page, so no token is ever pasted anywhere.{{< /q >}}
 
-## When things go wrong
+{{< head id="when-things-go-wrong" eyebrow="Reliability" title="When things go wrong" >}}
 
 {{< q "Does it work offline?" >}}Photos and the last good calendar (up to six hours, marked with its time) keep showing. Changes need the internet.{{< /q >}}
 
@@ -66,7 +58,7 @@ What it won't do|#what-it-wont-do
 
 {{< q "What happens when the Wi-Fi drops?" >}}If the Pi has a second saved Wi-Fi network, the system switches to it by priority; Mantel has no setting for this. The first real switch, on 9 Dec, took about 20 seconds, and it doesn't switch back to the main network by itself. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help. {{< status unproven "the watchdog hasn't had to fire yet" >}}{{< /q >}}
 
-## What it won't do
+{{< head id="what-it-wont-do" eyebrow="Limits" title="What it won't do" >}}
 
 {{< q "What doesn't it do?" >}}On purpose: no chores or rewards, no shopping lists (we use another app), no camera, microphone or voice, no PIN on the wall, and no undo, because a confirm before delete is enough.{{< /q >}}
 
