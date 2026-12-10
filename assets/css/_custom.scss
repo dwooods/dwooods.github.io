@@ -682,3 +682,27 @@ body:has(.mantel-page) #back-to-top {
 }
 
 .mantel-page h2[id] { scroll-margin-top: 5rem; }
+
+// Buttons and pills inside page content: LoveIt colours every content link #2d96bd (pink on hover),
+// which made the primary button's text vanish into its own background. Set each state explicitly.
+.mantel-page {
+  a.mantel-btn { color: #2d96bd !important; border-color: #2d96bd; }
+  a.mantel-btn:hover { color: #237a9b !important; }
+  a.mantel-btn.mantel-btn-primary,
+  a.mantel-btn.mantel-btn-primary:hover { color: #fff !important; }
+  a.mantel-chip { color: #2d96bd !important; }
+  a.mantel-chip:hover { color: #fff !important; }
+  a.mantel-tile:hover { color: #2d96bd !important; }
+
+  [theme=dark] & {
+    a.mantel-btn { color: #55bde2 !important; border-color: #55bde2; }
+    a.mantel-btn:hover { color: #bdebfc !important; }
+    a.mantel-btn.mantel-btn-primary { background: #2d96bd; border-color: #2d96bd; color: #fff !important; }
+    a.mantel-chip { color: #55bde2 !important; border-color: rgba(85, 189, 226, .5); }
+    a.mantel-chip:hover { color: #fff !important; }
+    a.mantel-tile:hover { color: #55bde2 !important; }
+    .mantel-card-cta { color: #55bde2; }
+  }
+}
+.mantel-page a.mantel-btn.mantel-btn-white, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-white { color: #2d6fa0 !important; border-color: #fff; }
+.mantel-page a.mantel-btn.mantel-btn-light, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-light { color: #fff !important; border-color: rgba(255, 255, 255, .8); }
