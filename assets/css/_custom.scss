@@ -613,3 +613,34 @@ body:has(.mantel-page) #back-to-top {
   &:hover { background: #237a9b !important; }
   i, svg { color: #fff; }
 }
+
+// Overview: plain feature name above a tile's action title, and the value badges.
+.mantel-tile .mantel-tile-label {
+  display: block;
+  padding: 0 1rem;
+  margin-bottom: .15rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #7b5cd6;
+}
+
+.mantel-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin: 1.5rem 0 .5rem;
+
+  span {
+    padding: .4rem 1rem .4rem .8rem;
+    @include border-radius(999px);
+    background: rgba(45, 150, 189, .08);
+    border: 1px solid rgba(45, 150, 189, .3);
+    font-size: .9rem;
+    font-weight: 600;
+
+    &::before { content: "✓"; margin-right: .45rem; color: #2d96bd; font-weight: 800; }
+  }
+}
