@@ -43,7 +43,7 @@ Skylight has no official API. Mantel uses [skylight-mcp](https://github.com/dwoo
 {{< tile title="House" href="/mantel/features/#house" >}}Thermostats and lights, one tap.{{< /tile >}}
 {{< tile title="Apps and music" href="/mantel/features/#apps-and-music" >}}Plex, Prime Video, YouTube; music plays on behind the calendar.{{< /tile >}}
 {{< tile title="Holiday themes" href="/mantel/features/#holiday-themes" >}}Scenes and borders on every screen, by date.{{< /tile >}}
-{{< tile title="Wall health" href="/mantel/features/#the-phone-app" >}}The phone shows the wall's own health; the early warning is still unproven.{{< /tile >}}
+{{< tile title="Phone app" href="/mantel/features/#the-phone-app" >}}Calendar, meals and the house from any phone. No app store: sign in and add.{{< /tile >}}
 {{< /tiles >}}
 
 ## Explore Mantel
