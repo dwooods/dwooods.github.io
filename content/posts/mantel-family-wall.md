@@ -83,19 +83,7 @@ No polling, and no traffic Ring didn't already send to every browser that asks f
 
 ### The tool I tested with was the problem
 
-Testing over Connect worked until it didn't, and every time it misled us, it looked like something else.
-
-The screen wouldn't go to sleep at night. While Connect was watching, the Pi's screen tool read the lit screen as "off" and refused to switch it. A sticky-note animation I'd asked for looked broken in a recording, because Connect's frame rate is low and uneven and skipped the whole 0.7-second move. A phone video of the real wall showed it was fine.
-
-The worst one was video. Whenever I watched a show on the wall through Connect, the network collapsed for two to six minutes at a time. Claude blamed the Pi's Wi-Fi chip and drafted a bug report. When we actually measured both directions, the Pi was downloading 2 to 6 Mbps and uploading 60 to 100 Mbps: Connect was streaming the moving picture back to my Mac. On 8 December I disconnected Connect mid-stall and the upload dropped to nearly zero within two seconds. The Wi-Fi chip was innocent, at least of that. I posted on the [Raspberry Pi forum](https://forums.raspberrypi.com/viewtopic.php?t=402150) asking for a way to cap Connect's bitrate.
-
-The same day had one more trap. Plex was choppy on the wall, so I set it to 720p, and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser decodes it in software, and at 720p it's right at the limit. It settled at 480p, which is fine for a kitchen screen. One good session wasn't proof.
-
-Not everything got a cause. On 1 December the wall went white: the browser's page had died and the browser kept showing a blank one in its place. Claude ruled out memory, a runaway script and the graphics chip, then proposed a leak in the screen service. I tested that on the Pi: twenty cycles, and the count barely moved. The cause is still unknown. What's on the wall instead is a watchdog that restarts the browser when the page goes quiet for two minutes.
-
-There are four watchdogs now, for the browser and for three kinds of Wi-Fi trouble. None of them has found a root cause. They restart things; they don't explain anything. The one built for slow Wi-Fi has never had to act, and the slowdowns stopped after we rolled back a Wi-Fi firmware update on 9 December. That might be the fix. A week of quiet would make me believe it.
-
-**NEED (optional):** what the family actually saw when the wall froze or went white. If there's a good moment here, this section gets it.
+Testing over Connect got me far, and then it started lying. When the network collapsed during shows, Claude blamed the Pi's Wi-Fi chip and drafted a bug report. Measuring both directions showed the real load: Connect itself, uploading the moving picture to my Mac at up to 100 Mbps. That was one of several confident theories that only testing at the wall disproved. They have their own post: **NEED: link to the verification post once it has a slug**.
 
 ### Nest's seven-day trap
 
