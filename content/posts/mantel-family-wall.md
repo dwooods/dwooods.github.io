@@ -45,15 +45,36 @@ I didn't read every line. What I did was test. Every feature got tests as it wen
 
 For the first couple of weeks on the Pi I couldn't answer that properly. The touchscreen hadn't arrived, so I tested over Raspberry Pi Connect, which shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it also lied to me in ways I'll come back to. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
 
-Claude was wrong plenty, and confidently. A few that stuck with me:
+Mantel started in a private repo. In the first week of December it had burned through 1,803 of its 2,000 free GitHub Actions minutes, and Actions are free on public repos, so on 8 December all work moved to the [public one](https://github.com/dwooods/mantel). Now every push is public the moment it lands, so a guard checks each change for household details first.
+
+### Where Claude got it wrong
+
+Claude was wrong plenty, and always confidently:
 
 - It gave two confident causes for the slideshow's memory growth. Both were wrong when measured.
 - It said the Pi "peaks at 5 A". That was the power supply's rating.
 - It told me to set a spending cap that Google doesn't offer for that API.
 - The swipe passed every simulated test and failed on the real touchscreen.
+- It proposed a cause for the wall turning white. Tested on the Pi, it was wrong, and the cause is still unknown. A watchdog now restarts the browser when it happens.
+- It merged a change before its test check had passed. It passed later.
+- It spread settings across the screen instead of grouping them.
+- It blamed the Wi-Fi chip, and called Plex fixed after one good afternoon. More on both below.
 - It graded its own design 20 out of 20. A later review found the text too small to read across the room.
 
-Mantel started in a private repo. In the first week of December it had burned through 1,803 of its 2,000 free GitHub Actions minutes, and Actions are free on public repos, so on 8 December all work moved to the [public one](https://github.com/dwooods/mantel). Now every push is public the moment it lands, so a guard checks each change for household details first.
+### Calls I made
+
+Claude built what I described. These were the descriptions:
+
+- Skylight stays where our events live. Mantel writes to it, always with a preview first, and only through the library.
+- Every sign-in gets its own locked box, and no token is ever pasted into a chat.
+- No PIN on the wall, no child-proofing and no undo.
+- Dinner is never hidden on the calendar.
+- Texts to the wall became loose sticky notes. I redesigned them four times in one morning.
+- Thermostats and lights are controlled directly, not through Home Assistant. No lists, no chores and no night dimming.
+- Music keeps playing when you switch back to the calendar, and a kitchen timer stays on screen on every page.
+- Photos go up from a phone without installing anything.
+- The "where" box on a new event looks up real addresses.
+- How far back and forward you can page through events, how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look.
 
 ## What went wrong
 
@@ -107,7 +128,7 @@ You could see it in the timers. Keeping a timer visible took six pull requests o
 
 And you could see it in the design grade. Claude gave its own layout 20 out of 20. It had checked everything it could measure, but nobody had stood across the room and tried to read it.
 
-Other calls were mine for the same reason. Music keeps playing when you switch back to the calendar. Photos go up from a phone on the home network without installing anything. Dinner is never hidden on the calendar. There's no PIN on the wall, no child-proofing and no undo. Every change to the calendar shows a preview before it saves, and on the very first real write the preview caught a typed 10:01 instead of 10:00.
+Even the cautious calls paid off where I could see them. Every change to the calendar shows a preview before it saves, and on the very first real write the preview caught a typed 10:01 instead of 10:00.
 
 **Nothing counted as fixed until it worked on the real wall.** Not in the simulator, not over screen sharing, not after one good afternoon.
 
