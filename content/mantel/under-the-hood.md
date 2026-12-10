@@ -82,7 +82,7 @@ One row per flow, left to right. <span class="mantel-key"><span style="backgroun
 
 ## When something is down
 
-Without the internet, photos and the last good calendar (up to six hours old, marked with its time) keep showing on the wall. Any change needs the internet, and calendar and meal changes also need Skylight.
+Without the internet, photos and the last good calendar (up to six hours old) keep showing on the wall, under a banner that says when it was last fetched. If only Skylight fails, the banner says some events couldn't be read, and the Skylight tile on the phone's Manage page turns red. Any change needs the internet, and calendar and meal changes also need Skylight.
 
 ## Systems used
 

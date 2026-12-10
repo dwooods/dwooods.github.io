@@ -32,7 +32,7 @@ What it won't do|#what-it-wont-do
 
 {{< q "What does it cost to run?" >}}No monthly subscription. Running it costs close to $0 a month, because everything fits in free tiers. The one fixed cost is a domain name, about $10 a year, which texts to the wall need. The parts are a one-time cost.{{< /q >}}
 
-{{< q "Will Google Cloud bill me?" >}}Mantel's Google Cloud project covers Nest and address search (Places), and Places is the part that can bill. Before you turn it on, set a budget with email alerts, cap Places' daily requests and restrict the API key to Places only.{{< /q >}}
+{{< q "Will Google Cloud bill me?" >}}Places (address search) is the one part that can bill, so fence it in. Ours sits in its own Google Cloud project with a $1 budget alert (Google offers no hard cap), Autocomplete capped at 300 requests a day and every other Places method at 0, plus Mantel's own cap of 250 a day. The key only works for Places API (New).{{< /q >}}
 
 {{< q "Will it work outside the US?" >}}Not without changes. Fahrenheit and mph, US English with a 12-hour clock, US holidays, the Tuya Americas server and Google Voice (US numbers) are built in. The setup guide lists what to change.{{< /q >}}
 
@@ -42,13 +42,15 @@ What it won't do|#what-it-wont-do
 
 {{< q "Can I use a Pi 5 with less memory?" >}}Maybe, but only the 8 GB model has run it. Measured on ours in November, the browser peaked at about 1 GB with the calendar, meals and slideshow, before apps, music and the doorbell existed. That points to 2 GB for those alone. For everything the wall does now I'd suggest 4 GB, untested. On a smaller board, turn off Apps in Settings > Display and leave the doorbell off, since each opens its own browser window.{{< /q >}}
 
-{{< q "Is the screen on all night?" >}}No. Set sleep hours in Settings > Display; the screen sleeps at night and wakes on touch.{{< /q >}}
+{{< q "How do updates get onto the wall?" >}}Nothing updates itself. One command from your computer (`npm run deploy:pi`) builds, copies, restarts and checks the wall, and the page reloads itself within about a minute. The cloud side gets a manual `wrangler deploy` after the tests pass.{{< /q >}}
+
+{{< q "Is the screen on all night?" >}}No. Set sleep hours in Settings > Display, under Sleep. The screen sleeps at night, and a touch wakes it for a while.{{< /q >}}
 
 {{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. Settings > Display turns Meals, Weather, Photos, House or Apps off, and the NAS is optional.{{< /q >}}
 
 ## Family and privacy
 
-{{< q "How does the rest of the family get in?" >}}Add their email to the family sign-in list. They sign in on their phone with an emailed code, then a passkey, so there are no passwords to manage. Who can text the wall is a separate list you choose from the phone.{{< /q >}}
+{{< q "How does the rest of the family get in?" >}}Add their email to the Cloudflare Zero Trust list "Family" with one command (`npm run family -- add`); Mantel keeps no list of its own. They sign in on their phone with a PIN sent by email, then can save a passkey, so there are no passwords to manage. Who can text the wall is a separate list you choose from the phone.{{< /q >}}
 
 {{< q "Who can change the calendar?" >}}Anyone at the wall (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
@@ -60,9 +62,9 @@ What it won't do|#what-it-wont-do
 
 {{< q "Does it work offline?" >}}Photos and the last good calendar (up to six hours, marked with its time) keep showing. Changes need the internet.{{< /q >}}
 
-{{< q "What if Skylight goes down?" >}}The wall keeps showing the last good calendar and meals for up to six hours, marked with their time. Photos, weather, timers, the house and the apps keep working. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back. If Skylight changes its API for good, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
+{{< q "What if Skylight goes down?" >}}After a minute the wall shows a banner: "Can't reach the calendar right now. Showing the calendar as it was at 3:42 PM." It keeps the last good week for up to six hours. If only Skylight fails, the banner reads "Some events could not be read just now." On the phone's Manage page the Skylight tile turns red. Photos, weather, timers, the house and the apps keep working. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back. If Skylight changes its API for good, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
 
-{{< q "What happens when the Wi-Fi drops?" >}}It switches to a backup Wi-Fi network if you've set one; the first real switch, on 9 Dec, took about 20 seconds. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help. {{< status unproven "the watchdog hasn't had to fire yet" >}}{{< /q >}}
+{{< q "What happens when the Wi-Fi drops?" >}}If the Pi has a second saved Wi-Fi network, the system switches to it by priority; Mantel has no setting for this. The first real switch, on 9 Dec, took about 20 seconds, and it doesn't switch back to the main network by itself. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help. {{< status unproven "the watchdog hasn't had to fire yet" >}}{{< /q >}}
 
 ## What it won't do
 

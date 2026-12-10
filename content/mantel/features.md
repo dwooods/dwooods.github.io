@@ -28,7 +28,7 @@ How we use it|#how-our-family-uses-it
 {{< tile title="No subscription" icon="fa-solid fa-wallet" >}}Close to $0 a month on free tiers. The one fixed cost is a domain, about $10 a year.{{< /tile >}}
 {{< tile title="Your photos stay home" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
 {{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one wall.{{< /tile >}}
-{{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with an emailed code, then a passkey.{{< /tile >}}
+{{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
 {{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
 {{< /tiles >}}
 
@@ -90,7 +90,7 @@ How we use it|#how-our-family-uses-it
 {{< /feature >}}
 
 {{< feature id="holiday-themes" label="Holiday themes" title="Decorating for every holiday" clip="9a-holiday-christmas" status="works" flip="true" how="Themes follow the date, so the wall changes on its own." >}}
-- Scenes, a tint and a drawn border for eight holidays
+- Scenes, a tint and a drawn border for eight holidays: New Year's Day, Valentine's Day, St. Patrick's Day, Easter, July 4th, Halloween, Thanksgiving and Christmas
 - Emoji in the side rail, and seasonal art in between
 - In December, a tree always sits in the calendar's corner
 {{< /feature >}}
