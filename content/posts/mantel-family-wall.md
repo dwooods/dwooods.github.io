@@ -55,26 +55,21 @@ Claude was wrong plenty, and confidently:
 - The swipe passed every simulated test and failed on the real touchscreen.
 - It proposed a cause for the wall turning white. Tested on the Pi, it was wrong, and the cause is still unknown. A watchdog now restarts the browser when it happens.
 - It merged a change before its test check had passed. It passed later.
-- It spread Settings across six tabs, with Sleep and "keep the calendar up" on different ones and nothing saying which wins. A screen that was correctly dark at 6:00 looked like the wall failing to wake.
-- It blamed the Wi-Fi chip, and called Plex fixed after one good afternoon. More on both below.
-- It graded its own design 20 out of 20. A later review found the text too small to read across the room.
+- It blamed the Wi-Fi chip, called Plex fixed after one good afternoon, spread Settings across six tabs and graded its own design 20 out of 20. More on all four below.
 
 ### Calls I made
 
 Claude built what I described. These were the descriptions:
 
-- Skylight stays where our events live. Mantel writes to it, always with a preview first, and only through the library.
-- Every sign-in is kept in one locked-down place in the cloud, and no token is ever pasted into a chat.
-- No PIN on the wall, no child-proofing and no undo.
-- Dinner is never hidden on the calendar.
-- Texts to the wall became loose sticky notes. I redesigned them four times in one morning.
-- Thermostats and lights are controlled directly, not through Home Assistant. No lists, no chores and no night dimming.
-- Music plays on; films don't. Spotify and Pandora keep playing behind the calendar. Plex, Prime Video and YouTube close when the wall goes idle and never play unseen.
-- Timers float over everything, a card you can drag anywhere on every screen.
-- Photos with no app and no sign-in: anyone on the home Wi-Fi scans a QR code and uploads from their phone's browser.
-- A year of calendar, not two months: four weeks back and 52 forward, with a month picker to jump to any week.
-- The "where" box on a new event looks up real addresses.
-- How each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look.
+- Skylight stays where our events live. Mantel writes to it only through the library, always with a preview first, and every sign-in stays in one locked-down place in the cloud, never pasted into a chat.
+- It's a family screen, not a locked-down one: no PIN, no child-proofing, no undo, and dinner is never hidden on the calendar.
+- Music plays on; films don't. Spotify and Pandora keep playing behind the calendar, while Plex, Prime Video and YouTube close when the wall goes idle.
+- Timers float over every screen, and texts to the wall land as loose sticky notes. I redesigned the notes four times in one morning.
+- Photos go up with no app and no sign-in: anyone on the home Wi-Fi scans a QR code and uploads from their phone's browser.
+- A year of calendar, not two months, and the "where" box on a new event looks up real addresses.
+- Thermostats and lights are controlled directly, not through Home Assistant. No lists, no chores, no night dimming.
+
+The rest was mine too: how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look.
 
 ## What went wrong
 
@@ -122,11 +117,11 @@ It worked, and then a week later the wall said the thermostats were signed out. 
 
 **I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests. What it couldn't do was stand in my kitchen.
 
-You could see it in the Settings screen. Over three weeks it kept getting worse: a new group pushed Status 63 pixels off the screen, and one section needed up to 250 pixels of scrolling. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
+You could see it in the Settings screen. Claude spread it across six tabs, with Sleep on one and "keep the calendar up" on another and nothing saying which wins, so a screen that was correctly dark at 6:00 looked like the wall failing to wake. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
 
 You could see it in the timers. Keeping a timer visible took six pull requests over two days. Each version passed its tests, and each failed once I used it like I would at the stove: a sheet covered it, then a recipe hid it entirely, because recipes open in a second browser window. It ended as a floating card above everything, with the countdown in the recipe window's close bar too.
 
-And you could see it in the design grade. Claude gave its own layout 20 out of 20. It had checked everything it could measure, but nobody had stood across the room and tried to read it.
+And you could see it in the design grade. Claude gave its own layout 20 out of 20. A later review found the text too small to read across the room. Claude had checked everything it could measure, but nobody had stood across the room and tried to read it.
 
 Even the cautious calls paid off where I could see them. Every change to the calendar shows a preview before it saves, and on the very first real write the preview caught a typed 10:01 instead of 10:00.
 
