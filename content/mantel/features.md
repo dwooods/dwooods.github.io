@@ -32,7 +32,7 @@ How we use it|#how-our-family-uses-it
 {{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
 {{< /tiles >}}
 
-{{< head id="plan-the-week" eyebrow="Plan the week" title="The family's week, sorted" >}}
+{{< head id="plan-the-week" eyebrow="Plan the week" title="Herding the family's week" >}}
 
 {{< feature id="calendar" label="Calendar" title="Seeing who's where this week" clip="6-week-to-month-person" status="works" how="Events live in Skylight. Mantel shows a preview, writes the event to Skylight, reads it back, and Skylight syncs it on to Google Calendar." >}}
 - Week and Month views, each event in its person's colour
@@ -56,7 +56,7 @@ How we use it|#how-our-family-uses-it
 - When time is up it wakes the wall and beeps through the monitor
 {{< /feature >}}
 
-{{< head id="stay-in-touch" eyebrow="Stay in touch" title="Reach the wall from anywhere" >}}
+{{< head id="stay-in-touch" eyebrow="Stay in touch" title="Checking in from wherever we are" >}}
 
 {{< feature id="notes-from-texts" label="Notes from texts" title="Texting the kitchen from anywhere" clip="5-text-note-drops" status="works" flip="true" how="Google Voice forwards the text to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. About 30 seconds from send to wall." >}}
 - Anyone on the family list texts the wall's number
@@ -73,7 +73,7 @@ How we use it|#how-our-family-uses-it
 
 <div class="mantel-phones"><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure></div>
 
-{{< head id="enjoy-it" eyebrow="Enjoy it" title="More than a calendar" >}}
+{{< head id="enjoy-it" eyebrow="Enjoy it" title="Making the kitchen the fun room" >}}
 
 {{< feature id="photos-and-the-slideshow" label="Photos" title="Reliving our favorite moments" clip="2-slideshow" status="works" flip="true" how="Photos arrive from a phone or USB stick, or from a Synology NAS folder every hour. The Pi resizes them and strips location data, and they keep showing even offline." >}}
 - A slideshow when nobody is looking at the calendar
@@ -95,7 +95,7 @@ How we use it|#how-our-family-uses-it
 - In December, a tree always sits in the calendar's corner
 {{< /feature >}}
 
-{{< head id="run-the-house" eyebrow="Run the house" title="The house, one tap away" >}}
+{{< head id="run-the-house" eyebrow="Run the house" title="Running the house in our socks" >}}
 
 {{< feature id="weather" label="Weather" title="Grabbing the right jacket" img="/images/mantel/still-weather.jpg" alt="The weather screen: today, the next hours, seven days and what to wear" status="works" how="The Pi reads Open-Meteo and the National Weather Service directly, with no sign-in." >}}
 - Today, the next hours and seven days
@@ -115,7 +115,7 @@ How we use it|#how-our-family-uses-it
 - Change Wi-Fi from the wall
 {{< /feature >}}
 
-{{< head id="how-our-family-uses-it" eyebrow="Day to day" title="How our family uses it" sub="What we do with it most." >}}
+{{< head id="how-our-family-uses-it" eyebrow="Day to day" title="A day in our kitchen" sub="What we do with it most." >}}
 
 {{< tiles steps >}}
 {{< tile title="Putting the week on the wall" >}}Tap + Add on the calendar or the meals, fill it in, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
@@ -127,4 +127,4 @@ How we use it|#how-our-family-uses-it
 {{< tile title="Entertainment while we cook" >}}Prime Video, Plex or YouTube TV on the wall while dinner comes together.{{< /tile >}}
 {{< /tiles >}}
 
-{{< cta title="Want one on your wall?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the build story" secondaryHref="/mantel/story/" >}}
+{{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the build story" secondaryHref="/mantel/story/" >}}
