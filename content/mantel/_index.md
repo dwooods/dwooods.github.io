@@ -6,7 +6,7 @@ tagline: "The kitchen screen that runs our family: who's where, what's for dinne
 description: "A family wall calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
 type: mantel
-draft: false
+draft: true
 date: 2026-12-10
 toc: false
 outputs: ["HTML"]

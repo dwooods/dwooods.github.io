@@ -3,7 +3,7 @@ title: "Under the hood"
 description: "How the pieces fit: the wall, the phone, the cloud worker and the services behind them."
 weight: 6
 type: mantel
-draft: false
+draft: true
 date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
