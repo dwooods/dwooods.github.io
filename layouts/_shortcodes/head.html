@@ -3,4 +3,6 @@
 {{- $id := .Get "id" | default (.Get "title" | urlize) -}}
 {{- $eyebrow := "" -}}{{- with .Get "eyebrow" -}}{{- $eyebrow = printf `<span class="mantel-head-eyebrow">%s</span>` . -}}{{- end -}}
 {{- $sub := "" -}}{{- with .Get "sub" -}}{{- $sub = printf `<p class="mantel-head-sub">%s</p>` (. | markdownify) -}}{{- end -}}
-{{- printf `<div class="mantel-head" id="%s">%s<h2 class="mantel-head-title">%s</h2>%s</div>` $id $eyebrow (.Get "title") $sub | safeHTML -}}
+{{- /* Eyebrows that start with "Step" become a pill on the left of the title (build steps on Setup). */ -}}
+{{- $class := "mantel-head" -}}{{- if hasPrefix (.Get "eyebrow" | default "") "Step" -}}{{- $class = "mantel-head mantel-head-step" -}}{{- end -}}
+{{- printf `<div class="%s" id="%s">%s<h2 class="mantel-head-title">%s</h2>%s</div>` $class $id $eyebrow (.Get "title") $sub | safeHTML -}}

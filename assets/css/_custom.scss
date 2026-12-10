@@ -390,6 +390,32 @@ a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
   }
 }
 
+// Build steps on Setup: "Step N" as a bold pill, left of a left-aligned title.
+.mantel-head.mantel-head-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+  text-align: left;
+
+  .mantel-head-eyebrow {
+    display: inline-block;
+    margin: 0;
+    padding: .45rem 1.1rem;
+    @include border-radius(999px);
+    background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .mantel-head-title {
+    font-size: 2rem;
+    &::after { display: none; }
+  }
+}
+
 @media only screen and (max-width: 680px) {
   .mantel-hero-title { font-size: 2.6rem; }
   .mantel-head .mantel-head-title { font-size: 1.7rem; }
