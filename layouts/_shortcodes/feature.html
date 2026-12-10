@@ -1,0 +1,23 @@
+{{- /* One feature row: media on one side, benefit headline, "what you can do" bullets and how it works on the other.
+       Params: id, label, title, sub, clip (name under /video/mantel/) or img (path), alt, caption, how,
+       status (works|unproven|...), status2 (extra text for an unproven part), flip ("true" puts media on the right).
+       Inner: a markdown bullet list. Output is built as one line so the page's markdown doesn't re-parse it. */ -}}
+{{- $media := "" -}}
+{{- with .Get "clip" -}}
+    {{- $media = printf `<video autoplay loop muted playsinline controls preload="metadata" poster="/images/mantel/%s-poster.jpg"><source src="/video/mantel/%s.mp4" type="video/mp4"></video>` . . -}}
+{{- end -}}
+{{- with .Get "img" -}}
+    {{- $media = printf `<img src="%s" alt="%s" loading="lazy">` . ($.Get "alt") -}}
+{{- end -}}
+{{- with .Get "caption" -}}{{- $media = printf `%s<span class="mantel-feature-caption">%s</span>` $media . -}}{{- end -}}
+{{- $status := "" -}}
+{{- with .Get "status" -}}
+    {{- $labels := dict "works" "Works on our wall" "unproven" "Built, not yet proven" "mysetup" "Tested only on my setup" "parts" "Tested in parts" -}}
+    {{- $status = printf `<span class="mantel-status mantel-status-%s">%s</span>` . (index $labels .) -}}
+{{- end -}}
+{{- with .Get "status2" -}}{{- $status = printf `%s<span class="mantel-status mantel-status-unproven">Built, not yet proven: %s</span>` $status . -}}{{- end -}}
+{{- $sub := "" -}}{{- with .Get "sub" -}}{{- $sub = printf `<p class="mantel-feature-sub">%s</p>` (. | markdownify) -}}{{- end -}}
+{{- $how := "" -}}{{- with .Get "how" -}}{{- $how = printf `<p class="mantel-feature-how"><strong>How it works.</strong> %s</p>` (. | markdownify) -}}{{- end -}}
+{{- $list := .Inner | .Page.RenderString (dict "display" "block") | replaceRE "\n" "" -}}
+{{- $phone := cond (eq (.Get "shape") "phone") " mantel-feature-phone" "" -}}
+{{- printf `<section class="mantel-feature%s%s" id="%s"><div class="mantel-feature-media">%s</div><div class="mantel-feature-body"><span class="mantel-feature-label">%s</span><h3 class="mantel-feature-title">%s</h3>%s<div class="mantel-feature-list">%s</div>%s<div class="mantel-feature-status">%s</div></div></section>` (cond (eq (.Get "flip") "true") " mantel-feature-flip" "") $phone (.Get "id") $media (.Get "label") (.Get "title") $sub $list $how $status | safeHTML -}}

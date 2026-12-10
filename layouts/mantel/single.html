@@ -1,0 +1,5 @@
+{{- define "title" }}{{ if .IsSection }}{{ .Title }}{{ else }}{{ .Title }} · Mantel{{ end }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- partial "mantel/page.html" . -}}
+{{- end -}}

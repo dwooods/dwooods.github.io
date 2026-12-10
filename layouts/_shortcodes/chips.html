@@ -1,0 +1,7 @@
+{{- /* Jump links as pills. Inner: lines of "Text|#anchor". */ -}}
+{{- $out := "" -}}
+{{- range split (trim .Inner "\n ") "\n" -}}
+    {{- $p := split (trim . " ") "|" -}}
+    {{- if eq (len $p) 2 -}}{{- $out = printf `%s<a class="mantel-chip" href="%s">%s</a>` $out (index $p 1) (index $p 0) -}}{{- end -}}
+{{- end -}}
+{{- printf `<nav class="mantel-chips" aria-label="Jump to">%s</nav>` $out | safeHTML -}}

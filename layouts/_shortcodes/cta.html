@@ -1,0 +1,4 @@
+{{- /* Closing call to action band. Params: title, sub, primary, primaryHref, secondary, secondaryHref. */ -}}
+{{- $sub := "" -}}{{- with .Get "sub" -}}{{- $sub = printf `<p>%s</p>` (. | markdownify) -}}{{- end -}}
+{{- $second := "" -}}{{- with .Get "secondary" -}}{{- $second = printf `<a class="mantel-btn mantel-btn-light" href="%s">%s</a>` ($.Get "secondaryHref") . -}}{{- end -}}
+{{- printf `<div class="mantel-cta-band"><h2>%s</h2>%s<div class="mantel-hero-ctas"><a class="mantel-btn mantel-btn-white" href="%s">%s</a>%s</div></div>` (.Get "title") $sub (.Get "primaryHref") (.Get "primary") $second | safeHTML -}}

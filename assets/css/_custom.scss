@@ -26,3 +26,725 @@
     }
   }
 }
+
+// ==============================
+// Mantel product section (/mantel/)
+// ==============================
+
+// Sub-bar under the site header: one link per Mantel page, current one underlined.
+// Scrolls sideways on a phone instead of wrapping.
+.mantel-bar {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: .6rem 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid $global-border-color;
+  font-size: .85rem;
+
+  [theme=dark] & { border-bottom-color: $global-border-color-dark; }
+
+  .mantel-bar-name {
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+
+  .mantel-bar-link.current {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .35em;
+  }
+}
+
+.mantel-kicker {
+  margin: 0;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.mantel-page .single-title { margin-top: .25rem; }
+
+// Status labels, one per claim.
+.mantel-status {
+  display: inline-block;
+  margin: 0 .35rem .35rem 0;
+  padding: .1rem .55rem;
+  @include border-radius(999px);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: middle;
+  color: #1d6b3a;
+  background-color: #e8f5ec;
+
+  &.mantel-status-unproven,
+  &.mantel-status-parts,
+  &.mantel-status-designed { color: #8a5a00; background-color: #fff6e5; }
+  &.mantel-status-mysetup { color: #3b4a6b; background-color: #ecf0f8; }
+}
+
+// Clips: full width on their own, in a row of three inside {{< clips >}}.
+.mantel-clip {
+  margin: 1rem 0;
+
+  video {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    background: #111;
+    @include border-radius(8px);
+  }
+
+  figcaption {
+    margin-top: .35rem;
+    font-size: .85rem;
+    opacity: .75;
+    text-align: center;
+  }
+}
+
+.mantel-clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+
+  .mantel-clip { margin: 0; }
+  .mantel-clip video { aspect-ratio: 16 / 9; height: auto; object-fit: contain; }
+}
+
+// Tile and card grids.
+.mantel-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .9rem;
+  margin: 1rem 0 1.5rem;
+
+  &.mantel-tiles-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+}
+
+.mantel-tile {
+  display: block;
+  padding: .9rem 1rem;
+  border: 1px solid $global-border-color;
+  @include border-radius(8px);
+  color: inherit;
+
+  [theme=dark] & { border-color: $global-border-color-dark; }
+
+  strong { display: block; margin-bottom: .25rem; }
+  .mantel-tile-text { display: block; font-size: .9rem; line-height: 1.5; color: $global-font-color; opacity: .85; }
+
+  [theme=dark] & .mantel-tile-text { color: $global-font-color-dark; }
+}
+
+a.mantel-tile:hover { border-color: currentColor; }
+
+// Photo that doesn't exist yet (drafts only).
+.mantel-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  margin: 1rem 0;
+  padding: 1.5rem;
+  text-align: center;
+  @include border-radius(8px);
+  background: rgba(0, 0, 0, .06);
+  font-size: .9rem;
+
+  [theme=dark] & { background: rgba(255, 255, 255, .06); }
+}
+
+// Feature flows: numbered steps left to right, coloured by where they run.
+.mantel-flow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .5rem 0 1.5rem !important;
+  padding: 0 !important;
+  list-style: none;
+  counter-reset: step;
+}
+
+.mantel-step {
+  counter-increment: step;
+  flex: 1 1 140px;
+  max-width: 220px;
+  padding: .5rem .65rem;
+  @include border-radius(6px);
+  border: 1px solid rgba(0, 0, 0, .12);
+  font-size: .85rem;
+  line-height: 1.45;
+  color: #222;
+
+  &::before {
+    content: counter(step) ". ";
+    font-weight: 700;
+  }
+
+  &.mantel-step-home { background: #eef6ee; }
+  &.mantel-step-cloud { background: #fdf1e3; }
+  &.mantel-step-outside { background: #eaf2fb; }
+  &.mantel-step-person { background: #f4f4f4; }
+}
+
+.mantel-key span {
+  display: inline-block;
+  margin-right: .5rem;
+  padding: 0 .45rem;
+  @include border-radius(4px);
+  color: #222;
+  font-size: .8rem;
+}
+
+.mantel-prevnext {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid $global-border-color;
+  font-weight: 600;
+
+  [theme=dark] & { border-top-color: $global-border-color-dark; }
+}
+
+.mantel-caption {
+  margin-top: -.5rem;
+  font-size: .85rem;
+  opacity: .75;
+  text-align: center;
+}
+
+// Explore Mantel cards: bigger, with an icon and a call to action.
+.mantel-tile.mantel-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: rgba(45, 150, 189, .06);
+  border-color: rgba(45, 150, 189, .35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  [theme=dark] & { background: rgba(45, 150, 189, .12); }
+
+  strong { font-size: 1.15rem; margin-bottom: .4rem; }
+  .mantel-tile-text { font-size: .95rem; flex: 1; }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
+  }
+}
+
+.mantel-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: .9rem;
+  @include border-radius(50%);
+  background: #2d96bd;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.mantel-card-cta {
+  display: block;
+  margin-top: .9rem;
+  font-weight: 600;
+  font-size: .9rem;
+  color: #2d96bd;
+}
+
+// Tiles with a screenshot on top.
+.mantel-tile.mantel-tile-pic {
+  padding: 0 0 .9rem;
+  overflow: hidden;
+
+  .mantel-tile-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top left;
+    margin-bottom: .75rem;
+    border-bottom: 1px solid $global-border-color;
+  }
+
+  strong, .mantel-tile-text { padding: 0 1rem; }
+}
+
+a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
+
+// Two phone screenshots side by side.
+.mantel-phones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+
+  figure { margin: 0; flex: 0 1 260px; }
+  img { width: 100%; border: 1px solid $global-border-color; @include border-radius(12px); }
+}
+
+// ---------- Overview as a product page ----------
+@media only screen and (min-width: 961px) {
+  .page.mantel-overview { width: 80%; max-width: 1080px; }
+}
+
+.mantel-hero {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+
+  .mantel-kicker { color: #2d96bd; opacity: 1; font-weight: 600; }
+}
+
+.mantel-hero-title {
+  margin: .35rem 0 .75rem;
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  background: linear-gradient(90deg, #2d96bd, #7b5cd6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mantel-hero-tagline {
+  max-width: 44rem;
+  margin: 0 auto 1.5rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  opacity: .85;
+}
+
+.mantel-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+}
+
+.mantel-btn {
+  display: inline-block;
+  padding: .6rem 1.3rem;
+  @include border-radius(999px);
+  border: 1px solid #2d96bd;
+  color: #2d96bd;
+  font-weight: 600;
+
+  &:hover { background: rgba(45, 150, 189, .08); }
+
+  &.mantel-btn-primary {
+    background: #2d96bd;
+    color: #fff;
+
+    &:hover { background: #237a9b; color: #fff; }
+  }
+}
+
+.mantel-head {
+  margin: 3.5rem 0 1.5rem;
+  text-align: center;
+
+  .mantel-head-eyebrow {
+    display: block;
+    margin-bottom: .35rem;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #2d96bd;
+  }
+
+  .mantel-head-title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.15;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 3.5rem;
+      height: 4px;
+      margin: .75rem auto 0;
+      @include border-radius(2px);
+      background: linear-gradient(90deg, #2d96bd, #7b5cd6);
+    }
+  }
+
+  .mantel-head-sub {
+    margin: .75rem 0 0;
+    opacity: .75;
+  }
+}
+
+@media only screen and (max-width: 680px) {
+  .mantel-hero-title { font-size: 2.6rem; }
+  .mantel-head .mantel-head-title { font-size: 1.7rem; }
+}
+
+// Even grids on the overview: 3 x 3 feature tiles, 2 x 2 explore cards.
+.mantel-overview {
+  .mantel-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .mantel-tiles.mantel-tiles-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media only screen and (max-width: 960px) {
+  .mantel-overview .mantel-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media only screen and (max-width: 560px) {
+  .mantel-overview .mantel-tiles,
+  .mantel-overview .mantel-tiles.mantel-tiles-cards { grid-template-columns: 1fr; }
+}
+
+.mantel-cta-row { margin: 1rem 0 1.5rem; }
+
+// ---- Features page: jump chips, value cards, zig-zag feature rows, steps, closing band ----
+.mantel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 0 0 1rem;
+}
+
+.mantel-chip {
+  padding: .35rem .9rem;
+  @include border-radius(999px);
+  border: 1px solid rgba(45, 150, 189, .4);
+  background: rgba(45, 150, 189, .06);
+  color: #2d96bd;
+  font-size: .85rem;
+  font-weight: 600;
+
+  &:hover { background: #2d96bd; color: #fff; }
+}
+
+.mantel-tiles.mantel-tiles-values {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+
+  .mantel-card { min-height: 0; padding: 1.2rem 1rem; text-align: center; align-items: center; }
+  .mantel-card-icon { margin-bottom: .7rem; }
+  .mantel-card strong { font-size: 1rem; }
+  .mantel-tile-text { font-size: .85rem; }
+}
+
+.mantel-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin: 2.5rem 0 3.5rem;
+  scroll-margin-top: 5rem;
+
+  &.mantel-feature-flip .mantel-feature-media { order: 2; }
+
+  .mantel-feature-media {
+    position: relative;
+
+    video, img {
+      display: block;
+      width: 100%;
+      height: auto;
+      @include border-radius(12px);
+      box-shadow: 0 12px 32px rgba(20, 40, 80, .18);
+    }
+  }
+
+  &.mantel-feature-phone {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+
+    .mantel-feature-media video, .mantel-feature-media img {
+      width: auto;
+      max-width: 100%;
+      max-height: 560px;
+      margin: 0 auto;
+      @include border-radius(22px);
+    }
+  }
+
+  .mantel-feature-caption { display: block; margin-top: .5rem; font-size: .8rem; opacity: .7; text-align: center; }
+
+  .mantel-feature-label {
+    display: inline-block;
+    margin-bottom: .4rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #7b5cd6;
+  }
+
+  .mantel-feature-title {
+    margin: 0 0 .6rem !important;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .mantel-feature-sub { margin: 0 0 .8rem; opacity: .8; }
+
+  .mantel-feature-list ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin: .4rem 0;
+      padding-left: 1.7rem;
+      line-height: 1.5;
+
+      &::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: .05rem;
+        width: 1.2rem;
+        height: 1.2rem;
+        @include border-radius(50%);
+        background: rgba(45, 150, 189, .15);
+        color: #2d96bd;
+        font-size: .75rem;
+        font-weight: 800;
+        line-height: 1.2rem;
+        text-align: center;
+      }
+    }
+  }
+
+  .mantel-feature-how {
+    margin: 0 0 .9rem;
+    padding: .7rem .9rem;
+    @include border-radius(8px);
+    background: rgba(123, 92, 214, .07);
+    border-left: 3px solid #7b5cd6;
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+
+  .mantel-feature-status { display: flex; flex-wrap: wrap; gap: .4rem; }
+}
+
+.mantel-tiles.mantel-tiles-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  counter-reset: mstep;
+
+  .mantel-tile { position: relative; padding-top: 2.6rem; counter-increment: mstep; }
+  .mantel-tile::before {
+    content: counter(mstep);
+    position: absolute;
+    top: .8rem;
+    left: 1rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    @include border-radius(50%);
+    background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    line-height: 1.6rem;
+    text-align: center;
+  }
+}
+
+.mantel-cta-band {
+  margin: 4rem 0 2rem;
+  padding: 2.75rem 1.5rem;
+  @include border-radius(16px);
+  background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+  color: #fff;
+  text-align: center;
+
+  h2 { margin: 0 0 .5rem !important; color: #fff; font-size: 2rem; font-weight: 800; }
+  p { margin: 0 auto 1.4rem !important; max-width: 36rem; text-align: center !important; opacity: .92; }
+  a { color: inherit; }
+}
+
+.mantel-btn.mantel-btn-white { background: #fff; border-color: #fff; color: #2d6fa0 !important; &:hover { background: #eef4ff; } }
+.mantel-btn.mantel-btn-light { border-color: rgba(255, 255, 255, .8); color: #fff !important; &:hover { background: rgba(255, 255, 255, .15); } }
+
+.mantel-head { scroll-margin-top: 5rem; }
+
+@media only screen and (max-width: 960px) {
+  .mantel-tiles.mantel-tiles-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mantel-tiles.mantel-tiles-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media only screen and (max-width: 680px) {
+  .mantel-feature,
+  .mantel-feature.mantel-feature-phone { grid-template-columns: 1fr; gap: 1.2rem; margin: 2rem 0 2.5rem; }
+  .mantel-feature.mantel-feature-flip .mantel-feature-media { order: 0; }
+  .mantel-feature .mantel-feature-title { font-size: 1.45rem; }
+  .mantel-feature.mantel-feature-phone .mantel-feature-media video { max-height: 460px; }
+  .mantel-tiles.mantel-tiles-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mantel-tiles.mantel-tiles-values .mantel-card:last-child { grid-column: 1 / -1; }
+  .mantel-tiles.mantel-tiles-steps { grid-template-columns: 1fr; }
+}
+
+// Back to top: LoveIt's button, made obvious on Mantel pages and kept on mobile.
+body:has(.mantel-page) #fixed-buttons.animate__fadeOut { animation: none !important; opacity: 1 !important; }
+body:has(.mantel-page) #back-to-top {
+  width: 2.8rem;
+  height: 2.8rem;
+  @include border-radius(50%);
+  background: #2d96bd !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(20, 40, 80, .25);
+  font-size: 1.1rem;
+  line-height: 2.8rem;
+  text-align: center;
+  padding: 0 !important;
+
+  &:hover { background: #237a9b !important; }
+  i, svg { color: #fff; }
+}
+
+// Overview: plain feature name above a tile's action title, and the value badges.
+.mantel-tile .mantel-tile-label {
+  display: block;
+  padding: 0 1rem;
+  margin-bottom: .15rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #7b5cd6;
+}
+
+.mantel-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin: 1.5rem 0 .5rem;
+
+  span {
+    padding: .4rem 1rem .4rem .8rem;
+    @include border-radius(999px);
+    background: rgba(45, 150, 189, .08);
+    border: 1px solid rgba(45, 150, 189, .3);
+    font-size: .9rem;
+    font-weight: 600;
+
+    &::before { content: "✓"; margin-right: .45rem; color: #2d96bd; font-weight: 800; }
+  }
+}
+
+// FAQ: collapsible questions.
+.mantel-faq {
+  margin: .6rem 0;
+  border: 1px solid $global-border-color;
+  @include border-radius(10px);
+  scroll-margin-top: 5rem;
+
+  [theme=dark] & { border-color: $global-border-color-dark; }
+
+  summary {
+    position: relative;
+    padding: .85rem 2.6rem .85rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "+";
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #2d96bd;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    &:hover { color: #2d96bd; }
+  }
+
+  &[open] { border-color: rgba(45, 150, 189, .5); background: rgba(45, 150, 189, .04); }
+  &[open] summary::after { content: "−"; }
+
+  .mantel-faq-a { padding: 0 1rem .9rem; p:last-child { margin-bottom: 0; } }
+}
+
+.mantel-page h2[id] { scroll-margin-top: 5rem; }
+
+// Buttons and pills inside page content: LoveIt colours every content link #2d96bd (pink on hover),
+// which made the primary button's text vanish into its own background. Set each state explicitly.
+.mantel-page {
+  a.mantel-btn { color: #2d96bd !important; border-color: #2d96bd; }
+  a.mantel-btn:hover { color: #237a9b !important; }
+  a.mantel-btn.mantel-btn-primary,
+  a.mantel-btn.mantel-btn-primary:hover { color: #fff !important; }
+  a.mantel-chip { color: #2d96bd !important; }
+  a.mantel-chip:hover { color: #fff !important; }
+  a.mantel-tile:hover { color: #2d96bd !important; }
+
+  [theme=dark] & {
+    a.mantel-btn { color: #55bde2 !important; border-color: #55bde2; }
+    a.mantel-btn:hover { color: #bdebfc !important; }
+    a.mantel-btn.mantel-btn-primary { background: #2d96bd; border-color: #2d96bd; color: #fff !important; }
+    a.mantel-chip { color: #55bde2 !important; border-color: rgba(85, 189, 226, .5); }
+    a.mantel-chip:hover { color: #fff !important; }
+    a.mantel-tile:hover { color: #55bde2 !important; }
+    .mantel-card-cta { color: #55bde2; }
+  }
+}
+.mantel-page a.mantel-btn.mantel-btn-white, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-white { color: #2d6fa0 !important; border-color: #fff; }
+.mantel-page a.mantel-btn.mantel-btn-light, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-light { color: #fff !important; border-color: rgba(255, 255, 255, .8); }
+
+// Setup: the build path as a row of numbered steps.
+.mantel-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.5rem 0 .4rem !important;
+  padding: 0 !important;
+  list-style: none;
+  counter-reset: mpath;
+
+  li {
+    margin: 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .35rem .8rem .35rem .4rem;
+      @include border-radius(999px);
+      border: 1.5px solid rgba(45, 150, 189, .5);
+      background: rgba(45, 150, 189, .06);
+      font-size: .85rem;
+      font-weight: 600;
+      color: #2d96bd !important;
+
+      span {
+        display: inline-block;
+        width: 1.4rem;
+        height: 1.4rem;
+        @include border-radius(50%);
+        background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+        color: #fff !important;
+        font-size: .75rem;
+        line-height: 1.4rem;
+        text-align: center;
+      }
+    }
+
+    &.mantel-path-optional a { border-style: dashed; background: transparent; }
+  }
+}

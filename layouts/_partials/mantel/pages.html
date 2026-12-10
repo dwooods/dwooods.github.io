@@ -1,0 +1,7 @@
+{{- /* Mantel section pages in nav order: the Overview (section page) first, then its pages by weight. */ -}}
+{{- $section := site.GetPage "/mantel" -}}
+{{- $pages := slice $section -}}
+{{- range $section.Pages.ByWeight -}}
+    {{- $pages = $pages | append . -}}
+{{- end -}}
+{{- return $pages -}}
