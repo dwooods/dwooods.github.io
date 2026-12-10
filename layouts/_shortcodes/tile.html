@@ -1,7 +1,9 @@
-{{- /* One tile. Usage: {{< tile title="Photos" href="features/#photos" >}}Short line.{{< /tile >}} */ -}}
+{{- /* One tile or card.
+       Usage: {{< tile title="Photos" href="features/#photos" >}}Short line.{{< /tile >}}
+       Cards also take icon="fa-solid fa-book-open" and cta="Read the story".
+       Output stays on one line so the markdown inside the grid isn't re-parsed. */ -}}
 {{- $href := .Get "href" -}}
-{{- if $href -}}
-<a class="mantel-tile" href="{{ $href }}"><strong>{{ .Get "title" }}</strong><span>{{ .Inner | markdownify }}</span></a>
-{{- else -}}
-<div class="mantel-tile"><strong>{{ .Get "title" }}</strong><span>{{ .Inner | markdownify }}</span></div>
-{{- end -}}
+{{- $tag := cond (ne $href "") "a" "div" -}}
+{{- $icon := "" -}}{{- with .Get "icon" -}}{{- $icon = printf `<span class="mantel-card-icon" aria-hidden="true"><i class="%s"></i></span>` . -}}{{- end -}}
+{{- $cta := "" -}}{{- with .Get "cta" -}}{{- $cta = printf `<span class="mantel-card-cta">%s &rarr;</span>` . -}}{{- end -}}
+{{- printf `<%s class="mantel-tile%s"%s>%s<strong>%s</strong><span class="mantel-tile-text">%s</span>%s</%s>` $tag (cond (ne (.Get "icon") "") " mantel-card" "") (cond (ne $href "") (printf ` href="%s"` $href) "") $icon (.Get "title") (.Inner | markdownify) $cta $tag | safeHTML -}}

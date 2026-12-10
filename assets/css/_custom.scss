@@ -124,7 +124,7 @@
   gap: .9rem;
   margin: 1rem 0 1.5rem;
 
-  &.mantel-tiles-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  &.mantel-tiles-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
 }
 
 .mantel-tile {
@@ -137,9 +137,9 @@
   [theme=dark] & { border-color: $global-border-color-dark; }
 
   strong { display: block; margin-bottom: .25rem; }
-  span { display: block; font-size: .9rem; line-height: 1.5; color: $global-font-color; opacity: .85; }
+  .mantel-tile-text { display: block; font-size: .9rem; line-height: 1.5; color: $global-font-color; opacity: .85; }
 
-  [theme=dark] & span { color: $global-font-color-dark; }
+  [theme=dark] & .mantel-tile-text { color: $global-font-color-dark; }
 }
 
 a.mantel-tile:hover { border-color: currentColor; }
@@ -219,4 +219,47 @@ a.mantel-tile:hover { border-color: currentColor; }
   font-size: .85rem;
   opacity: .75;
   text-align: center;
+}
+
+// Explore Mantel cards: bigger, with an icon and a call to action.
+.mantel-tile.mantel-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: rgba(45, 150, 189, .06);
+  border-color: rgba(45, 150, 189, .35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  [theme=dark] & { background: rgba(45, 150, 189, .12); }
+
+  strong { font-size: 1.15rem; margin-bottom: .4rem; }
+  .mantel-tile-text { font-size: .95rem; flex: 1; }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
+  }
+}
+
+.mantel-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: .9rem;
+  @include border-radius(50%);
+  background: #2d96bd;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.mantel-card-cta {
+  display: block;
+  margin-top: .9rem;
+  font-weight: 600;
+  font-size: .9rem;
+  color: #2d96bd;
 }

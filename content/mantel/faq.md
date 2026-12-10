@@ -54,6 +54,10 @@ Photos and the last good calendar (up to six hours, marked with its time) keep s
 
 Yes. Settings > Display turns Meals, Weather, Photos, House or Apps off, and the NAS is optional.
 
+### What doesn't it do?
+
+On purpose: no chores or rewards, no shopping lists (we use another app), no camera, microphone or voice, no PIN on the wall, and no undo, because a confirm before delete is enough.
+
 ### Is there voice control?
 
 No. The Pi has no microphone.

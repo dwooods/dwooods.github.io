@@ -77,6 +77,12 @@ The parts nobody sees. Two that bit me: use a Personal-type Google client for Ne
 
 {{< status mysetup >}} Only ever run by me, for one household. Treat it as an outline; the repo docs have the details.
 
+Start by cloning the repo:
+
+```bash
+git clone https://github.com/dwooods/mantel.git
+```
+
 1. Worker: clone, configure, deploy with Access off, turn on Cloudflare Access, deploy again (`docs/deploy.md`).
 2. Skylight sign-in through Mantel's own setup page.
 3. Pi kiosk: install the services and the kiosk script, add the Access token, deploy to the Pi (README, `docs/runbook.md`).

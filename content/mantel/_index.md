@@ -49,19 +49,8 @@ Skylight has no official API. Mantel uses [skylight-mcp](https://github.com/dwoo
 ## Explore Mantel
 
 {{< tiles cards >}}
-{{< tile title="Hardware and setup" href="/mantel/setup/" >}}What you need before you start, the parts, the printed cradle and Pi case, and the accounts.{{< /tile >}}
-{{< tile title="Build story" href="/mantel/story/" >}}Five weeks with Claude: what it did, where it was wrong, and the lessons.{{< /tile >}}
-{{< tile title="Under the hood" href="/mantel/under-the-hood/" >}}Architecture and how each feature flows, for builders.{{< /tile >}}
+{{< tile title="Hardware and setup" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}What you need before you start, the parts, the printed cradle and Pi case, and the accounts.{{< /tile >}}
+{{< tile title="Build story" href="/mantel/story/" icon="fa-solid fa-book-open" cta="Read the story" >}}Five weeks with Claude: how it came together, the calls I made, and the lessons worth borrowing.{{< /tile >}}
+{{< tile title="Under the hood" href="/mantel/under-the-hood/" icon="fa-solid fa-diagram-project" cta="See how it works" >}}The architecture and how each feature flows, for builders.{{< /tile >}}
+{{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Hardware and setup first: some things are hard-coded for our house.{{< /tile >}}
 {{< /tiles >}}
-
-## What it doesn't do, on purpose
-
-No chores or rewards. No shopping lists (we use another app). No camera, no microphone, no voice. No PIN on the wall. No undo: a confirm before delete is enough.
-
-## Get the code
-
-Read [Hardware and setup](/mantel/setup/) first: some things are hard-coded for our house. The code is on [GitHub](https://github.com/dwooods/mantel) (MIT).
-
-```bash
-git clone https://github.com/dwooods/mantel.git
-```
