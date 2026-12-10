@@ -58,14 +58,14 @@ Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holida
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
 | UCTRONICS 12 V to 5 V buck converter | 5 V 5 A over USB-C, which is what the Pi 5 wants |
 | 3D-printed cradle (PLA+) | Y-shaped VESA stand that holds the screen (in use) |
-| 3D-printed Pi case (PLA+) | Holds the Pi, converter and splitter (designed, not yet printed) |
+| 3D-printed Pi case (PLA+) | Holds the Pi, converter and splitter (base printing 10 Dec, lid 11 Dec) |
 | Synology DS918+ (already ours) | Photo source and backup for Mantel; also our Plex server. Optional; any Synology running DSM 7 with Synology Photos should do |
 
 {{< head id="print-and-assemble" eyebrow="Step 3" title="Print and assemble" >}}
 
-{{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+, in use since 25 Nov. It's an open frame: no wood, no enclosure. Its holes sit slightly low and were forced to fit; the fix waits on a measurement.
+{{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+, in use since 25 Nov. It's an open frame: no wood, no enclosure. The first print's holes sat slightly low and were forced to fit. After a second print, a revised design was made on 10 Dec.
 
-{{< status designed >}} **The Pi case.** Designed 8 Dec in PLA+, not printed or tested yet. It attaches to the back of the cradle. A closed box about 130 x 130 x 53 mm with a four-screw lid. It slides onto a dovetail rail on the stand's stem and lifts off upward, and holds the Pi (with its cooler and M.2 board), the converter and the splitter, with the cables exiting downward.
+{{< status printing >}} **The Pi case.** Designed 8 Dec in PLA+. The base is printing now (10 Dec) and the lid prints on 11 Dec; it hasn't been fitted or tested yet. It attaches to the back of the cradle. A closed box about 130 x 130 x 53 mm with a four-screw lid. It slides onto a dovetail rail on the stand's stem and lifts off upward, and holds the Pi (with its cooler and M.2 board), the converter and the splitter, with the cables exiting downward.
 
 Any VESA 75 mount works until the print files are published.
 
