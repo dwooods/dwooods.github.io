@@ -334,6 +334,6 @@ Pi's files change, but waits while someone is using it.
   client inside skylight-mcp; the PKCE-style sign-in; the Tuya HMAC signing; the Nest consent and refresh flow; the
   retry timings and the six-hour last-good-week rule.
 - **From the project's build notes, not the code:** why each path was chosen, the 2026-10-31 library decision, the
-  domain purchase for Email Routing, the router DNS problem, and the Personal-type project fix.
+  domain setup for Email Routing, the router DNS problem, and the Personal-type project fix.
 - **Inferred:** that the Access policy names match what is shown here (they are set in the Cloudflare dashboard, not in
   code), and the free or paid status of features in the "Unknown" row.
