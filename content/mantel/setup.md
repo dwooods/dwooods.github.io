@@ -3,7 +3,7 @@ title: "Hardware and setup"
 description: "The parts, the printed cradle, the wiring and the accounts it took."
 weight: 4
 type: mantel
-draft: false
+draft: true
 date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---

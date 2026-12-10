@@ -3,7 +3,7 @@ title: "Build story"
 description: "How I built Mantel with Claude in about five weeks: what worked, what broke, and how I knew."
 weight: 5
 type: mantel
-draft: false
+draft: true
 date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---

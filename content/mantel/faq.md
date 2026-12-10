@@ -3,7 +3,7 @@ title: "FAQ"
 description: "What it costs to run, what hardware works, what happens when things go wrong, and what it doesn't do."
 weight: 3
 type: mantel
-draft: false
+draft: true
 date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
