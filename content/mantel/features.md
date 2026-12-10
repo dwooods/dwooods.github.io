@@ -118,9 +118,8 @@ How we use it|#how-our-family-uses-it
 {{< head id="how-our-family-uses-it" eyebrow="Day to day" title="How our family uses it" sub="What we do with it most." >}}
 
 {{< tiles steps >}}
-{{< tile title="Add an event from the wall" >}}Tap + Add, type the title, pick the day, times, people and calendar, optionally set Repeats, then Preview and Add it.{{< /tile >}}
-{{< tile title="Add an event from your phone" >}}Open the family Mantel address and sign in, tap Add on a day, fill in the form, then Preview and Add it. {{< status parts >}}{{< /tile >}}
-{{< tile title="Add photos from your phone" >}}On the wall: Photos, + Add, From a phone. Scan the QR code, choose photos, Upload. They appear within about a minute. Home Wi-Fi only.{{< /tile >}}
+{{< tile title="Add events, meals and photos on the wall" >}}Tap + Add on the calendar or the meals, fill it in, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
+{{< tile title="Add from your phone" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the wall. For photos, scan the wall's QR code, choose photos and Upload; they appear within about a minute on home Wi-Fi. {{< status parts "adding an event" >}}{{< /tile >}}
 {{< tile title="Text the wall" >}}Send a text to the wall's number. Within a minute or two it drops onto today.{{< /tile >}}
 {{< tile title="Start a kitchen timer" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
 {{< tile title="Cook along with a recipe or video" >}}Tap a day's meals, then the meal, then its recipe or cooking video, and follow along while we prep. Tap Close to come back.{{< /tile >}}
