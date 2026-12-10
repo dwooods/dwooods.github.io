@@ -252,7 +252,7 @@ memory for 10 minutes and never saved to disk.
 
 ### The wall reports its own health
 
-{{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the wall measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes. The story is in [Build story](/mantel/story/#green-tiles-on-a-sick-wall).
+{{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the wall measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes. The story is in [the blog post](/posts/mantel-family-wall/).
 
 {{< flow steps="home:Wall times every call to the last byte|home:Reports every minute|cloud:Worker|person:Manage tiles on the phone: green, amber “Having trouble”, or red" >}}
 
@@ -260,7 +260,7 @@ memory for 10 minutes and never saved to disk.
 
 ### Slow Wi-Fi fixes itself
 
-{{< status unproven >}} Acting since 8 Dec; not yet proven on a real stall. The story is in [Build story](/mantel/story/#the-film-that-broke-only-when-someone-watched-remotely).
+{{< status unproven >}} Acting since 8 Dec; not yet proven on a real stall. The story is in [the blog post](/posts/mantel-family-wall/).
 
 {{< flow steps="home:Test download every 15 minutes|home:Slow for 9 minutes while the internet is reachable|home:Reload the Wi-Fi driver|home:Reboot only if that didn't help (capped daily)" >}}
 
