@@ -89,7 +89,7 @@ The wall is our kitchen TV too: music or a show while dinner cooks, and the cook
 
 Whenever I watched something on the wall while testing from my Mac, the network collapsed for minutes at a time. Claude was sure it was the Pi's Wi-Fi chip and drafted a bug report. When we measured both directions, the Pi was barely downloading and uploading up to 100 Mbps: the screen-sharing tool I was testing with was streaming the moving picture back to my Mac. On 8 December I disconnected it mid-stall, and the upload dropped to nearly nothing within two seconds. The Wi-Fi chip was innocent.
 
-The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p. On a kitchen screen, across the room from the stove, nobody notices.
+The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p, which is fine for a kitchen screen.
 
 ### Nest's seven-day trap
 
