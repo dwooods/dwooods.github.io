@@ -157,6 +157,8 @@ git clone https://github.com/dwooods/mantel.git
 
 {{< head id="photos-and-texts" eyebrow="Step 9, optional" title="Photos and texts" >}}
 
+Skip either one if you like. Turn off what you skip in Settings > Display.
+
 - **Photos:** a NAS share and the hourly photo job, or no NAS with phone and USB uploads plus the cloud copy. [Guide, photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#75-photos).
 - **Texts:** Google Voice, Email Routing and a Gmail filter. [Guide, optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
 
