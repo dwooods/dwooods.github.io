@@ -34,13 +34,13 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 | --- | --- | --- |
 | Calendar and meals | A Skylight account. The calendar is free; meals need Skylight Plus | Yes |
 | The wall and the phone site | Cloudflare and Cloudflare Zero Trust (both free plans), and GitHub to clone the repo | Yes |
-| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same | Yes |
-| Texts to the wall | A domain on Cloudflare, Google Voice and Gmail (US only) | Optional |
-| Address search | A Google Cloud project with the Places API | Optional |
+| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same, and a Windows PC works as well | Yes |
+| Texts to the wall | A domain on Cloudflare, Google Voice and Gmail (US only); ours run on the free tier | Optional |
+| Address search | A Google Cloud project with the Places API; ours runs on the free tier | Optional |
 | Nest thermostats | A Google Cloud project and Google Device Access (one-time fee) | Optional |
 | Smart Life lights and plugs | A Tuya developer account (free trial plan, renewable) | Optional |
 | Photos from a NAS | A Synology NAS | Optional |
-| Off-site photo copy | Cloudflare R2 | Optional |
+| Off-site photo copy | Cloudflare R2; ours runs on the free tier | Optional |
 | Doorbell popup | A Ring doorbell | Optional |
 
 Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holidays, US phone numbers and a 1920x1080 screen. Read [What you will have to change](https://github.com/dwooods/mantel/blob/main/docs/setup.md#what-you-will-have-to-change) before buying parts.
