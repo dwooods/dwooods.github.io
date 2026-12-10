@@ -26,3 +26,197 @@
     }
   }
 }
+
+// ==============================
+// Mantel product section (/mantel/)
+// ==============================
+
+// Sub-bar under the site header: one link per Mantel page, current one underlined.
+// Scrolls sideways on a phone instead of wrapping.
+.mantel-bar {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: .6rem 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid $global-border-color;
+  font-size: .85rem;
+
+  [theme=dark] & { border-bottom-color: $global-border-color-dark; }
+
+  .mantel-bar-name {
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+
+  .mantel-bar-link.current {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .35em;
+  }
+}
+
+.mantel-kicker {
+  margin: 0;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.mantel-page .single-title { margin-top: .25rem; }
+
+// Status labels, one per claim.
+.mantel-status {
+  display: inline-block;
+  margin: 0 .35rem .35rem 0;
+  padding: .1rem .55rem;
+  @include border-radius(999px);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: middle;
+  color: #1d6b3a;
+  background-color: #e8f5ec;
+
+  &.mantel-status-unproven,
+  &.mantel-status-parts,
+  &.mantel-status-designed { color: #8a5a00; background-color: #fff6e5; }
+  &.mantel-status-mysetup { color: #3b4a6b; background-color: #ecf0f8; }
+}
+
+// Clips: full width on their own, in a row of three inside {{< clips >}}.
+.mantel-clip {
+  margin: 1rem 0;
+
+  video {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    background: #111;
+    @include border-radius(8px);
+  }
+
+  figcaption {
+    margin-top: .35rem;
+    font-size: .85rem;
+    opacity: .75;
+    text-align: center;
+  }
+}
+
+.mantel-clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+
+  .mantel-clip { margin: 0; }
+  .mantel-clip video { aspect-ratio: 16 / 9; height: auto; object-fit: contain; }
+}
+
+// Tile and card grids.
+.mantel-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .9rem;
+  margin: 1rem 0 1.5rem;
+
+  &.mantel-tiles-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+}
+
+.mantel-tile {
+  display: block;
+  padding: .9rem 1rem;
+  border: 1px solid $global-border-color;
+  @include border-radius(8px);
+  color: inherit;
+
+  [theme=dark] & { border-color: $global-border-color-dark; }
+
+  strong { display: block; margin-bottom: .25rem; }
+  span { display: block; font-size: .9rem; line-height: 1.5; color: $global-font-color; opacity: .85; }
+
+  [theme=dark] & span { color: $global-font-color-dark; }
+}
+
+a.mantel-tile:hover { border-color: currentColor; }
+
+// Photo that doesn't exist yet (drafts only).
+.mantel-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  margin: 1rem 0;
+  padding: 1.5rem;
+  text-align: center;
+  @include border-radius(8px);
+  background: rgba(0, 0, 0, .06);
+  font-size: .9rem;
+
+  [theme=dark] & { background: rgba(255, 255, 255, .06); }
+}
+
+// Feature flows: numbered steps left to right, coloured by where they run.
+.mantel-flow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .5rem 0 1.5rem !important;
+  padding: 0 !important;
+  list-style: none;
+  counter-reset: step;
+}
+
+.mantel-step {
+  counter-increment: step;
+  flex: 1 1 140px;
+  max-width: 220px;
+  padding: .5rem .65rem;
+  @include border-radius(6px);
+  border: 1px solid rgba(0, 0, 0, .12);
+  font-size: .85rem;
+  line-height: 1.45;
+  color: #222;
+
+  &::before {
+    content: counter(step) ". ";
+    font-weight: 700;
+  }
+
+  &.mantel-step-home { background: #eef6ee; }
+  &.mantel-step-cloud { background: #fdf1e3; }
+  &.mantel-step-outside { background: #eaf2fb; }
+  &.mantel-step-person { background: #f4f4f4; }
+}
+
+.mantel-key span {
+  display: inline-block;
+  margin-right: .5rem;
+  padding: 0 .45rem;
+  @include border-radius(4px);
+  color: #222;
+  font-size: .8rem;
+}
+
+.mantel-prevnext {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid $global-border-color;
+  font-weight: 600;
+
+  [theme=dark] & { border-top-color: $global-border-color-dark; }
+}
+
+.mantel-caption {
+  margin-top: -.5rem;
+  font-size: .85rem;
+  opacity: .75;
+  text-align: center;
+}

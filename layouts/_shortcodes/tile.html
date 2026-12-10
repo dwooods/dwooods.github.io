@@ -1,0 +1,7 @@
+{{- /* One tile. Usage: {{< tile title="Photos" href="features/#photos" >}}Short line.{{< /tile >}} */ -}}
+{{- $href := .Get "href" -}}
+{{- if $href -}}
+<a class="mantel-tile" href="{{ $href }}"><strong>{{ .Get "title" }}</strong><span>{{ .Inner | markdownify }}</span></a>
+{{- else -}}
+<div class="mantel-tile"><strong>{{ .Get "title" }}</strong><span>{{ .Inner | markdownify }}</span></div>
+{{- end -}}

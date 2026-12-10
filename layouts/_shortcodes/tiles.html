@@ -1,0 +1,2 @@
+{{- /* A grid of tiles or cards. Wrap {{< tile >}} shortcodes. Usage: {{< tiles >}} or {{< tiles cards >}} */ -}}
+<div class="mantel-tiles{{ with .Get 0 }} mantel-tiles-{{ . }}{{ end }}">{{ .Inner }}</div>

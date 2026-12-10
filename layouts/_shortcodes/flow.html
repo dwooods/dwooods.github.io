@@ -1,0 +1,13 @@
+{{- /* One feature flow as a row of steps, left to right.
+       steps: "zone:text|zone:text", zone = home, cloud, outside or person. */ -}}
+{{- $zoneNames := dict "home" "At home" "cloud" "Cloudflare" "outside" "Outside service" "person" "A person" -}}
+<div class="mantel-flow">
+    <ol class="mantel-flow-steps">
+        {{- range split (.Get "steps") "|" -}}
+            {{- $parts := split . ":" -}}
+            {{- $zone := index $parts 0 -}}
+            {{- $text := delimit (after 1 $parts) ":" -}}
+            <li class="mantel-step mantel-step-{{ $zone }}" title="{{ index $zoneNames $zone }}">{{ $text | markdownify }}</li>
+        {{- end -}}
+    </ol>
+</div>

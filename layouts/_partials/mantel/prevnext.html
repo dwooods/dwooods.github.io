@@ -1,0 +1,18 @@
+{{- /* Previous and next page in the Mantel section, by weight. */ -}}
+{{- $pages := partial "mantel/pages.html" . -}}
+{{- $i := -1 -}}
+{{- range $index, $p := $pages -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}{{- $i = $index -}}{{- end -}}
+{{- end -}}
+<nav class="mantel-prevnext" aria-label="Previous and next Mantel page">
+    {{- if gt $i 0 -}}
+        {{- with index $pages (sub $i 1) -}}
+            <a class="prev" href="{{ .RelPermalink }}">&larr; {{ .Params.navTitle | default .Title }}</a>
+        {{- end -}}
+    {{- else -}}<span></span>{{- end -}}
+    {{- if and (ge $i 0) (lt (add $i 1) (len $pages)) -}}
+        {{- with index $pages (add $i 1) -}}
+            <a class="next" href="{{ .RelPermalink }}">{{ .Params.navTitle | default .Title }} &rarr;</a>
+        {{- end -}}
+    {{- end -}}
+</nav>

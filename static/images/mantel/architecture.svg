@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 645" width="100%" style="background-color:#fff;max-width:1080px" role="img" aria-label="Mantel architecture: at home, Cloudflare and outside services">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker></defs>
+<g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#161209">
+<text x="10" y="30" font-size="22" font-weight="700">Mantel: what runs where</text>
+<text x="10" y="54" font-size="14" fill="#555">Only the Durable Objects talk to Skylight, Google, Nest and Tuya. The wall holds no sign-ins.</text>
+<rect x="10" y="100" width="320" height="530" rx="12" fill="#eef6ee" stroke="#9cc9a4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="26" y="128" font-weight="700" font-size="18" fill="#333">At home</text>
+<rect x="380" y="100" width="320" height="530" rx="12" fill="#fdf1e3" stroke="#e3b77a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="396" y="128" font-weight="700" font-size="18" fill="#333">Cloudflare</text>
+<rect x="750" y="100" width="320" height="530" rx="12" fill="#eaf2fb" stroke="#8fb3dc" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="766" y="128" font-weight="700" font-size="18" fill="#333">Outside services</text>
+<rect x="30" y="145" width="280" height="80" rx="8" fill="#fff" stroke="#9cc9a4" stroke-width="1.5"/>
+<text x="170.0" y="169" text-anchor="middle" font-weight="700" font-size="16">Synology NAS (optional)</text>
+<text x="170.0" y="191" text-anchor="middle" font-size="13" fill="#333">Where family photos start;</text>
+<text x="170.0" y="209" text-anchor="middle" font-size="13" fill="#333">backup and delete-request shares</text>
+<rect x="30" y="290" width="280" height="110" rx="8" fill="#fff" stroke="#9cc9a4" stroke-width="1.5"/>
+<text x="170.0" y="314" text-anchor="middle" font-weight="700" font-size="16">The wall</text>
+<text x="170.0" y="336" text-anchor="middle" font-size="13" fill="#333">Raspberry Pi 5 + 15.6 in touchscreen</text>
+<text x="170.0" y="354" text-anchor="middle" font-size="13" fill="#333">Chromium kiosk + small Node.js server</text>
+<text x="170.0" y="372" text-anchor="middle" font-size="13" fill="#333">Holds one revocable Cloudflare token,</text>
+<text x="170.0" y="390" text-anchor="middle" font-size="13" fill="#333">no Skylight or Google sign-in</text>
+<rect x="30" y="500" width="280" height="80" rx="8" fill="#fff" stroke="#9cc9a4" stroke-width="1.5"/>
+<text x="170.0" y="524" text-anchor="middle" font-weight="700" font-size="16">Family phones</text>
+<text x="170.0" y="546" text-anchor="middle" font-size="13" fill="#333">Phone website (anywhere);</text>
+<text x="170.0" y="564" text-anchor="middle" font-size="13" fill="#333">photo upload by QR (home Wi-Fi)</text>
+<rect x="400" y="145" width="280" height="62" rx="8" fill="#fff" stroke="#e3b77a" stroke-width="1.5"/>
+<text x="540.0" y="169" text-anchor="middle" font-weight="700" font-size="16">Access</text>
+<text x="540.0" y="191" text-anchor="middle" font-size="13" fill="#333">Family sign-in; the wall’s service token</text>
+<rect x="400" y="250" width="280" height="98" rx="8" fill="#fff" stroke="#e3b77a" stroke-width="1.5"/>
+<text x="540.0" y="274" text-anchor="middle" font-weight="700" font-size="16">Worker</text>
+<text x="540.0" y="296" text-anchor="middle" font-size="13" fill="#333">Phone website, every calendar</text>
+<text x="540.0" y="314" text-anchor="middle" font-size="13" fill="#333">and meal write, smart-home taps;</text>
+<text x="540.0" y="332" text-anchor="middle" font-size="13" fill="#333">keeps an off-site photo copy in R2</text>
+<rect x="400" y="390" width="280" height="80" rx="8" fill="#fff" stroke="#e3b77a" stroke-width="1.5"/>
+<text x="540.0" y="414" text-anchor="middle" font-weight="700" font-size="16">Durable Objects</text>
+<text x="540.0" y="436" text-anchor="middle" font-size="13" fill="#333">One locked box per secret: Skylight,</text>
+<text x="540.0" y="454" text-anchor="middle" font-size="13" fill="#333">Google, home controls, texts</text>
+<rect x="400" y="520" width="280" height="62" rx="8" fill="#fff" stroke="#e3b77a" stroke-width="1.5"/>
+<text x="540.0" y="544" text-anchor="middle" font-weight="700" font-size="16">Email Routing</text>
+<text x="540.0" y="566" text-anchor="middle" font-size="13" fill="#333">Hands forwarded texts to the Worker</text>
+<rect x="770" y="145" width="280" height="62" rx="8" fill="#fff" stroke="#8fb3dc" stroke-width="1.5"/>
+<text x="910.0" y="169" text-anchor="middle" font-weight="700" font-size="16">Open-Meteo + NWS</text>
+<text x="910.0" y="191" text-anchor="middle" font-size="13" fill="#333">Forecast, air quality, alerts</text>
+<rect x="770" y="330" width="280" height="62" rx="8" fill="#fff" stroke="#8fb3dc" stroke-width="1.5"/>
+<text x="910.0" y="354" text-anchor="middle" font-weight="700" font-size="16">Skylight</text>
+<text x="910.0" y="376" text-anchor="middle" font-size="13" fill="#333">Events and meals; syncs to Google</text>
+<rect x="770" y="405" width="280" height="62" rx="8" fill="#fff" stroke="#8fb3dc" stroke-width="1.5"/>
+<text x="910.0" y="429" text-anchor="middle" font-weight="700" font-size="16">Google + Nest</text>
+<text x="910.0" y="451" text-anchor="middle" font-size="13" fill="#333">Places search, thermostats</text>
+<rect x="770" y="480" width="280" height="50" rx="8" fill="#fff" stroke="#8fb3dc" stroke-width="1.5"/>
+<text x="910.0" y="504" text-anchor="middle" font-weight="700" font-size="16">Tuya / Smart Life</text>
+<text x="910.0" y="522" text-anchor="middle" font-size="12" fill="#333">lights and plugs</text>
+<rect x="770" y="550" width="280" height="62" rx="8" fill="#fff" stroke="#8fb3dc" stroke-width="1.5"/>
+<text x="910.0" y="574" text-anchor="middle" font-weight="700" font-size="16">Google Voice + Gmail</text>
+<text x="910.0" y="596" text-anchor="middle" font-size="13" fill="#333">Texts forwarded to email</text>
+<path d="M170 227 L170 288" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)" marker-start="url(#a2)"/>
+<text x="176" y="262" text-anchor="start" font-size="12" fill="#555" font-style="italic">photos in, backups out</text>
+<path d="M170 498 L170 402" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="176" y="455" text-anchor="start" font-size="12" fill="#555" font-style="italic">photos (home Wi-Fi)</text>
+<path d="M312 330 L398 190" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="336" y="322" text-anchor="start" font-size="12" fill="#555" font-style="italic">token</text>
+<path d="M312 540 C 355 540, 350 210, 398 196" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="352" y="455" text-anchor="middle" font-size="12" fill="#555" font-style="italic">sign-in</text>
+<path d="M540 209 L540 248" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M540 350 L540 388" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M682 430 L768 362" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M682 430 L768 436" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M682 434 L768 505" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M768 576 L682 556" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M400 551 L390 551 L390 300 L398 300" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M312 300 L322 300 L322 86 L1010 86 L1010 143" fill="none" stroke="#555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="666" y="80" text-anchor="middle" font-size="12" fill="#555" font-style="italic">weather, read directly by the Pi (no sign-in)</text>
+</g></svg>

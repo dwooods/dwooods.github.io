@@ -1,0 +1,11 @@
+{{- /* A short muted, looping clip with a poster image. Videos don't zoom.
+       Usage: {{< clip src="1-week-with-dinner" caption="..." >}}
+       Files: /video/mantel/<src>.mp4 and /images/mantel/<src>-poster.jpg */ -}}
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" -}}
+<figure class="mantel-clip">
+    <video autoplay loop muted playsinline controls preload="metadata" poster="/images/mantel/{{ $src }}-poster.jpg"{{ with $caption }} aria-label="{{ . }}"{{ end }}>
+        <source src="/video/mantel/{{ $src }}.mp4" type="video/mp4">
+    </video>
+    {{- with $caption -}}<figcaption>{{ . | markdownify }}</figcaption>{{- end -}}
+</figure>

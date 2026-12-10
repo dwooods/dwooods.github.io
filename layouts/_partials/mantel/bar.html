@@ -1,0 +1,13 @@
+{{- /* The MANTEL sub-bar: every page in the section, current one marked. */ -}}
+{{- $current := . -}}
+<nav class="mantel-bar" aria-label="Mantel pages">
+    <span class="mantel-bar-name">MANTEL</span>
+    {{- range partial "mantel/pages.html" . -}}
+        {{- $label := .Params.navTitle | default .Title -}}
+        {{- if eq .RelPermalink $current.RelPermalink -}}
+            <a href="{{ .RelPermalink }}" class="mantel-bar-link current" aria-current="page">{{ $label }}</a>
+        {{- else -}}
+            <a href="{{ .RelPermalink }}" class="mantel-bar-link">{{ $label }}</a>
+        {{- end -}}
+    {{- end -}}
+</nav>
