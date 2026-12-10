@@ -84,9 +84,9 @@ Claude built what I described. These were the descriptions:
 
 I wanted a popup on the wall when someone rings the doorbell. Ring's alerts never arrived through the library Mantel uses for Ring, even after its push receiver was fixed. Claude's proposal was to poll: ask Ring every few seconds whether anyone had rung.
 
-I said no. **NEED:** why, in your words. (My guess, which you can replace: polling a service with no official API, all day, from our home, is the kind of traffic that gets an account noticed, and a doorbell alert that's ten seconds late is worse than useless.)
+I said no. I'm against polling. I'd rather the doorbell tell us when it rings than have the wall keep asking.
 
-So I went looking myself. Searching ring.com, I found its Notification Preferences, and inside them, Web Push Notifications: alerts sent to a web browser, switched on per device. Mantel already runs in Chromium. So the Pi keeps a hidden ring.com window signed in with alerts on, Chromium hands each alert to the desktop's notification service like any other website would, and Mantel listens there:
+So I went looking myself. I searched ring.com and found its Notification Preferences, and inside them, Web Push Notifications: alerts sent to a web browser, switched on per device. Mantel already runs in Chromium. So the Pi keeps a hidden ring.com window signed in with alerts on, Chromium hands each alert to the desktop's notification service like any other website would, and Mantel listens there:
 
 ```ts
 /** ring.com's own alerts start their text with its address (Chromium puts the site first). */
@@ -116,9 +116,9 @@ The same day, Plex was choppy, so I capped it at 720p and it played smoothly all
 
 ### Nest's seven-day trap
 
-**NEED:** what you saw (the thermostat tile signed out a week later?), how long until it was traced to Google's Testing mode, and how it felt.
+Controlling the thermostats from the wall took more Google paperwork than code. Google charges a one-time $5 Device Access fee before any app can reach Nest devices, which I paid on 2 December. Then it wants two separate projects: Device Access, which decides which devices an app may touch, and a Google Cloud project, which holds the sign-in the Worker uses.
 
-What's true now: a Google sign-in app left in Testing mode loses its sign-in after seven days, so the wall said the thermostats were signed out. The fix was a Personal-type client, which only my own account can sign in to, with no seven-day limit and no review. Separately, Google's Device Access, which lets an app talk to Nest thermostats at all, has a one-time $5 fee.
+It worked, and then a week later the wall said the thermostats were signed out. A Google sign-in app left in Testing mode gets sign-ins that expire after seven days. That's Google's rule for unpublished apps. The way out is to publish the app, which normally means a home page, a privacy policy and sometimes Google's review, and the Publish button stayed greyed out for me anyway. The fix was a Personal-type project, meant for your own use, whose sign-ins don't carry the seven-day limit. On 10 December, a week after the switch, I changed a thermostat from the wall and it took.
 
 ## Lessons
 
