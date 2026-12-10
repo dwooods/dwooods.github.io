@@ -118,11 +118,11 @@ How we use it|#how-our-family-uses-it
 {{< head id="how-our-family-uses-it" eyebrow="Day to day" title="How our family uses it" sub="What we do with it most." >}}
 
 {{< tiles steps >}}
-{{< tile title="Add events, meals and photos on the wall" >}}Tap + Add on the calendar or the meals, fill it in, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
-{{< tile title="Add from your phone" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the wall. For photos, scan the wall's QR code, choose photos and Upload; they appear within about a minute on home Wi-Fi. {{< status parts "adding an event" >}}{{< /tile >}}
-{{< tile title="Text the wall" >}}Send a text to the wall's number. Within a minute or two it drops onto today.{{< /tile >}}
-{{< tile title="Start a kitchen timer" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
-{{< tile title="Cook along with a recipe or video" >}}Tap a day's meals, then the meal, then its recipe or cooking video, and follow along while we prep. Tap Close to come back.{{< /tile >}}
+{{< tile title="Putting the week on the wall" >}}Tap + Add on the calendar or the meals, fill it in, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
+{{< tile title="Planning from the couch" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the wall. For photos, scan the wall's QR code, choose photos and Upload; they appear within about a minute on home Wi-Fi. {{< status parts "adding an event" >}}{{< /tile >}}
+{{< tile title="Leaving each other notes" >}}Send a text to the wall's number. Within a minute or two it drops onto today.{{< /tile >}}
+{{< tile title="Rescuing the garlic bread" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
+{{< tile title="Cooking along with the pros" >}}Tap a day's meals, then the meal, then its recipe or cooking video, and follow along while we prep. Tap Close to come back.{{< /tile >}}
 {{< tile title="Dancing while we cook" >}}Open Apps and tap Spotify or Pandora. The music keeps playing when we go back to the calendar.{{< /tile >}}
 {{< tile title="Entertainment while we cook" >}}Prime Video, Plex or YouTube TV on the wall while dinner comes together.{{< /tile >}}
 {{< /tiles >}}
