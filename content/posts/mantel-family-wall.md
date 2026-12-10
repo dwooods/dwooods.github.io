@@ -57,7 +57,7 @@ Claude was wrong plenty, and always confidently:
 - The swipe passed every simulated test and failed on the real touchscreen.
 - It proposed a cause for the wall turning white. Tested on the Pi, it was wrong, and the cause is still unknown. A watchdog now restarts the browser when it happens.
 - It merged a change before its test check had passed. It passed later.
-- It spread settings across the screen instead of grouping them.
+- It spread Settings across six tabs, with Sleep and "keep the calendar up" on different ones and nothing saying which wins. A screen that was correctly dark at 6:00 looked like the wall failing to wake.
 - It blamed the Wi-Fi chip, and called Plex fixed after one good afternoon. More on both below.
 - It graded its own design 20 out of 20. A later review found the text too small to read across the room.
 
@@ -71,10 +71,12 @@ Claude built what I described. These were the descriptions:
 - Dinner is never hidden on the calendar.
 - Texts to the wall became loose sticky notes. I redesigned them four times in one morning.
 - Thermostats and lights are controlled directly, not through Home Assistant. No lists, no chores and no night dimming.
-- Music keeps playing when you switch back to the calendar, and a kitchen timer stays on screen on every page.
-- Photos go up from a phone without installing anything.
+- Music plays on; films don't. Spotify and Pandora keep playing behind the calendar. Plex, Prime Video and YouTube close when the wall goes idle and never play unseen.
+- Timers float over everything, a card you can drag anywhere on every screen.
+- Photos with no app and no sign-in: anyone on the home Wi-Fi scans a QR code and uploads from their phone's browser.
+- A year of calendar, not two months: four weeks back and 52 forward, with a month picker to jump to any week.
 - The "where" box on a new event looks up real addresses.
-- How far back and forward you can page through events, how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look.
+- How each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look.
 
 ## What went wrong
 
