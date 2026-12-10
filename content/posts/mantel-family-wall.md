@@ -11,7 +11,7 @@ summary: "Claude wrote nearly all the code for our new kitchen screen. The parts
 
 {{< clip src="1-week-with-dinner" caption="Mantel's week view with dinner on each day. Recorded in demo mode with a made-up family, not ours." >}}
 
-**NEED (hook):** one or two sentences, in your words, on what was wrong with the Skylight on our wall, or the moment that made you start on 31 October.
+I wanted a family calendar that works the way we do, without every new feature sitting behind another subscription. So I built one.
 
 Five weeks later, a Raspberry Pi touchscreen on our kitchen wall shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music while we cook, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
 
@@ -19,7 +19,9 @@ I call it Mantel. The product pages show [what it does](/mantel/). This post is 
 
 ## Why I built this
 
-**NEED:** why the Skylight screen wasn't enough. What did you want it to do that it couldn't?
+We use Skylight every day, and I kept running into the same wall: the features I wanted either weren't there, or came with a price tag. I didn't want to wait for someone else's roadmap, or pay for each idea one at a time. I'm a product person, and this was a product I use every day. I wanted to build the whole experience end to end, the screen, the phone and everything behind them, with the features I couldn't find anywhere else.
+
+Claude was the workhorse. The problem, the design and the ideas were mine.
 
 This is my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
 
