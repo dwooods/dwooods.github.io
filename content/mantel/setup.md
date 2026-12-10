@@ -37,7 +37,7 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 | Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same, and a Windows PC works as well | Yes |
 | Texts to the wall | A domain on Cloudflare, Google Voice and Gmail (US only); ours run on the free tier | Optional |
 | Address search | A Google Cloud project with the Places API; ours runs on the free tier | Optional |
-| Nest thermostats | A Google Cloud project and Google Device Access (one-time fee) | Optional |
+| Nest thermostats | A Google Cloud project and Google Device Access (one-time $5 fee) | Optional |
 | Smart Life lights and plugs | A Tuya developer account (free trial plan, renewable) | Optional |
 | Photos from a NAS | A Synology NAS | Optional |
 | Off-site photo copy | Cloudflare R2; ours runs on the free tier | Optional |
@@ -91,7 +91,7 @@ The parts nobody sees. Two that bit me: use a Personal-type Google client for Ne
 
 **Skylight.** Signed in once through Mantel's own setup page, never by pasting a token anywhere. One Skylight integration, used two ways: [skylight-mcp](https://github.com/dwooods/skylight-mcp) runs as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. It is not two separate integrations.
 
-**Synology NAS (optional).** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests.
+**Synology NAS (optional).** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests. Without a NAS, photos come from phones on the home Wi-Fi and USB sticks, with the off-site copy in R2. You lose the hourly feed from the family's photo library and the backup copy on the NAS.
 
 {{< head id="domain-and-access" eyebrow="Step 6" title="Domain, DNS and Access" >}}
 

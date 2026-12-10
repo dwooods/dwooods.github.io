@@ -157,7 +157,7 @@ error on the wall. Group texts and pictures are not supported.
 Nest goes through Google's official Smart Device Management API, and Google splits the setup into two projects. The
 **Device Access project** decides which Nest devices and permissions you may use. The **Google Cloud project** holds the
 Smart Device Management API and the sign-in client the Worker uses to get tokens. Device Access also charges every
-developer a one-time registration fee before they can reach Nest devices, which works as an identity check so random
+developer a one-time $5 registration fee before they can reach Nest devices, which works as an identity check so random
 apps can't build thermostat control. It is not a subscription.
 
 ![Nest: one-time Google Cloud and Device Access setup, then each tap goes from the Pi through the Worker to Google's Smart Device Management API](/images/mantel/mantel-nest.svg)
@@ -167,7 +167,7 @@ that's Google's rule for unpublished apps. Publishing it properly needs a home p
 Google's review, and the Publish button stayed greyed out for us. The fix was a separate Google Cloud project made
 with the **Personal** user type, meant for your own use: only the account that created it can sign in, and its
 tokens don't carry the Testing limit, so no publishing or review. The Device Access project was then pointed at that
-project's client. {{< status unproven "the switch is a week old; one thermostat change on House past day 7 will confirm it held" >}}
+project's client. {{< status works "a thermostat change more than 7 days after the switch went through" >}}
 
 **Limits:** Mantel reads Nest at most once every 50 seconds whoever asks, and the wall reads only while House is open.
 Changes are capped at 30 in ten minutes. Google's own refusals (Eco on, thermostat off, no fan) come back as one plain
