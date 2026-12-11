@@ -127,4 +127,4 @@ Day to day|#day-to-day
 {{< tile title="Entertainment while you cook" >}}Prime Video, Plex or YouTube TV on the wall while dinner comes together.{{< /tile >}}
 {{< /tiles >}}
 
-{{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the build story" secondaryHref="/mantel/story/" >}}
+{{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-family-wall/" >}}

@@ -14,7 +14,7 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Is this a product I can buy?" >}}No. It's open source (MIT) as a reference build for one family's wall, with no installer or support.{{< /q >}}
 
-{{< q "Do I need to know how to code?" >}}No, but you need to be comfortable in a terminal. You clone the repo, set up a few cloud accounts and a domain, and follow the setup guide. Claude wrote most of the code; [How it was built](/mantel/story/) says how. Start at [Build your own](/mantel/setup/).{{< /q >}}
+{{< q "Do I need to know how to code?" >}}No, but you need to be comfortable in a terminal. You clone the repo, set up a few cloud accounts and a domain, and follow the setup guide. Claude wrote most of the code; [the blog post](/posts/mantel-family-wall/) says how. Start at [Build your own](/mantel/setup/).{{< /q >}}
 
 {{< q "Does it need a Skylight account?" >}}Yes. Events and calendar sync are on Skylight's free plan. Meals are a Skylight Plus feature, which we pay for; without Plus, turn Meals off in Settings > Display.{{< /q >}}
 

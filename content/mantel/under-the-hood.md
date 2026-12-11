@@ -6,6 +6,7 @@ type: mantel
 draft: true
 date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
+aliases: ["/mantel/story/"]
 ---
 
 How the pieces fit: what lives at home, what runs in the cloud, which outside services it talks to, how each feature flows through them, and what the wall shows when something breaks. The accounts behind all this are on [Build your own](/mantel/setup/#accounts).
@@ -350,3 +351,15 @@ Pi's files change, but waits while someone is using it.
   domain setup for Email Routing, the router DNS problem, and the Personal-type project fix.
 - **Inferred:** that the Access policy names match what is shown here (they are set in the Cloudflare dashboard, not in
   code), and the free or paid status of features in the "Unknown" row.
+
+## How it was built
+
+Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
+
+| Date | What happened |
+| --- | --- |
+| 31 Oct | First commit: the photo screensaver. |
+| 14–15 Nov | First run on the Pi. Events are written to Skylight, which syncs them to Google. |
+| Late Nov | Meals, weather, holiday themes, photos from phone and USB. |
+| 1–8 Dec | The public repo goes live. Smart home, apps, texts to the wall, the phone website, timers and music. |
+| 9 Dec | Demo mode, used for every clip on these pages. |
