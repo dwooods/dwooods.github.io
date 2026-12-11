@@ -92,16 +92,23 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 | Google access token (an hour long, traded for with the service account key; no refresh token) | `GoogleSession` Durable Object | Only that object |
 | Who may text the wall | `TextsBox` Durable Object | The Worker. Numbers never appear in a URL or a log |
 | Account ids, team domain, Access audience tag | A config file that git ignores | Deploys from the Mac |
-| The Pi's Access service token | A root-only file on the Pi | The Mantel server |
-| Ring token | On the Pi, under the doorbell service's own user | Only the doorbell service |
-| ring.com, Plex, YouTube and music sign-ins | Browser profiles on the Pi | The hidden ring.com window and the viewer window |
-| NAS account password | A root-only file on the Pi | The SMB mounts |
-| Wi-Fi passwords | NetworkManager on the Pi | Only the Mantel server may change networks, through a polkit rule |
+| The Pi's Access service token | A root-only file on the Pi, loaded into the Mantel server when it starts | The Mantel server |
+| Ring token | On the Pi, under the doorbell service's own user | Only the doorbell service. It is the whole Ring account (live view and recorded video), so use a wall-only Ring account added as a Shared User |
+| ring.com, Plex, YouTube and music sign-ins | Browser profiles on the Pi | The hidden ring.com window and the viewer window. A YouTube sign-in is a Google account, so use a wall-only one |
+| NAS account password | A root-only file on the Pi | The SMB mounts. The server can write delete requests through the mounts; the NAS checks each one |
+| Wi-Fi passwords | NetworkManager on the Pi | Only the Mantel server may change networks, through a polkit rule, which probably also lets it read the saved passwords (not verified) |
 {.wide}
 
 The Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. It does hold the Ring token, a
 NAS account and the streaming sign-ins, so a stolen Pi means revoking the service token, changing the NAS account's
 password and signing out of Ring and the apps.
+
+**From the internet:** nothing outside can open a connection to the wall. The only ways in are Raspberry Pi Connect,
+protected by the Raspberry Pi ID with two-factor, and the browsers' own page fetches. The local services Mantel adds
+answer only on the Pi itself, except photo upload, which the home network can reach on purpose. Uploads are checked by
+their first bytes, converted, and stripped of location before they show. Security updates install automatically,
+including Chromium; the kernel, firmware and graphics drivers are held back and updated by hand, because a graphics
+update once left the wall dark.
 
 ## How each feature flows
 
@@ -331,7 +338,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 
 | System | What Mantel uses it for |
 | --- | --- |
-| Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js 20 | The wall: kiosk browser and the small local server. |
+| Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js | The wall: kiosk browser and the small local server. |
 | Cloudflare Workers | Every read and write, and the phone website. |
 | Cloudflare Durable Objects | One home per secret, so a sign-in never leaves its box. |
 | Cloudflare Access | Family sign-in and the wall's service token. |

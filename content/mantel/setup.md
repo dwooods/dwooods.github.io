@@ -182,7 +182,7 @@ git clone https://github.com/dwooods/mantel.git
 ```
 
 1. **The Worker:** sign Wrangler in, make your config, deploy with Access off, turn Access on, deploy again, then add the Pi's service token. [Guide, step 4](https://github.com/dwooods/mantel/blob/main/docs/setup.md#4-the-worker-cloudflare).
-2. **The Pi:** flash Raspberry Pi OS (64-bit) with desktop, the Debian 13 release with the labwc desktop; turn on desktop autologin; install Node 22 from NodeSource (ours still runs Node 20, which is past end of life; 22 is untested on the wall); then the services, the kiosk and the Access token. [Guide, step 7](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi).
+2. **The Pi:** flash Raspberry Pi OS (64-bit) with desktop, the Debian 13 release with the labwc desktop; turn on desktop autologin; install Node 22 from NodeSource; then the services, the kiosk and the Access token. [Guide, step 7](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi).
 3. **Ship it:** `npm run deploy:pi` from your computer builds, copies, restarts and runs a smoke check.
 
 {{< head id="sign-ins" eyebrow="Step 8" title="Sign-ins" >}}
@@ -205,6 +205,16 @@ Turn off what you skip in Settings > Display.
 - Add a test event from the wall's + button, see it in the Skylight app, then delete it from the wall.
 - Leave the wall alone for 5 minutes: the slideshow starts.
 - On a phone, Manage shows the wall as green.
+
+**Lock down the Pi.** Before the wall goes up:
+
+1. Turn on two-factor for your Raspberry Pi ID if you use Raspberry Pi Connect.
+2. Check that your router has no port forwards to the Pi and that UPnP is off.
+3. Install unattended-upgrades and add the Raspberry Pi archive, which is where Chromium comes from. Hold back the kernel, firmware and Mesa if a bad update would leave your wall dark.
+4. Turn off anything you didn't set up for the wall, such as file sharing (Samba), remote desktop (xrdp) and rpcbind.
+5. Use ssh keys only, and turn password login off.
+6. Use wall-only accounts for Ring and for any Google or streaming sign-in on the wall.
+7. Give the NAS account SMB access only, with no DSM or app access, so its password is useless from outside.
 
 When something isn't right, [what the wall shows when things fail](/mantel/under-the-hood/#when-things-fail-and-what-the-wall-shows) says what each state means and what fixes it.
 
