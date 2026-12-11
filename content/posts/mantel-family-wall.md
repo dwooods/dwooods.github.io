@@ -29,7 +29,7 @@ The first plan was the opposite. On 11 November Mantel's first real events went 
 
 ![The wall and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
 
-There are three parts. The wall is a Raspberry Pi 5 driving a 15.6 inch touchscreen, running the page in a full-screen browser. The phones use a small website, so nobody installs an app. Both talk to one Cloudflare Worker, a small program on Cloudflare's network that holds the sign-ins for Skylight, Google, the thermostats and the smart plugs. A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in Cloudflare.
+There are three parts. The wall is a Raspberry Pi 5 driving a 15.6 inch touchscreen, running the page in a full-screen browser. The phones use a small website, so nobody installs an app. Both talk to one Cloudflare Worker, a small program on Cloudflare's network that holds the sign-ins for Skylight, Google, the thermostats and the smart plugs. A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in Cloudflare, the key that lets it reach the Worker, and it's cut off.
 
 The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow, if you want the details.
 
