@@ -34,7 +34,7 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 | --- | --- | --- |
 | Calendar and meals | A Skylight account. The calendar is free; meals need Skylight Plus | Yes |
 | The wall and the phone site | Cloudflare and Cloudflare Zero Trust (both free plans), and GitHub to clone the repo | Yes |
-| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same, and a Windows PC works as well | Yes |
+| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same, and a Windows PC should work too | Yes |
 | Texts to the wall | A domain on Cloudflare, Google Voice and Gmail (US only); ours run on the free tier | Optional |
 | Address search | A Google Cloud project with the Places API; ours runs on the free tier | Optional |
 | Nest thermostats | A Google Cloud project and Google Device Access (one-time $5 fee) | Optional |
@@ -52,7 +52,7 @@ Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holida
 | Raspberry Pi 5, 8 GB | The computer. The only size tested; 4 GB is a cautious, untested suggestion (see the [FAQ](/mantel/faq/)) |
 | Raspberry Pi Active Cooler | Clip-on heatsink and fan, for a browser that never closes |
 | Waveshare PCIe to M.2 HAT+ | Adapter for an NVMe drive (optional) |
-| Any M.2 2230 NVMe SSD | Storage, ours is 512 GB (optional: I already had one; microSD is untested, and next on my list) |
+| Any M.2 2230 NVMe SSD | Storage, ours is 512 GB (optional: I already had one; microSD is untested, and something I plan to try) |
 | HOWENS 15.6 in IPS touchscreen | 1920x1080, 10-point touch, VESA 75 mount, 12 V. Mantel's layout is measured for 1920x1080 |
 | Mean Well 12 V 5 A power supply | One 60 W supply for everything |
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
@@ -79,17 +79,17 @@ One 12 V supply, split two ways: one lead to the screen, one to the converter, w
 
 The parts nobody sees. Two that bit me: use a Personal-type Google client for Nest, because a Testing one signs you out every 7 days. And Tuya's free IoT Core plan starts as a trial you have to extend; Mantel warns two weeks before it ends.
 
-**Google, for the Nest thermostats.** A Device Access project, a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. Left in Testing mode, Google signed it out every 7 days; reconnected with a different project type to stop that. [Why it works this way](/mantel/under-the-hood/#nest-thermostats).
+**Google, for the Nest thermostats.** A Device Access project, a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. [Why it works this way](/mantel/under-the-hood/#nest-thermostats).
 
 **Google, for address search.** The Places API turned on in Google Cloud, so typing an event's location suggests real addresses.
 
-**Tuya, for the Smart Life lights.** A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. The free cloud plan needs renewing now and then; the wall warns ahead. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
+**Tuya, for the Smart Life lights.** A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
 
 **Google Voice and Gmail, for texts.** A Voice number that forwards texts to email, and a Gmail filter that sends them on to an address on your domain.
 
-**Cloudflare.** A domain, Access for sign-in, the Worker and its storage, Email Routing and an R2 bucket for photo backups. Step by step in the next section.
+**Cloudflare.** Access for sign-in and the Worker and its storage; a domain with Email Routing if you want texts, and an R2 bucket for the off-site photo copy. Step by step in the next section.
 
-**Skylight.** Signed in once through Mantel's own setup page, never by pasting a token anywhere. One Skylight integration, used two ways: [skylight-mcp](https://github.com/dwooods/skylight-mcp) runs as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. It is not two separate integrations.
+**Skylight.** Signed in once through Mantel's own setup page, never by pasting a token anywhere. The same client also powers Duet, Claude's AI assistant: see [one Skylight integration, used two ways](/mantel/under-the-hood/#one-skylight-integration-used-two-ways).
 
 **Synology NAS (optional).** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests. Without a NAS, photos come from phones on the home Wi-Fi and USB sticks, with the off-site copy in R2. You lose the hourly feed from the family's photo library and the backup copy on the NAS.
 

@@ -253,7 +253,7 @@ memory for 10 minutes and never saved to disk.
 
 ### The wall reports its own health
 
-{{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the wall measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes. The story is in [the blog post](/posts/mantel-family-wall/).
+{{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the wall measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes.
 
 {{< flow steps="home:Wall times every call to the last byte|home:Reports every minute|cloud:Worker|person:Manage tiles on the phone: green, amber “Having trouble”, or red" >}}
 
@@ -292,8 +292,6 @@ never say "Nothing planned" when the truth is "couldn't read".
 The phone's Manage page checks each of these connections when it opens: Working, Having trouble, Needs attention or
 Not set up, including the wall itself from a health report the Pi sends every minute.
 
-The domain, DNS and Access steps are on [Build your own](/mantel/setup/#domain-and-access).
-
 ## Shipping a change
 
 ![Shipping a change: local tests, a pre-push guard, a pull request with CI, then a Worker deploy and a Pi deploy with a smoke check](/images/mantel/mantel-shipping-a-change.svg)
@@ -318,6 +316,18 @@ Pi's files change, but waits while someone is using it.
 | ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route Ring still delivers to in real time |
 | Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photos have no integration to use; a local copy works with the NAS off or the internet down |
 
+## How it was built
+
+Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
+
+| Date | What happened |
+| --- | --- |
+| 31 Oct | First commit: the photo screensaver. |
+| 14–15 Nov | First run on the Pi. Events are written to Skylight, which syncs them to Google. |
+| Late Nov | Meals, weather, holiday themes, photos from phone and USB. |
+| 1–8 Dec | The public repo goes live. Smart home, apps, texts to the wall, the phone website, timers and music. |
+| 9 Dec | Demo mode, used for every clip on these pages. |
+
 ## Systems used
 
 | System | What Mantel uses it for |
@@ -334,6 +344,7 @@ Pi's files change, but waits while someone is using it.
 | Google Places | Address search when adding an event. |
 | Google Nest Device Access | Thermostats. |
 | Tuya / Smart Life | Lights and plugs. |
+| Ring + ring-client-api | The doorbell popup: ring.com web push for rings, the library for sign-in and live view. |
 | Synology NAS | Photo source and backup (optional). |
 | Open-Meteo, National Weather Service | Weather and alerts. |
 
@@ -351,15 +362,3 @@ Pi's files change, but waits while someone is using it.
   domain setup for Email Routing, the router DNS problem, and the Personal-type project fix.
 - **Inferred:** that the Access policy names match what is shown here (they are set in the Cloudflare dashboard, not in
   code), and the free or paid status of features in the "Unknown" row.
-
-## How it was built
-
-Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
-
-| Date | What happened |
-| --- | --- |
-| 31 Oct | First commit: the photo screensaver. |
-| 14–15 Nov | First run on the Pi. Events are written to Skylight, which syncs them to Google. |
-| Late Nov | Meals, weather, holiday themes, photos from phone and USB. |
-| 1–8 Dec | The public repo goes live. Smart home, apps, texts to the wall, the phone website, timers and music. |
-| 9 Dec | Demo mode, used for every clip on these pages. |

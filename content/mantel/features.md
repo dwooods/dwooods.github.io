@@ -25,7 +25,7 @@ Day to day|#day-to-day
 {{< head id="why-mantel" eyebrow="Why Mantel" title="Built for families like ours. Better for it." >}}
 
 {{< tiles values >}}
-{{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel adds no monthly fee: close to $0 a month on free tiers, plus a domain at about $10 a year. Meals use your Skylight Plus plan.{{< /tile >}}
+{{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel adds no monthly fee: close to $0 a month on free tiers, plus about $10 a year for a domain if you want texts. Meals use your Skylight Plus plan.{{< /tile >}}
 {{< tile title="Your photos stay home" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
 {{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one wall.{{< /tile >}}
 {{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
@@ -85,7 +85,6 @@ Day to day|#day-to-day
 {{< feature id="apps-and-music" label="Apps and music" title="Turning up the kitchen" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the wall; video closes when you leave it." >}}
 - Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles
 - Music keeps playing behind the calendar and the slideshow
-- Music or a show in the kitchen while you cook
 - Plex plays at 480p
 {{< /feature >}}
 
@@ -122,9 +121,6 @@ Day to day|#day-to-day
 {{< tile title="Planning from the couch" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the wall. For photos, scan the wall's QR code, choose photos and Upload; they appear within about a minute on home Wi-Fi. {{< status parts "adding an event" >}}{{< /tile >}}
 {{< tile title="Leaving each other notes" >}}Send a text to the wall's number. Within a minute or two it drops onto today.{{< /tile >}}
 {{< tile title="Rescuing the garlic bread" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
-{{< tile title="Cooking along with the pros" >}}Tap a day's meals, then the meal, then its recipe or cooking video, and follow along while you prep. Tap Close to come back.{{< /tile >}}
-{{< tile title="Dancing while you cook" >}}Open Apps and tap Spotify or Pandora. The music keeps playing when you go back to the calendar.{{< /tile >}}
-{{< tile title="Entertainment while you cook" >}}Prime Video, Plex or YouTube TV on the wall while dinner comes together.{{< /tile >}}
 {{< /tiles >}}
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-family-wall/" >}}

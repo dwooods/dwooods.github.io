@@ -29,16 +29,16 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< tile label="Calendar and meals" title="Seeing who's where" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Everyone's week and every dinner in one glance. Add something and see it before it saves.{{< /tile >}}
 {{< tile label="Photos" title="Reliving your favorite moments" img="/images/mantel/tile-photos.jpg" href="/mantel/features/#photos-and-the-slideshow" >}}When the calendar goes quiet, the family photos take over the wall.{{< /tile >}}
 {{< tile label="Notes by text" title="Texting the kitchen" img="/images/mantel/tile-notes.jpg" href="/mantel/features/#notes-from-texts" >}}Send a text and it lands on today as a sticky note.{{< /tile >}}
-{{< tile label="Kitchen timers" title="Juggling three pots" img="/images/mantel/tile-timers.jpg" href="/mantel/features/#kitchen-timers" >}}Up to three at once, floating over everything. Start one right from dinner.{{< /tile >}}
+{{< tile label="Kitchen timers" title="Juggling three pots at once" img="/images/mantel/tile-timers.jpg" href="/mantel/features/#kitchen-timers" >}}Up to three at once, floating over everything. Start one right from dinner.{{< /tile >}}
 {{< tile label="Weather" title="Grabbing the right jacket" img="/images/mantel/tile-weather.jpg" href="/mantel/features/#weather" >}}The forecast, any alerts, and whether you'll need a jacket.{{< /tile >}}
-{{< tile label="House" title="Dimming the lights from the couch" img="/images/mantel/tile-house.jpg" href="/mantel/features/#house" >}}Turn up the heat or switch off the lights with one tap.{{< /tile >}}
+{{< tile label="House" title="Dimming the lights without getting up" img="/images/mantel/tile-house.jpg" href="/mantel/features/#house" >}}Turn up the heat or switch off the lights with one tap.{{< /tile >}}
 {{< tile label="Apps and music" title="Dancing while you cook" img="/images/mantel/tile-apps.jpg" href="/mantel/features/#apps-and-music" >}}Spotify, Pandora, Plex or Prime Video while dinner cooks. The music keeps going behind the calendar.{{< /tile >}}
 {{< tile label="Holiday themes" title="Decorating for every holiday" img="/images/mantel/tile-holiday.jpg" href="/mantel/features/#holiday-themes" >}}The wall dresses up for the holidays all on its own.{{< /tile >}}
 {{< tile label="Phone app" title="Taking the wall with you" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Add events and meals from anywhere. No app store, just sign in.{{< /tile >}}
 {{< /tiles >}}
 
 {{< admonition type="note" title="Good to know" open=true >}}
-Events and meals live in Skylight, a family calendar app. The calendar is free; meals need Skylight Plus. Mantel adds the extras on top. Skylight has no official API, so Mantel uses [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client I also wrote, and it can break whenever Skylight changes. It's one Skylight integration, used two ways: the same package runs as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. It is not two separate integrations. Built for one family's wall: not for sale, no installer, no support. To build one you'll need a terminal, a few cloud accounts and a domain; see [Build your own](/mantel/setup/).
+Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client. The limits are in the [FAQ](/mantel/faq/).
 {{< /admonition >}}
 
 {{< head id="explore-mantel" eyebrow="Go deeper" title="Want the whole story?" >}}
