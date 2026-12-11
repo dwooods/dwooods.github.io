@@ -9,17 +9,15 @@ summary: "Claude wrote nearly all the code for our new kitchen screen. The parts
 
 {{< clip src="1-week-with-dinner" caption="Mantel's week view with dinner on each day. Recorded in demo mode with a made-up family, not ours." >}}
 
-I wanted a family calendar that works the way we do, without every new feature sitting behind another subscription. So I built one.
+The first real event written through Mantel was set for 10:01. It should have been 10:00. Before anything was saved, Mantel showed exactly what it was about to write, and the stray minute got caught before it reached our family's calendar.
+
+That preview step was one of my calls. Mantel was my chance to build a product end to end, front end and all, around something we use every day. Skylight runs our family calendar, and I kept thinking there was a better way to get the features we wanted without switching away from it.
 
 Five weeks later, a Raspberry Pi touchscreen on my office desk shows the family's week with dinner on every day, waiting for its spot in the kitchen. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
 
-I call it Mantel. The product pages show [what it does](/mantel/). This post is the story of building it.
+The product pages show [what Mantel does](/mantel/). This post is the story of building it.
 
 ## Why I built this
-
-We use Skylight every day, and I kept running into the same wall: the features I wanted either weren't there, or came with a price tag. I didn't want to wait for someone else's roadmap, or pay for each idea one at a time. I'm a product person, and this was a product I use every day. I wanted to build the whole experience end to end, the screen, the phone and everything behind them, with features I hadn't seen anyone offer.
-
-Claude was the workhorse. The problem, the design and the ideas were mine.
 
 This is my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server (a small program that gives an AI assistant a menu of things it can do) for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
 
@@ -112,8 +110,6 @@ You could see it in the Settings screen. Claude spread it across six tabs, with 
 You could see it in the timers. Keeping a timer visible took six pull requests over two days. Each version passed its tests, and each failed once I used it like I would at the stove: a sheet covered it, then a recipe hid it entirely, because recipes open in a second browser window. It ended as a floating card above everything, with the countdown in the recipe window's close bar too.
 
 And you could see it in the design grade. Claude gave its own layout 20 out of 20. A later review found the text too small to read across the room. Claude had checked everything it could measure, but nobody had stood across the room and tried to read it.
-
-Even the cautious calls paid off where I could see them. Every change to the calendar shows a preview before it saves, and on the very first real write the preview caught a typed 10:01 instead of 10:00.
 
 **Nothing counted as fixed until it worked on the real wall.** Not in the simulator, not over screen sharing, not after one good afternoon.
 
