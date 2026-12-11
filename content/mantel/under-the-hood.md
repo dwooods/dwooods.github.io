@@ -93,10 +93,6 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 | Who may text the wall | `TextsBox` Durable Object | The Worker. Numbers never appear in a URL or a log |
 | Account ids, team domain, Access audience tag | A config file that git ignores | Deploys from the Mac |
 | The Pi's Access service token | A root-only file on the Pi, loaded into the Mantel server when it starts | The Mantel server |
-| Ring token | On the Pi, under the doorbell service's own user | Only the doorbell service. It is the whole Ring account (live view and recorded video), so use a wall-only Ring account added as a Shared User |
-| ring.com, Plex, YouTube and music sign-ins | Browser profiles on the Pi | The hidden ring.com window and the viewer window. A YouTube sign-in is a Google account, so use a wall-only one |
-| NAS account password | A root-only file on the Pi | The SMB mounts. The server can write delete requests through the mounts; the NAS checks each one |
-| Wi-Fi passwords | NetworkManager on the Pi | Only the Mantel server may change networks, through a polkit rule, which probably also lets it read the saved passwords (not verified) |
 {.wide}
 
 The Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. It does hold the Ring token, a
