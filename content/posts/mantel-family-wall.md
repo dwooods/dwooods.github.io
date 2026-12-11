@@ -23,13 +23,13 @@ This is my second project around Skylight. The first was [an AI assistant that p
 
 So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus, which is what meals need, and Mantel adds no new subscription. It's a different screen on the same data, built the way our kitchen uses it.
 
-The first plan was the opposite. On 10 November the plan was to write events to Google Calendar. Five days later, after the first run on the Pi, I reversed it: Mantel writes to Skylight, and Skylight's own sync carries events to Google. I didn't know yet how it would all work out, and I'd already built the Skylight integration for the dinner project. I wanted Mantel to use it rather than start a second path.
+The first plan was the opposite. On 11 November Mantel's first real events went to Google Calendar. Four days later, after the first run on the Pi, I reversed it: Mantel writes to Skylight, and Skylight's own sync carries events to Google. The first real Skylight write went in on 17 November. I didn't know yet how it would all work out, and I'd already built the Skylight integration for the dinner project. I wanted Mantel to use it rather than start a second path.
 
 ## How it fits together
 
 ![The wall and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
 
-There are three parts. The wall is a Raspberry Pi 5 driving a 15.6 inch touchscreen, running the page in a full-screen browser. The phones use a small website, so nobody installs an app. Both talk to one Cloudflare Worker, a small program on Cloudflare's network that holds every sign-in (Skylight, Google, the thermostats, the smart plugs). The Pi never holds any of those, so if someone walked off with it, the worst they could do is what the wall itself can do.
+There are three parts. The wall is a Raspberry Pi 5 driving a 15.6 inch touchscreen, running the page in a full-screen browser. The phones use a small website, so nobody installs an app. Both talk to one Cloudflare Worker, a small program on Cloudflare's network that holds the sign-ins for Skylight, Google, the thermostats and the smart plugs. A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in Cloudflare.
 
 The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow, if you want the details.
 
