@@ -130,7 +130,7 @@ First, finishing the printed cradle and the case for the Pi, so Mantel can leave
 Mantel is open source (MIT), but it's a reference, not a product. It was built for one family's wall, some things are hard-coded for our house, and there's no installer and no support. It also reads and writes Skylight through an unofficial, reverse-engineered client, so it can break whenever Skylight changes, and using it may break Skylight's terms. The README says so plainly.
 
 - What it does: [the Mantel pages](/mantel/)
-- Parts, accounts and setup: [Hardware and setup](/mantel/setup/) and the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md)
+- Parts, accounts and setup: [Build your own](/mantel/setup/) and the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md)
 - Code: [github.com/dwooods/mantel](https://github.com/dwooods/mantel), and the Skylight client at [github.com/dwooods/skylight-mcp](https://github.com/dwooods/skylight-mcp)
 
 If something doesn't work for your setup, open an issue.
