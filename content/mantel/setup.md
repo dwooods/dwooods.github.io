@@ -46,6 +46,7 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 | Photos from a NAS | A Synology NAS | Optional |
 | Off-site photo copy | Cloudflare R2; ours runs on the free tier | Optional |
 | Doorbell popup | A Ring doorbell (no Ring subscription needed) | Optional |
+{.wide}
 
 Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holidays, US phone numbers and a 1920x1080 screen. Read [What you will have to change](https://github.com/dwooods/mantel/blob/main/docs/setup.md#what-you-will-have-to-change) before buying parts.
 
@@ -68,6 +69,7 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 | 3D-printed cradle (PLA+) | Y-shaped VESA stand that holds the screen (in use) |
 | 3D-printed Pi case (PETG) | Holds the Pi and the converter; the splitter sits outside (printing now) |
 | A Synology NAS (ours is a DS918+) | Photo source and backup. Optional; any Synology running DSM 7 with Synology Photos should do |
+{.wide}
 
 {{< head id="print-and-assemble" eyebrow="Step 3" title="Print and assemble" >}}
 

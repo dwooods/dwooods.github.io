@@ -95,6 +95,7 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 | The Pi's Access service token | A root-only file on the Pi | The Mantel server |
 | Ring token | On the Pi, under the doorbell service's own user | Only the doorbell service |
 | ring.com, Plex, YouTube and music sign-ins | Browser profiles on the Pi | The hidden ring.com window and the viewer window |
+{.wide}
 
 The Pi never holds a Skylight, Google, Nest or Tuya credential. If someone took the Pi, the worst they could do is
 what the wall itself can do, until the service token is revoked in Cloudflare.
@@ -288,6 +289,7 @@ never say "Nothing planned" when the truth is "couldn't read".
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |
 | NAS off or unreachable | Slideshow keeps the Pi's copies; nothing is deleted | Next hourly run |
 | Address search over its daily cap | Find address is refused | Resets the next day |
+{.wide}
 
 The phone's Manage page checks each of these connections when it opens: Working, Having trouble, Needs attention or
 Not set up, including the wall itself from a health report the Pi sends every minute.
@@ -315,6 +317,7 @@ Pi's files change, but waits while someone is using it.
 | A Personal-type Google project | A Testing app or Google's review | No 7-day sign-out and no review |
 | ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route Ring still delivers to in real time |
 | Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photos have no integration to use; a local copy works with the NAS off or the internet down |
+{.wide}
 
 ## How it was built
 
@@ -347,6 +350,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | Ring + ring-client-api | The doorbell popup: ring.com web push for rings, the library for sign-in and live view. |
 | Synology NAS | Photo source and backup (optional). |
 | Open-Meteo, National Weather Service | Weather and alerts. |
+{.wide}
 
 ## Repos
 

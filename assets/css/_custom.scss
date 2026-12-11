@@ -816,9 +816,10 @@ a.lightgallery[href$="mantel-nas-photos.svg"] img {
 
 // Tables on the Mantel pages: wider than the text column on laptops, so rows wrap less and the page is shorter.
 @media only screen and (min-width: 1100px) {
-  .mantel-page .content table {
-    width: unquote("min(1100px, 94vw)"); max-width: none;
-    margin-left: unquote("calc((100% - min(1100px, 94vw)) / 2)");
+  // Only tables marked {.wide} (long text in every row) break out of the text column.
+  .mantel-page .content table.wide {
+    width: unquote("min(960px, 94vw)"); max-width: none;
+    margin-left: unquote("calc((100% - min(960px, 94vw)) / 2)");
   }
 }
 // On phones a wide table scrolls sideways instead of squeezing every column.
