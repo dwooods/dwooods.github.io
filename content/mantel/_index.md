@@ -46,6 +46,7 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 {{< tiles cards >}}
 {{< tile title="Build your own" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}A Raspberry Pi 5, a 15.6 inch touchscreen, the printed cradle and Pi case, and the accounts it takes.{{< /tile >}}
 {{< tile title="Under the hood" href="/mantel/under-the-hood/" icon="fa-solid fa-diagram-project" cta="See how it works" >}}The architecture and how each feature flows, for builders.{{< /tile >}}
+{{< tile title="The story" href="/posts/mantel-family-wall/" icon="fa-solid fa-book-open" cta="Read the story" >}}Why we built it, and what Claude got right and wrong along the way.{{< /tile >}}
 {{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}
 {{< /tiles >}}
 

@@ -8,7 +8,7 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-What it takes to build one, in the order you'd do it. This page is the map; every command is in the full setup guide. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built once, for one family; nobody else has followed it end to end.
+What it takes to build one, in the order you'd do it. This page is the map; every command is in the full setup guide. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built once, for one family; nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-family-wall/).
 
 {{< admonition type="warning" title="Skylight is unofficial" open=true >}}
 Mantel reads and writes Skylight through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms.
