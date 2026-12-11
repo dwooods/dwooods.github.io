@@ -805,3 +805,9 @@ body:has(.mantel-page) #back-to-top {
 // Tall diagrams on Under the hood: capped at about the big-picture diagram's height; click to zoom.
 a.lightgallery[href$="mantel-nest.svg"] img,
 a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 750px; width: auto; display: block; margin: 0 auto; }
+a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 520px; }
+
+// Wide diagrams on Under the hood: break out of the text column so the labels stay readable; click to zoom.
+a.lightgallery[href$="mantel-nas-photos.svg"] img {
+  width: unquote("min(1200px, 96vw)"); max-width: none; position: relative; left: 50%; transform: translateX(-50%);
+}
