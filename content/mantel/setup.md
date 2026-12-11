@@ -93,7 +93,7 @@ A plain 5 V converter has no USB-PD, so the Pi 5 may limit USB current and warn 
 
 The parts nobody sees. Two that bit me: use a Personal-type Google client for Nest, because a Testing one signs you out every 7 days. And Tuya's free IoT Core plan starts as a trial you have to extend; Mantel warns two weeks before it ends.
 
-**Google, for the Nest thermostats.** A Device Access project, a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. [Why it works this way](/mantel/under-the-hood/#nest-thermostats).
+**Google, for the Nest thermostats.** A Device Access project (a one-time $5 registration fee, not a subscription), a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. [Why it works this way](/mantel/under-the-hood/#nest-thermostats).
 
 **Google, for address search.** The Places API turned on in Google Cloud, so typing an event's location suggests real addresses.
 
@@ -102,6 +102,8 @@ It's the one part of Mantel that can cost money. Use its own Cloud project, rest
 {{< /admonition >}}
 
 **Tuya, for the Smart Life lights.** A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
+
+**Ring, for the doorbell.** A Chromium window on the Pi signed in to ring.com, with Web Push Notifications turned on (Control Center > Notification Preferences > Web Push Notifications), Ring on and Motion off for the doorbell. [Why it works this way](/mantel/under-the-hood/#the-doorbell).
 
 **Google Voice and Gmail, for texts.** A Voice number that forwards texts to email, and a Gmail filter that sends them on to an address on your domain.
 
@@ -113,7 +115,20 @@ It's the one part of Mantel that can cost money. Use its own Cloud project, rest
 Never copy a Skylight token from another app. Refresh tokens work once, so the first app to refresh signs the other out.
 {{< /admonition >}}
 
-**Synology NAS (optional).** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests. Without a NAS, photos come from phones on the home Wi-Fi and USB sticks, with the off-site copy in R2. You lose the hourly feed from the family's photo library and the backup copy on the NAS.
+**Synology NAS (optional).** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests. Without a NAS, photos come from phones on the home Wi-Fi and USB sticks, with the off-site copy in R2. You lose the hourly feed from the family's photo library and the backup copy on the NAS. How ours is set up:
+
+- **Upload:** phones add photos with the Synology Photos app to one Shared Space folder for the wall. Each uploader can
+  reach only that folder.
+- **Copy:** a Task Scheduler job runs hourly, copies only images into a separate mirror share with `rsync --delete`
+  (so a photo removed in the app leaves the wall), then resets the files' permissions. Without that reset, Synology
+  gave each copied file an admin-only ACL and the wall's account could list the photos but not open them.
+- **Read:** the Pi mounts the mirror over SMB as a dedicated account with read-only access to that one share and SMB
+  only. The Pi's photo job runs 15 minutes after the copy, resizes each photo to 1920 px, strips its metadata, and
+  never deletes anything when the share looks empty or unmounted.
+- **Delete from the wall:** the Pi writes a list of photos deleted on the wall to a requests share; a root-only script
+  on the NAS deletes those originals at the next copy. The Pi never gets write access to the photo library itself.
+- **Backup:** photos added on the wall from phones or USB are copied, add-only, to a backup share with the Recycle Bin
+  on.
 
 {{< head id="domain-and-access" eyebrow="Step 6" title="Domain, DNS and Access" >}}
 

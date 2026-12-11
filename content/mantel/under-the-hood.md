@@ -145,6 +145,14 @@ this and later, all); Mantel never guesses.
 Thermostats and lights are the one exception: a tap applies at once with no preview, because the tile shows the
 device's own state read back a moment later.
 
+### Calendar subscriptions by link
+
+{{< status works >}} From the phone, a family member can paste a calendar feed's link, preview it, subscribe, pick
+whose calendar it belongs to, and unsubscribe later. Mantel does this through the library (`calendar.addFeed`,
+`removeFeed`, `setFeedPeople`), so the feed lives in Skylight like any other synced calendar. Each subscribe or
+unsubscribe uses a one-time ticket, so a double tap can't do it twice. The feed's address is treated as a secret: the
+library hands back only its scheme and host, so Mantel never shows or stores the full link.
+
 ### Texts to the wall
 
 A family member texts a Google Voice number and the words show on the wall as a sticky note. Three services none of
@@ -159,19 +167,13 @@ error on the wall. Group texts and pictures are not supported.
 
 ### Nest thermostats
 
-Nest goes through Google's official Smart Device Management API, and Google splits the setup into two projects. The
-**Device Access project** decides which Nest devices and permissions you may use. The **Google Cloud project** holds the
-Smart Device Management API and the sign-in client the Worker uses to get tokens. Device Access also charges every
-developer a one-time $5 registration fee before they can reach Nest devices. It is not a subscription.
+Nest goes through Google's official Smart Device Management API. The two Google projects and the one-time fee are on
+[Build your own](/mantel/setup/#accounts).
 
 ![Nest: one-time Google Cloud and Device Access setup, then each tap goes from the Pi through the Worker to Google's Smart Device Management API](/images/mantel/mantel-nest.svg)
 
-**The 7-day trap, and the fix:** a Google OAuth app left in "Testing" gets refresh tokens that expire after 7 days;
-that's Google's rule for unpublished apps. Publishing it properly needs a home page, a privacy policy and sometimes
-Google's review, and the Publish button stayed greyed out for us. The fix was a separate Google Cloud project made
-with the **Personal** user type, meant for your own use: only the account that created it can sign in, and its
-tokens don't carry the Testing limit, so no publishing or review. The Device Access project was then pointed at that
-project's client. {{< status works "a thermostat change more than 7 days after the switch went through" >}}
+**The 7-day trap, and the fix:** a Google OAuth app left in "Testing" gets refresh tokens that expire after 7 days.
+The fix was a Google Cloud project with the **Personal** user type, whose tokens don't carry that limit. {{< status works "a thermostat change more than 7 days after the switch went through" >}}
 
 **Limits:** Mantel reads Nest at most once every 50 seconds whoever asks, and the wall reads only while House is open.
 Changes are capped at 30 in ten minutes. Google's own refusals (Eco on, thermostat off, no fan) come back as one plain
@@ -184,10 +186,8 @@ app.
 
 ![Smart Life: one-time Tuya cloud setup, then each tap goes through the Worker to Tuya, capped at 800 calls a day](/images/mantel/mantel-smart-life.svg)
 
-**The catch:** Tuya's free developer plan has to be renewed by hand about every six months, and allows roughly
-26,000 calls a month. Mantel stops at 800 a day so it can never run past that, and the wall starts warning two weeks
-before the plan's end date. The data centre's host is fixed in code, so a Tuya project in another region needs a code
-change.
+**Limits:** Mantel stops at 800 Tuya calls a day, and the wall warns two weeks before the free plan ends. The data
+centre's host is fixed in code, so a Tuya project in another region needs a code change.
 
 **Why not Home Assistant:** we don't run one, and it would be one more always-on box to keep alive. The Worker already
 holds sign-ins safely, so it talks to Google and Tuya directly. Only the doorbell needs something running in the
@@ -208,26 +208,12 @@ use for it: skylight-mcp can list photo albums, but nothing reads or adds the ph
 family's photos in [Synology Photos](https://www.synology.com/en-us/dsm/feature/photos) on our NAS, so Mantel mirrors
 a folder from there instead, and phone uploads and USB sticks fill the gap for a home without a NAS.
 
-**The NAS side.** Getting photos from the family's phones to the Pi took several pieces on the Synology NAS: a
-Synology Photos shared folder the family uploads into, scheduled tasks that copy it and handle deletes, shared
-folders for each job, and one account for the wall that can read the copy and nothing else.
+**The NAS side.** The NAS copies the family's photo folder hourly to a read-only mirror the Pi mounts. Photos
+deleted on the wall go back as requests, and only a root-only script on the NAS acts on them. The Pi's photo job
+never deletes anything when the share looks empty or unmounted. The Synology steps are on
+[Build your own](/mantel/setup/#accounts).
 
 ![Synology NAS: a Synology Photos folder copied hourly to a read-only mirror the Pi mounts, plus delete-request and backup shares](/images/mantel/mantel-nas-photos.svg)
-
-- **Upload:** phones add photos with the Synology Photos app to one Shared Space folder for the wall. Each uploader can
-  reach only that folder.
-- **Copy:** a Task Scheduler job runs hourly, copies only images into a separate mirror share with `rsync --delete`
-  (so a photo removed in the app leaves the wall), then resets the files' permissions. Without that reset, Synology
-  gave each copied file an admin-only ACL and the wall's account could list the photos but not open them.
-- **Read:** the Pi mounts the mirror over SMB as a dedicated account with read-only access to that one share and SMB
-  only. The Pi's photo job runs 15 minutes after the copy, resizes each photo to 1920 px, strips its metadata, and
-  never deletes anything when the share looks empty or unmounted.
-- **Delete from the wall:** the Pi writes a list of photos deleted on the wall to a requests share; a root-only script
-  on the NAS deletes those originals at the next copy. The Pi never gets write access to the photo library itself.
-- **Backup:** photos added on the wall from phones or USB are copied, add-only, to a backup share with the Recycle Bin
-  on.
-
-Docker containers on the NAS are not part of Mantel's code or docs, so they are not drawn here.
 
 ### The doorbell
 
@@ -238,8 +224,8 @@ Ring has no public API for this. The working path is the one ring.com's own webs
 **Why the odd route:** Mantel uses the open-source [ring-client-api](https://github.com/dgreif/ring) library (pinned
 to 14.3.0) for the Ring sign-in and live view. For alerts, though, the library registers as if it were an Android
 phone, and Ring stopped sending to that. We tested it on 6 and 7 Dec, even with its push receiver fixed. A real browser
-signed in to ring.com still gets them. So the Pi keeps a hidden Chromium window signed in to ring.com, with Web Push Notifications turned on
-(Control Center > Notification Preferences > Web Push Notifications), Ring on and Motion off for the doorbell. Chromium
+signed in to ring.com still gets them. So the Pi keeps a hidden Chromium window signed in to ring.com, with web push turned on for rings only
+([the settings](/mantel/setup/#accounts)). Chromium
 hands each alert to the desktop's notification service over D-Bus, and the doorbell service counts only ring.com's
 "Ding Alert", never motion. Polling Ring for rings was rejected.
 
@@ -275,9 +261,14 @@ memory for 10 minutes and never saved to disk.
 The rule everywhere is fail closed: show a clear stale or signed-out state, never fall back to another sign-in, and
 never say "Nothing planned" when the truth is "couldn't read".
 
+**With no internet at all:** the calendar shows the last good week for up to 6 hours, and the slideshow keeps playing
+from the Pi's own copy. Weather hides after 3 hours. Texts, House, the doorbell and the apps stop, and the viewer says
+"No internet". Changes are refused, never queued to send later.
+
 | What breaks | What you see | What fixes it |
 |---|---|---|
-| Home Wi-Fi drops | Last good week with its time; retries within seconds | A watchdog rejoins after 2 minutes offline; another reloads the Wi-Fi driver when throughput stalls |
+| Home Wi-Fi drops | Last good week with its time; retries within seconds | A watchdog rejoins after 2 minutes offline |
+| Wi-Fi connected but slow | Apps and the viewer say "No internet" | After 9 minutes slow, the Wi-Fi driver reloads; a reboot if that fails, capped daily |
 | The wall's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser, then waits 10 minutes before trying again, doubling to an hour |
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
@@ -292,10 +283,11 @@ never say "Nothing planned" when the truth is "couldn't read".
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |
 | NAS off or unreachable | Slideshow keeps the Pi's copies; nothing is deleted | Next hourly run |
 | Address search over its daily cap | Find address is refused | Resets the next day |
+| A micro-HDMI port loses the screen's details (EDID) | A stretched picture: the Pi falls back to 1024x768 | Use the other HDMI port, then check the screen size the Pi reports |
+| Screen won't wake | Stays dark after a touch (seen once, with an overclock and a graphics driver update) | Stock clock speeds; update the OS deliberately |
+| Power cut or reboot | Every service starts on boot; in sleep hours the page starts dark | The photo job catches up on its missed run |
+| Ring refuses the doorbell's token | The popup still shows, without a picture (inferred, not yet seen) | Sign the doorbell service in to Ring again |
 {.wide}
-
-The phone's Manage page checks each of these connections when it opens: Working, Having trouble, Needs attention or
-Not set up, including the wall itself from a health report the Pi sends every minute.
 
 ## Shipping a change
 
