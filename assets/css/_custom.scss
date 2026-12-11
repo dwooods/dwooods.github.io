@@ -421,15 +421,14 @@ a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
   .mantel-head .mantel-head-title { font-size: 1.7rem; }
 }
 
-// Even grids on the overview: 3 x 3 feature tiles, a row of 3 explore cards.
+// Even grids on the overview: 3 x 3 feature tiles, 2 x 2 explore cards.
 .mantel-overview {
   .mantel-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-  .mantel-tiles.mantel-tiles-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mantel-tiles.mantel-tiles-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media only screen and (max-width: 960px) {
   .mantel-overview .mantel-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mantel-overview .mantel-tiles.mantel-tiles-cards { grid-template-columns: 1fr; }
 }
 
 @media only screen and (max-width: 560px) {
