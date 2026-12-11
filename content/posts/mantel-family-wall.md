@@ -37,7 +37,7 @@ The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow,
 
 Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from. It debugged on the real hardware from the logs and screenshots I pasted, and rendered the wall in a headless browser to check layouts.
 
-I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the wall?
+I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the real screen?
 
 For the first couple of weeks on the Pi I couldn't answer that properly. The touchscreen hadn't arrived, so I tested over Raspberry Pi Connect, which shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it also lied to me in ways I'll come back to. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
 
@@ -111,7 +111,7 @@ You could see it in the timers. Keeping a timer visible took six pull requests o
 
 And you could see it in the design grade. Claude gave its own layout 20 out of 20. A later review found the text too small to read across the room. Claude had checked everything it could measure, but nobody had stood across the room and tried to read it.
 
-**Nothing counted as fixed until it worked on the real wall.** Not in the simulator, not over screen sharing, not after one good afternoon.
+**Nothing counted as fixed until it worked on the real screen.** Not in the simulator, not over screen sharing, not after one good afternoon.
 
 A few smaller ones, each learned the hard way:
 
