@@ -21,7 +21,7 @@ We use Skylight every day, and I kept running into the same wall: the features I
 
 Claude was the workhorse. The problem, the design and the ideas were mine.
 
-This is my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
+This is my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server (a small program that gives an AI assistant a menu of things it can do) for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
 
 So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus, which is what meals need, and Mantel adds no new subscription. It's a different screen on the same data, built the way our kitchen uses it.
 
@@ -47,15 +47,7 @@ Mantel started in a private repo. In the first week of December it had burned th
 
 ### Where Claude got it wrong
 
-Claude was wrong plenty, and confidently:
-
-- It gave two confident causes for the slideshow's memory growth. Both were wrong when measured.
-- It said the Pi "peaks at 5 A". That was the power supply's rating.
-- It told me to set a spending cap that Google doesn't offer for that API.
-- The swipe passed every simulated test and failed on the real touchscreen.
-- It proposed a cause for the wall turning white. Tested on the Pi, it was wrong, and the cause is still unknown. A watchdog now restarts the browser when it happens.
-- It merged a change before its test check had passed. It passed later.
-- It blamed the Wi-Fi chip, called Plex fixed after one good afternoon, spread Settings across six tabs and graded its own design 20 out of 20. More on all four below.
+Claude was wrong plenty, and always sounded sure. It gave me two causes for the slideshow's memory growth, and both were wrong when measured. It told me the Pi "peaks at 5 A", which turned out to be the power supply's rating. Its swipe passed every simulated test and failed the first time a real finger tried it. It also blamed the Wi-Fi chip, called Plex fixed after one good afternoon, spread Settings across six tabs and graded its own design 20 out of 20. More on those four below.
 
 ### Calls I made
 
@@ -67,7 +59,7 @@ Claude built what I described. These were the descriptions:
 - Timers float over every screen, and texts to the wall land as loose sticky notes. I redesigned the notes four times in one morning.
 - Photos go up with no app and no sign-in: anyone on the home Wi-Fi scans a QR code and uploads from their phone's browser.
 - A year of calendar, not two months, and the "where" box on a new event looks up real addresses.
-- Thermostats and lights are controlled directly, not through Home Assistant. No lists, no chores, no night dimming.
+- Thermostats and lights are controlled directly, not through Home Assistant, the popular open-source smart-home hub. No lists, no chores, no night dimming.
 
 The rest was mine too: how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look.
 
@@ -107,11 +99,9 @@ Whenever I watched something on the wall while testing from my Mac, the network 
 
 The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p, which is fine for a kitchen screen.
 
-### Nest's seven-day trap
+### Google's seven-day sign-out
 
-Controlling the thermostats from the wall took more Google paperwork than code. Google charges a one-time $5 Device Access fee before any app can reach Nest devices, which I paid on 2 December. Then it wants two separate projects: Device Access, which decides which devices an app may touch, and a Google Cloud project, which holds the sign-in the Worker uses.
-
-It worked, and then a week later the wall said the thermostats were signed out. A Google sign-in app left in Testing mode gets sign-ins that expire after seven days. That's Google's rule for unpublished apps. The way out is to publish the app, which normally means a home page, a privacy policy and sometimes Google's review, and the Publish button stayed greyed out for me anyway. The fix was a Personal-type project, meant for your own use, whose sign-ins don't carry the seven-day limit. On 10 December, a week after the switch, I changed a thermostat from the wall and it took.
+The thermostats took more Google paperwork than code: a one-time $5 Device Access fee, and then a sign-in that quietly expired after seven days, because Google limits apps left in Testing mode that way. Switching to a Personal-type project, meant for your own use, removed the limit, and a thermostat change from the wall a week later went through.
 
 ## Lessons
 
