@@ -95,16 +95,11 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 | The Pi's Access service token | A root-only file on the Pi, loaded into the Mantel server when it starts | The Mantel server |
 {.wide}
 
-The Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. It does hold the Ring token, a
-NAS account and the streaming sign-ins, so a stolen Pi means revoking the service token, changing the NAS account's
-password and signing out of Ring and the apps.
+A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in
+Cloudflare.
 
-**From the internet:** nothing outside can open a connection to the wall. The only ways in are Raspberry Pi Connect,
-protected by the Raspberry Pi ID with two-factor, and the browsers' own page fetches. The local services Mantel adds
-answer only on the Pi itself, except photo upload, which the home network can reach on purpose. Uploads are checked by
-their first bytes, converted, and stripped of location before they show. Security updates install automatically,
-including Chromium; the kernel, firmware and graphics drivers are held back and updated by hand, because a graphics
-update once left the wall dark.
+Nothing on the internet can open a connection to the wall. Mantel's own services answer only on the Pi, except photo
+upload, which the home network can reach on purpose.
 
 ## How each feature flows
 
