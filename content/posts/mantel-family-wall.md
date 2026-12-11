@@ -35,7 +35,7 @@ The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow,
 
 ### Tools & AI assist
 
-Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from.
+Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from. It debugged on the real hardware from the logs and screenshots I pasted, and rendered the wall in a headless browser to check layouts.
 
 I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the wall?
 
@@ -112,6 +112,12 @@ You could see it in the timers. Keeping a timer visible took six pull requests o
 And you could see it in the design grade. Claude gave its own layout 20 out of 20. A later review found the text too small to read across the room. Claude had checked everything it could measure, but nobody had stood across the room and tried to read it.
 
 **Nothing counted as fixed until it worked on the real wall.** Not in the simulator, not over screen sharing, not after one good afternoon.
+
+A few smaller ones, each learned the hard way:
+
+- **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the wall page died.
+- **A browser that's running isn't a page that's working.** Watch the thing that fails.
+- **A guard that hides decoration can hide it every time.** The Christmas tree was set to hide whenever it would cover a card, so on a busy week it never showed.
 
 **The one you can steal for your own project.** The builder can only grade what it can measure, and an AI builder will grade it confidently. If you're the person who has to live with the thing, the calls that need someone standing in the room are yours. Make them, and check the rest on the real thing, not on the tool you used to build it.
 
