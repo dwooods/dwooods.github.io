@@ -19,7 +19,7 @@ public code at [github.com/dwooods/mantel](https://github.com/dwooods/mantel) an
 build notes. Where a step is inferred rather than read from code, it says so.
 
 Every host name, address and id below is a placeholder: `mantel-worker.your-subdomain.workers.dev`, `example.com`,
-`your-team.cloudflareaccess.com`.
+`your_team.cloudflareaccess.com`.
 
 ## One Skylight integration, used two ways
 

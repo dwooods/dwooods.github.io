@@ -1,6 +1,6 @@
 {{- /* Maturity label for one claim. Usage: {{< status works >}} or {{< status unproven "the amber warning" >}} */ -}}
 {{- $key := .Get 0 -}}
-{{- $labels := dict "works" "Works on our screen" "unproven" "Built, not yet proven" "mysetup" "Tested only on my setup" "designed" "Designed, not yet printed" "printing" "Printing now" "parts" "Tested in parts" -}}
+{{- $labels := dict "works" "Works on our screen" "unproven" "Built, not yet proven" "mysetup" "Tested only on my setup" "designed" "Designed, not yet printed" "printing" "Printing now" "planned" "Planned, not yet running" "parts" "Tested in parts" -}}
 {{- $text := index $labels $key | default $key -}}
 {{- with .Get 1 }}{{ $text = printf "%s: %s" $text . }}{{ end -}}
 <span class="mantel-status mantel-status-{{ $key }}">{{ $text }}</span>

@@ -8,7 +8,11 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-What it takes to build one, in the order you'd do it. This page is the map; every command is in the full setup guide. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood.
+What it takes to build one, in the order you'd do it. This page is the map; every command is in the full setup guide. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built once, for one family; nobody else has followed it end to end.
+
+{{< admonition type="warning" title="Skylight is unofficial" open=true >}}
+Mantel reads and writes Skylight through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms.
+{{< /admonition >}}
 
 <nav class="mantel-steps" aria-label="Build steps">
 <p class="mantel-steps-title">The build in 10 steps</p>
@@ -32,18 +36,22 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 
 | Feature | What it needs | Required? |
 | --- | --- | --- |
-| Calendar and meals | A Skylight account. The calendar is free; meals need Skylight Plus | Yes |
+| Calendar and meals | A Skylight account (no Skylight device needed). The calendar is free; meals need Skylight Plus | Yes |
 | The wall and the phone site | Cloudflare and Cloudflare Zero Trust (both free plans), and GitHub to clone the repo | Yes |
-| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same, and a Windows PC should work too | Yes |
-| Texts to the wall | A domain on Cloudflare, Google Voice and Gmail (US only); ours run on the free tier | Optional |
-| Address search | A Google Cloud project with the Places API; ours runs on the free tier | Optional |
+| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same; Windows is untested (it needs WSL or Git Bash) | Yes |
+| Texts to the wall | A domain on Cloudflare (a yearly registration), Google Voice and Gmail (US only). Voice, Gmail and Email Routing are free | Optional |
+| Address search | A Google Cloud project with the Places API and billing turned on; cap its quotas first | Optional |
 | Nest thermostats | A Google Cloud project and Google Device Access (one-time $5 fee) | Optional |
 | Smart Life lights and plugs | A Tuya developer account (free trial plan, renewable) | Optional |
 | Photos from a NAS | A Synology NAS | Optional |
 | Off-site photo copy | Cloudflare R2; ours runs on the free tier | Optional |
-| Doorbell popup | A Ring doorbell | Optional |
+| Doorbell popup | A Ring doorbell (no Ring subscription needed) | Optional |
 
 Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holidays, US phone numbers and a 1920x1080 screen. Read [What you will have to change](https://github.com/dwooods/mantel/blob/main/docs/setup.md#what-you-will-have-to-change) before buying parts.
+
+{{< admonition type="tip" title="Use Ethernet if you can" open=true >}}
+The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has watchdogs for it, but a cable avoids the problem.
+{{< /admonition >}}
 
 {{< head id="parts" eyebrow="Step 2" title="Parts" >}}
 
@@ -56,24 +64,28 @@ Some things are still fixed to our house: Fahrenheit, a 12-hour clock, US holida
 | HOWENS 15.6 in IPS touchscreen | 1920x1080, 10-point touch, VESA 75 mount, 12 V. Mantel's layout is measured for 1920x1080 |
 | Mean Well 12 V 5 A power supply | One 60 W supply for everything |
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
-| UCTRONICS 12 V to 5 V buck converter | 5 V 5 A over USB-C, which is what the Pi 5 wants |
+| UCTRONICS 12 V to 5 V buck converter | 5 V 5 A from its USB-A socket, through a USB-A to USB-C lead to the Pi |
 | 3D-printed cradle (PLA+) | Y-shaped VESA stand that holds the screen (in use) |
-| 3D-printed Pi case (PLA+) | Holds the Pi, converter and splitter (base printing 10 Dec, lid 11 Dec) |
-| Synology DS918+ (already ours) | Photo source and backup for Mantel; also our Plex server. Optional; any Synology running DSM 7 with Synology Photos should do |
+| 3D-printed Pi case (PETG) | Holds the Pi and the converter; the splitter sits outside (printing now) |
+| A Synology NAS (ours is a DS918+) | Photo source and backup. Optional; any Synology running DSM 7 with Synology Photos should do |
 
 {{< head id="print-and-assemble" eyebrow="Step 3" title="Print and assemble" >}}
 
-{{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+, in use since 25 Nov. It's an open frame: no wood, no enclosure. The first print's holes sat slightly low and were forced to fit. After a second print, a revised design was made on 10 Dec.
+{{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+, holding the screen since 25 Nov. It's an open frame: no wood, no enclosure. The 10 Dec revision (v16) moved the VESA holes up 10 mm to match the monitor and added the dovetail rail the Pi case slides onto; it has been reprinted.
 
-{{< status printing >}} **The Pi case.** Designed 8 Dec in PLA+. The base is printing now (10 Dec) and the lid prints on 11 Dec; it hasn't been fitted or tested yet. It attaches to the back of the cradle. A closed box about 130 x 130 x 53 mm with a four-screw lid. It slides onto a dovetail rail on the stand's stem and lifts off upward, and holds the Pi (with its cooler and M.2 board), the converter and the splitter, with the cables exiting downward.
+{{< status printing "case v23 and lid v22" >}} **The Pi case.** Printed in PETG, about 154 x 132 x 53 mm. It slides onto the dovetail rail on the cradle's stem and lifts off upward. Inside: the Pi (with its cooler and M.2 board) and the converter, which sits in its own cradle with its power end outside the case. The splitter sits outside too, and the cables exit downward. The lid is one piece, roof and back panel, with no screws: it slides down side grooves, has a finger hole and two roof vents.
 
 Any VESA 75 mount works until the print files are published.
 
 {{< head id="power-and-wiring" eyebrow="Step 4" title="Power and wiring" >}}
 
-One 12 V supply, split two ways: one lead to the screen, one to the converter, which feeds the Pi 5 V 5 A over USB-C.
+{{< status planned >}} One 12 V supply, split two ways: one lead to the screen, one to the converter, which feeds the Pi 5 V 5 A through a USB-A to USB-C lead.
 
-![Power: wall plug to a 12 V 5 A supply, a 5.5 x 2.1 mm splitter, then 12 V to the screen and to a 12 V to 5 V 5 A converter that feeds the Pi 5 over USB-C](/images/mantel/power-wiring.svg)
+{{< admonition type="warning" title="This power chain is untested" open=true >}}
+A plain 5 V converter has no USB-PD, so the Pi 5 may limit USB current and warn about the supply. Once it runs, check that `vcgencmd get_throttled` reads `0x0`.
+{{< /admonition >}}
+
+![Power: wall plug to a 12 V 5 A supply, a 5.5 x 2.1 mm splitter, then 12 V to the screen and to a 12 V to 5 V 5 A converter that feeds the Pi 5 through a USB-A to USB-C lead](/images/mantel/power-wiring.svg)
 
 {{< head id="accounts" eyebrow="Step 5" title="Accounts and the gotchas" >}}
 
@@ -83,6 +95,10 @@ The parts nobody sees. Two that bit me: use a Personal-type Google client for Ne
 
 **Google, for address search.** The Places API turned on in Google Cloud, so typing an event's location suggests real addresses.
 
+{{< admonition type="warning" title="Places can bill" open=true >}}
+It's the one part of Mantel that can cost money. Use its own Cloud project, restrict the key, cap the quotas and set a budget alert before you add the key.
+{{< /admonition >}}
+
 **Tuya, for the Smart Life lights.** A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
 
 **Google Voice and Gmail, for texts.** A Voice number that forwards texts to email, and a Gmail filter that sends them on to an address on your domain.
@@ -91,12 +107,16 @@ The parts nobody sees. Two that bit me: use a Personal-type Google client for Ne
 
 **Skylight.** Signed in once through Mantel's own setup page, never by pasting a token anywhere. The same client also powers Duet, Claude's AI assistant: see [one Skylight integration, used two ways](/mantel/under-the-hood/#one-skylight-integration-used-two-ways).
 
+{{< admonition type="warning" title="One Skylight sign-in per app" open=true >}}
+Never copy a Skylight token from another app. Refresh tokens work once, so the first app to refresh signs the other out.
+{{< /admonition >}}
+
 **Synology NAS (optional).** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests. Without a NAS, photos come from phones on the home Wi-Fi and USB sticks, with the off-site copy in R2. You lose the hourly feed from the family's photo library and the backup copy on the NAS.
 
 {{< head id="domain-and-access" eyebrow="Step 6" title="Domain, DNS and Access" >}}
 
 Every host name, address and id below is a placeholder: `mantel-worker.your-subdomain.workers.dev`, `example.com`,
-`your-team.cloudflareaccess.com`.
+`your_team.cloudflareaccess.com`.
 
 The Worker does not have a custom domain. It runs on its `workers.dev` address with Cloudflare Access switched on
 for that route. Mantel needs a domain for one reason: texts to the wall need Cloudflare Email Routing, and Email Routing
@@ -117,8 +137,6 @@ What had to be set up, in order:
    which adds the MX and SPF records. A `wall@example.com` address first forwards to Gmail to catch Gmail's
    confirmation code, then is switched to **Send to a Worker**.
 5. **Add the Worker's address as the Google OAuth redirect** for Nest (`/app/setup/home/nest/done`).
-6. **If your router blocks the NAS's name, point the Pi's DNS at 1.1.1.1.** Ours did: the home router's DNS rebind
-   protection blocked the name Plex uses for the NAS, so our Pi skips the router's DNS.
 
 **Why not move the Worker onto the domain:** Access, the Pi's config, everyone's home-screen bookmark and the Google
 redirect would all have to change, for no gain. The domain does mail only. [Why each path was picked](/mantel/under-the-hood/#why-this-path-in-one-table).
@@ -128,7 +146,7 @@ Where the values go: your own copy of the config, `wrangler.local.jsonc`, which 
 ```jsonc
 "vars": {
   "SKYLIGHT_FRAME_ID": "your_frame_id",
-  "SKYLIGHT_TIMEZONE": "America/Los_Angeles",
+  "SKYLIGHT_TIMEZONE": "America/Chicago",
   "ACCESS_TEAM_DOMAIN": "your_team.cloudflareaccess.com",
   "ACCESS_AUD": "your_access_audience_tag",
   "DISPLAY_CLIENT_ID": "your_display_client_id",
@@ -147,14 +165,14 @@ git clone https://github.com/dwooods/mantel.git
 ```
 
 1. **The Worker:** sign Wrangler in, make your config, deploy with Access off, turn Access on, deploy again, then add the Pi's service token. [Guide, step 4](https://github.com/dwooods/mantel/blob/main/docs/setup.md#4-the-worker-cloudflare).
-2. **The Pi:** flash Raspberry Pi OS (64-bit) with desktop, the Debian 13 release with the labwc desktop; turn on desktop autologin; install Node 20 from NodeSource; then the services, the kiosk and the Access token. [Guide, step 7](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi).
+2. **The Pi:** flash Raspberry Pi OS (64-bit) with desktop, the Debian 13 release with the labwc desktop; turn on desktop autologin; install Node 22 from NodeSource (ours still runs Node 20, which is past end of life; 22 is untested on the wall); then the services, the kiosk and the Access token. [Guide, step 7](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi).
 3. **Ship it:** `npm run deploy:pi` from your computer builds, copies, restarts and runs a smoke check.
 
 {{< head id="sign-ins" eyebrow="Step 8" title="Sign-ins" >}}
 
 1. **Skylight:** find your frame ID, put it in the config, then sign the Worker in from `/app/setup/skylight` in a desktop browser. Check: `/app/week` shows `sources.skylight` as `ok`. [Guide, step 5](https://github.com/dwooods/mantel/blob/main/docs/setup.md#5-skylight).
 2. **Family:** add each person's email to the Zero Trust list. [Guide, step 6](https://github.com/dwooods/mantel/blob/main/docs/setup.md#6-who-can-sign-in).
-3. **Nest and Smart Life:** paste the keys on the phone's Manage page, then connect. [Guide, optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
+3. **Nest and Smart Life:** add the `HOME` Durable Object binding and the `v3` migration to `wrangler.local.jsonc` and deploy, then paste the keys on the setup page, `/app/setup/home`, and connect. [Guide, optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
 
 {{< head id="photos-and-texts" eyebrow="Step 9, optional" title="Photos and texts" >}}
 
