@@ -99,7 +99,7 @@ A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Goog
 Cloudflare.
 
 Nothing on the internet can open a connection to the wall. Mantel's own services answer only on the Pi, except photo
-upload, which the home network can reach on purpose.
+upload, which the home network can reach on purpose. Security updates are automatic, and the always-on browser restarts itself overnight to pick them up.
 
 ## How each feature flows
 
