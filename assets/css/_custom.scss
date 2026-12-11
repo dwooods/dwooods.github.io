@@ -802,6 +802,6 @@ body:has(.mantel-page) #back-to-top {
 [theme=dark] .mantel-steps { border-color: rgba(85, 189, 226, .25); background: rgba(85, 189, 226, .05); }
 [theme=dark] .mantel-steps .mantel-steps-title { color: #55bde2; }
 
-// Tall diagrams on Under the hood: shown smaller in the page; click to zoom.
+// Tall diagrams on Under the hood: capped at about the big-picture diagram's height; click to zoom.
 a.lightgallery[href$="mantel-nest.svg"] img,
-a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 600px; width: auto; display: block; margin: 0 auto; }
+a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 750px; width: auto; display: block; margin: 0 auto; }
