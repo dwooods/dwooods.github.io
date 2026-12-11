@@ -827,3 +827,8 @@ a.lightgallery[href$="mantel-nas-photos.svg"] img {
   .mantel-page .content table { display: block; overflow-x: auto; font-size: .9rem; }
   .mantel-page .content table th, .mantel-page .content table td { min-width: 9rem; padding: .3rem .6rem; }
 }
+
+// Phones: wrap the Mantel sub-bar onto two lines instead of hiding links off-screen.
+@media only screen and (max-width: 680px) {
+  .mantel-bar { flex-wrap: wrap; overflow-x: visible; row-gap: .35rem; column-gap: .9rem; }
+}
