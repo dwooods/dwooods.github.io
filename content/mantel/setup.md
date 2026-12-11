@@ -1,5 +1,5 @@
 ---
-title: "Hardware and setup"
+title: "Build your own"
 description: "The parts, the printed cradle, the wiring and the accounts it took."
 weight: 4
 type: mantel

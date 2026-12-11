@@ -38,16 +38,16 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< /tiles >}}
 
 {{< admonition type="note" title="Good to know" open=true >}}
-Events and meals live in Skylight, a family calendar app. The calendar is free; meals need Skylight Plus. Mantel adds the extras on top. Skylight has no official API, so Mantel uses [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client I also wrote, and it can break whenever Skylight changes. It's one Skylight integration, used two ways: the same package runs as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. It is not two separate integrations. Built for one family's wall: not for sale, no installer, no support. To build one you'll need a terminal, a few cloud accounts and a domain; see [Hardware and setup](/mantel/setup/).
+Events and meals live in Skylight, a family calendar app. The calendar is free; meals need Skylight Plus. Mantel adds the extras on top. Skylight has no official API, so Mantel uses [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client I also wrote, and it can break whenever Skylight changes. It's one Skylight integration, used two ways: the same package runs as an MCP server for Duet, Claude's AI assistant, which [plans our dinners](https://thewoodshed.dev/posts/ai-assistant-plans-our-dinners/), and as a library inside Mantel's code. It is not two separate integrations. Built for one family's wall: not for sale, no installer, no support. To build one you'll need a terminal, a few cloud accounts and a domain; see [Build your own](/mantel/setup/).
 {{< /admonition >}}
 
 {{< head id="explore-mantel" eyebrow="Go deeper" title="Want the whole story?" >}}
 
 {{< tiles cards >}}
-{{< tile title="Hardware and setup" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}A Raspberry Pi 5, a 15.6 inch touchscreen, the printed cradle and Pi case, and the accounts it takes.{{< /tile >}}
+{{< tile title="Build your own" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}A Raspberry Pi 5, a 15.6 inch touchscreen, the printed cradle and Pi case, and the accounts it takes.{{< /tile >}}
 {{< tile title="How it was built" href="/mantel/story/" icon="fa-solid fa-book-open" cta="Read the story" >}}Five weeks with Claude, in a short timeline, plus what comes next.{{< /tile >}}
 {{< tile title="Under the hood" href="/mantel/under-the-hood/" icon="fa-solid fa-diagram-project" cta="See how it works" >}}The architecture and how each feature flows, for builders.{{< /tile >}}
-{{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Hardware and setup first: some things are hard-coded for our house.{{< /tile >}}
+{{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}
 {{< /tiles >}}
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the build story" secondaryHref="/mantel/story/" >}}

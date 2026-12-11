@@ -8,7 +8,7 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-How the pieces fit: what lives at home, what runs in the cloud, which outside services it talks to, how each feature flows through them, and what the wall shows when something breaks. The accounts behind all this are on [Hardware and setup](/mantel/setup/#accounts).
+How the pieces fit: what lives at home, what runs in the cloud, which outside services it talks to, how each feature flows through them, and what the wall shows when something breaks. The accounts behind all this are on [Build your own](/mantel/setup/#accounts).
 
 ## How it all fits together
 
@@ -291,7 +291,7 @@ never say "Nothing planned" when the truth is "couldn't read".
 The phone's Manage page checks each of these connections when it opens: Working, Having trouble, Needs attention or
 Not set up, including the wall itself from a health report the Pi sends every minute.
 
-The domain, DNS and Access steps are on [Hardware and setup](/mantel/setup/#domain-and-access).
+The domain, DNS and Access steps are on [Build your own](/mantel/setup/#domain-and-access).
 
 ## Shipping a change
 

@@ -14,7 +14,7 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Is this a product I can buy?" >}}No. It's open source (MIT) as a reference build for one family's wall, with no installer or support.{{< /q >}}
 
-{{< q "Do I need to know how to code?" >}}No, but you need to be comfortable in a terminal. You clone the repo, set up a few cloud accounts and a domain, and follow the setup guide. Claude wrote most of the code; [How it was built](/mantel/story/) says how. Start at [Hardware and setup](/mantel/setup/).{{< /q >}}
+{{< q "Do I need to know how to code?" >}}No, but you need to be comfortable in a terminal. You clone the repo, set up a few cloud accounts and a domain, and follow the setup guide. Claude wrote most of the code; [How it was built](/mantel/story/) says how. Start at [Build your own](/mantel/setup/).{{< /q >}}
 
 {{< q "Does it need a Skylight account?" >}}Yes. Events and calendar sync are on Skylight's free plan. Meals are a Skylight Plus feature, which we pay for; without Plus, turn Meals off in Settings > Display.{{< /q >}}
 
@@ -30,7 +30,7 @@ The questions people ask first. Tap one to open it.
 
 {{< head id="hardware" eyebrow="The build" title="Hardware" >}}
 
-{{< q "What hardware does it need?" >}}A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's something I plan to try. See [Hardware and setup](/mantel/setup/).{{< /q >}}
+{{< q "What hardware does it need?" >}}A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's something I plan to try. See [Build your own](/mantel/setup/).{{< /q >}}
 
 {{< q "Can I use a Pi 5 with less memory?" >}}Maybe, but only the 8 GB model has run it. Measured on ours in November, the browser peaked at about 1 GB with the calendar, meals and slideshow, before apps, music and the doorbell existed. That points to 2 GB for those alone. For everything the wall does now I'd suggest 4 GB, untested. On a smaller board, turn off Apps in Settings > Display and leave the doorbell off, since each opens its own browser window.{{< /q >}}
 
