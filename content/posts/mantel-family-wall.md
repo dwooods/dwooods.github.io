@@ -39,7 +39,7 @@ Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy s
 
 I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the real screen?
 
-For the first couple of weeks on the Pi I couldn't answer that properly. The touchscreen hadn't arrived, so I tested over Raspberry Pi Connect, which shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it also lied to me in ways I'll come back to. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
+For the first couple of weeks on the Pi I couldn't answer that properly. The touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it also lied to me in ways I'll come back to. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
 
 Mantel started in a private repo. In the first week of December it had burned through 1,803 of its 2,000 free GitHub Actions minutes, and Actions are free on public repos, so on 8 December all work moved to the [public one](https://github.com/dwooods/mantel). Now every push is public the moment it lands, so a guard checks each change for household details first.
 
@@ -69,7 +69,7 @@ I wanted a popup on the wall when someone rings the doorbell. Ring's alerts neve
 
 I said no. I'm against polling. I'd rather the doorbell tell us when it rings than have the wall keep asking.
 
-So I went looking myself. I searched ring.com and found its Notification Preferences, and inside them, Web Push Notifications: alerts sent to a web browser, switched on per device. Mantel already runs in Chromium. So the Pi keeps a hidden ring.com window signed in with alerts on, Chromium hands each alert to the desktop's notification service like any other website would, and Mantel listens there:
+So I went looking myself. I searched ring.com and found its Notification Preferences, and inside them, Web Push Notifications: alerts sent to a web browser, switched on per device. Mantel already runs in Chromium. So the wall keeps a signed-in browser window out of sight with alerts on, the browser hands each alert to the desktop's notification service like any other website would, and Mantel listens there:
 
 ```ts
 /** ring.com's own alerts start their text with its address (Chromium puts the site first). */
