@@ -1,6 +1,15 @@
 ---
 title: "How it was built"
-description: "How Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
+description: "How Mantel was built with Claude in about five weeks, and what's next."
+weight: 5
+type: mantel
+draft: true
+date: 2026-12-10
+images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
+---
+
+
+Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
 
 ## Timeline
 
