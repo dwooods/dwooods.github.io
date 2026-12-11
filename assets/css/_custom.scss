@@ -809,5 +809,19 @@ a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 520px; }
 
 // Wide diagrams on Under the hood: break out of the text column so the labels stay readable; click to zoom.
 a.lightgallery[href$="mantel-nas-photos.svg"] img {
-  width: unquote("min(1200px, 96vw)"); max-width: none; position: relative; left: 50%; transform: translateX(-50%);
+  display: block; width: unquote("min(1200px, 96vw)"); max-width: none;
+  margin-left: unquote("calc((100% - min(1200px, 96vw)) / 2)");
+}
+
+// Tables on the Mantel pages: wider than the text column on laptops, so rows wrap less and the page is shorter.
+@media only screen and (min-width: 1100px) {
+  .mantel-page .content table {
+    width: unquote("min(1100px, 94vw)"); max-width: none;
+    margin-left: unquote("calc((100% - min(1100px, 94vw)) / 2)");
+  }
+}
+// On phones a wide table scrolls sideways instead of squeezing every column.
+@media only screen and (max-width: 680px) {
+  .mantel-page .content table { display: block; overflow-x: auto; font-size: .9rem; }
+  .mantel-page .content table th, .mantel-page .content table td { min-width: 9rem; padding: .3rem .6rem; }
 }
