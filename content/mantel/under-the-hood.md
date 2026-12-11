@@ -18,8 +18,7 @@ wall shows when it does, and why each path was picked over the obvious alternati
 public code at [github.com/dwooods/mantel](https://github.com/dwooods/mantel) and its docs, plus the project's own
 build notes. Where a step is inferred rather than read from code, it says so.
 
-Every host name, address and id below is a placeholder: `mantel-worker.your-subdomain.workers.dev`, `example.com`,
-`your_team.cloudflareaccess.com`.
+Every host name, address and id on this page is a placeholder or a public vendor host.
 
 ## One Skylight integration, used two ways
 
@@ -61,7 +60,7 @@ same as Duet does through the MCP server. What Skylight charges for, from Skylig
 | Skylight feature | Free or Plus | Used by Mantel? |
 |---|---|---|
 | Events: add, edit, delete | Free | Yes, read and write |
-| Calendar sync (Google, iCloud, calendar feeds from a link) | Free | Yes, reads the synced events |
+| Calendar sync (Google, iCloud, calendar feeds from a link) | Free | Yes: reads them, and adds and removes feeds from the phone |
 | Chores, lists | Free | Chores read for today only; lists no |
 | Meals and recipes | Plus | Yes, read and write |
 | Sidekick | Plus | No, we use it in the Skylight app |
@@ -88,23 +87,27 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 | Secret | Where it lives | Who can use it |
 |---|---|---|
 | Skylight sign-in (access and refresh tokens) | `SkylightSession` Durable Object | Only that object. No route, log line or error ever returns it |
-| Nest client secret and refresh token, Tuya access secret | `HomeSession` Durable Object | Only that object. Typed once into password fields on the Manage page |
+| Nest client secret and refresh token, Tuya access secret | `HomeSession` Durable Object | Only that object. Typed once into password fields on Manage > Home |
 | Google Places key, optional Google service account key | Wrangler secrets | The Worker |
+| Google access token (an hour long, traded for with the service account key; no refresh token) | `GoogleSession` Durable Object | Only that object |
 | Who may text the wall | `TextsBox` Durable Object | The Worker. Numbers never appear in a URL or a log |
 | Account ids, team domain, Access audience tag | A config file that git ignores | Deploys from the Mac |
 | The Pi's Access service token | A root-only file on the Pi | The Mantel server |
 | Ring token | On the Pi, under the doorbell service's own user | Only the doorbell service |
 | ring.com, Plex, YouTube and music sign-ins | Browser profiles on the Pi | The hidden ring.com window and the viewer window |
+| NAS account password | A root-only file on the Pi | The SMB mounts |
+| Wi-Fi passwords | NetworkManager on the Pi | Only the Mantel server may change networks, through a polkit rule |
 {.wide}
 
-The Pi never holds a Skylight, Google, Nest or Tuya credential. If someone took the Pi, the worst they could do is
-what the wall itself can do, until the service token is revoked in Cloudflare.
+The Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. It does hold the Ring token, a
+NAS account and the streaming sign-ins, so a stolen Pi means revoking the service token, changing the NAS account's
+password and signing out of Ring and the apps.
 
 ## How each feature flows
 
 ### Reading the week
 
-The Pi asks the Worker for the week every five minutes, and not at all during the wall's sleep hours (nearly half of
+The Pi asks the Worker for the week every five minutes, and not at all during the wall's sleep hours (about a third of
 all calls saved). The wall page only ever talks to the Pi.
 
 ![Sequence: the Pi asks the Worker for the week through Access every five minutes; the Worker reads Skylight and Google and returns one week](/images/mantel/mantel-reading-the-week.svg)
@@ -159,8 +162,7 @@ error on the wall. Group texts and pictures are not supported.
 Nest goes through Google's official Smart Device Management API, and Google splits the setup into two projects. The
 **Device Access project** decides which Nest devices and permissions you may use. The **Google Cloud project** holds the
 Smart Device Management API and the sign-in client the Worker uses to get tokens. Device Access also charges every
-developer a one-time $5 registration fee before they can reach Nest devices, which works as an identity check so random
-apps can't build thermostat control. It is not a subscription.
+developer a one-time $5 registration fee before they can reach Nest devices. It is not a subscription.
 
 ![Nest: one-time Google Cloud and Device Access setup, then each tap goes from the Pi through the Worker to Google's Smart Device Management API](/images/mantel/mantel-nest.svg)
 
@@ -193,7 +195,7 @@ house.
 
 ### Photos
 
-Photos never pass through Cloudflare on their way in. The NAS is optional; without one, photos come from phones (on
+Photos never pass through Cloudflare to reach the wall. The NAS is optional; without one, photos come from phones (on
 the home Wi-Fi only) and USB sticks, and an add-only copy goes to R2.
 
 ![Photos reach the Pi's own folder from the NAS, a phone on home Wi-Fi or a USB stick, with add-only backups to the NAS and R2](/images/mantel/mantel-photos.svg)
@@ -250,7 +252,7 @@ memory for 10 minutes and never saved to disk.
 
 {{< status works >}} {{< status unproven "the browser watchdog" >}} Off means off: the monitor really goes to standby.
 
-{{< flow steps="home:Sleep hours start|home:Screen service powers HDMI off|home:Monitor goes to standby|person:A touch powers it back on|home:A watchdog restarts the browser if the page stops checking in" >}}
+{{< flow steps="home:Sleep hours start|home:Screen service powers HDMI off|home:Monitor goes to standby|person:A touch powers it back on|home:A watchdog restarts the browser after 2 minutes of silence, then waits 10 minutes, doubling to an hour" >}}
 
 ### The wall reports its own health
 
@@ -276,15 +278,16 @@ never say "Nothing planned" when the truth is "couldn't read".
 | What breaks | What you see | What fixes it |
 |---|---|---|
 | Home Wi-Fi drops | Last good week with its time; retries within seconds | A watchdog rejoins after 2 minutes offline; another reloads the Wi-Fi driver when throughput stalls |
-| The wall's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser |
+| The wall's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser, then waits 10 minutes before trying again, doubling to an hour |
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
 | Skylight sign-in lost (a refresh token spent) | "Signed out" at once | Sign in again on the Manage page |
 | Skylight changes its private API | The affected section says unavailable | A skylight-mcp fix and release, then a Mantel version bump |
 | A change may or may not have landed | "Check the calendar before trying again" | Look, then retry by hand |
 | Nest refuses a token refresh | House shows signed out | Connect Nest again on the Manage page |
-| Tuya free plan lapses, or 800 calls used today | Lights shown as busy | Renew the plan (the wall warns ahead); the cap resets at midnight UTC |
-| Weather service down | Last reading, hidden after 3 hours | Retries every 15 minutes |
+| 800 Tuya calls used today | Lights shown as busy | The cap resets at midnight UTC |
+| Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Renew the plan; the wall warns two weeks ahead |
+| Weather service down | Last reading, hidden after 3 hours | Reads again every 15 minutes |
 | Google changes the Voice email format | Texts stop, silently | Worker log shows a reason code for each dropped text |
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |
 | NAS off or unreachable | Slideshow keeps the Pi's copies; nothing is deleted | Next hourly run |
@@ -308,14 +311,14 @@ Pi's files change, but waits while someone is using it.
 | Choice | Instead of | Why |
 |---|---|---|
 | One skylight-mcp package, used as an MCP server and as a library | Mantel's own Skylight client | One reverse-engineered client to keep working, not two |
-| All sign-ins in a Cloudflare Worker's Durable Objects | Keys on the Pi | A stolen or broken Pi gives away nothing; one place refreshes each token |
+| All sign-ins in a Cloudflare Worker's Durable Objects | Keys on the Pi | A stolen Pi holds no calendar or smart-home keys; one place refreshes each token |
 | Cloudflare Access in front of everything | Mantel's own logins | Family email sign-in and a revocable service token, with no passwords to store |
 | `workers.dev`, no custom domain | The Worker on a custom domain | Nothing to gain, and Access, bookmarks and redirects would all move |
 | Preview, then commit, with a read-back | Write and hope | Writes reach other people's phones; never a duplicate, never a blind retry |
 | Google Voice, Gmail, Email Routing for texts | A rented SMS number | Free, and needs no phone left on |
 | Nest and Tuya direct from the Worker | Home Assistant | No extra box to run; the keys sit beside the others |
 | A Personal-type Google project | A Testing app or Google's review | No 7-day sign-out and no review |
-| ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route Ring still delivers to in real time |
+| ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route we found that still delivers in real time |
 | Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photos have no integration to use; a local copy works with the NAS off or the internet down |
 {.wide}
 
@@ -326,23 +329,24 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | Date | What happened |
 | --- | --- |
 | 31 Oct | First commit: the photo screensaver. |
-| 14–15 Nov | First run on the Pi. Events are written to Skylight, which syncs them to Google. |
-| Late Nov | Meals, weather, holiday themes, photos from phone and USB. |
-| 1–8 Dec | The public repo goes live. Smart home, apps, texts to the wall, the phone website, timers and music. |
+| 11 Nov | First deploy. Mantel signs in to Skylight and adds its first event. |
+| 14–17 Nov | First run on the Pi. Writes move to Skylight, which syncs them to Google. |
+| 20–29 Nov | Meals, weather, holiday themes, photos from phones. |
+| 1–8 Dec | Photos from USB, smart home, apps, texts to the wall, the doorbell, the phone website, timers and music. All work moves to the public repo. |
 | 9 Dec | Demo mode, used for every clip on these pages. |
 
 ## Systems used
 
 | System | What Mantel uses it for |
 | --- | --- |
-| Raspberry Pi OS, Chromium, Node.js | The wall: kiosk browser and the small local server. |
-| Cloudflare Workers | The phone website and every write. |
+| Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js 20 | The wall: kiosk browser and the small local server. |
+| Cloudflare Workers | Every read and write, and the phone website. |
 | Cloudflare Durable Objects | One home per secret, so a sign-in never leaves its box. |
 | Cloudflare Access | Family sign-in and the wall's service token. |
 | Cloudflare Email Routing | Receives forwarded texts on the domain. |
 | Cloudflare R2 | Off-site copy of uploaded photos. |
 | Skylight + skylight-mcp | Events and meals; the library is the only way in. |
-| Google Calendar | Gets events through Skylight's own sync. |
+| Google Calendar | Gets events through Skylight's own sync and, optionally, one calendar Mantel reads and writes as its fallback. |
 | Google Voice + Gmail | The number family text, and the forward to email. |
 | Google Places | Address search when adding an event. |
 | Google Nest Device Access | Thermostats. |
@@ -362,7 +366,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 - **Read from the code or its docs:** every route, port, host, limit and Durable Object named above; the shared Skylight
   client inside skylight-mcp; the PKCE-style sign-in; the Tuya HMAC signing; the Nest consent and refresh flow; the
   retry timings and the six-hour last-good-week rule.
-- **From the project's build notes, not the code:** why each path was chosen, the 2026-10-31 library decision, the
-  domain setup for Email Routing, the router DNS problem, and the Personal-type project fix.
+- **From the project's build notes, not the code:** why each path was chosen, the 2026-10-31 library decision and the
+  Personal-type project fix.
 - **Inferred:** that the Access policy names match what is shown here (they are set in the Cloudflare dashboard, not in
   code), and the free or paid status of features in the "Unknown" row.
