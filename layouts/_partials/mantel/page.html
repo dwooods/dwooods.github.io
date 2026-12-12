@@ -15,14 +15,31 @@
     {{- partial "mantel/bar.html" . -}}
 
     {{- if or .IsSection .Params.hero -}}
-        <section class="mantel-hero">
+        <section class="mantel-hero{{ with .Params.heroClip }} mantel-hero-split{{ end }}">
+            {{- if .Params.heroClip }}<div class="mantel-hero-copy">{{ end -}}
             {{- with .Params.kicker -}}<p class="mantel-kicker">{{ . }}</p>{{- end -}}
-            <h1 class="mantel-hero-title">{{ .Params.heroTitle | default .Title }}</h1>
+            <h1 class="mantel-hero-title">{{ .Params.heroTitle | default .Title | safeHTML }}</h1>
             {{- with .Params.tagline -}}<p class="mantel-hero-tagline">{{ . | markdownify }}</p>{{- end -}}
             {{- if .IsSection -}}
             <div class="mantel-hero-ctas">
                 <a class="mantel-btn mantel-btn-primary" href="#see-it-working">See it working</a>
                 <a class="mantel-btn" href="https://github.com/dwooods/mantel"><i class="fa-brands fa-github" aria-hidden="true"></i> Get the code</a>
+            </div>
+            {{- end -}}
+            {{- with .Params.heroChips -}}
+            <ul class="mantel-hero-chips">
+                {{- range . -}}<li><a href="{{ .href }}"><i class="{{ .icon }}" aria-hidden="true"></i>{{ .label }}</a></li>{{- end -}}
+            </ul>
+            {{- end -}}
+            {{- with .Params.heroClip -}}
+            </div>
+            <div class="mantel-hero-media">
+                <div class="mantel-hero-screen">
+                    <video autoplay loop muted playsinline preload="metadata" poster="/images/mantel/{{ . }}-poster.jpg" aria-label="Mantel's week view with dinners, playing on the wall">
+                        <source src="/video/mantel/{{ . }}.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <p class="mantel-hero-caption">From demo mode, with a made-up family</p>
             </div>
             {{- end -}}
         </section>

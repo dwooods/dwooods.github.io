@@ -826,3 +826,106 @@ a.lightgallery[href$="mantel-shipping-a-change.svg"] img { max-height: 560px; wi
 @media only screen and (max-width: 680px) {
   .mantel-bar { flex-wrap: wrap; overflow-x: visible; row-gap: .35rem; column-gap: .9rem; }
 }
+
+// ---------- Overview split hero (option A, 2026-12-11) ----------
+.mantel-hero.mantel-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: center;
+  text-align: left;
+  padding: 3rem 0 2.5rem;
+
+  .mantel-kicker { letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; }
+  .mantel-hero-title {
+    font-size: 3.6rem;
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: inherit;
+
+    span {
+      background: linear-gradient(90deg, #2d96bd, #7b5cd6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .mantel-hero-tagline { margin: 0 0 1.5rem; max-width: none; }
+  .mantel-hero-ctas { justify-content: flex-start; }
+}
+
+.mantel-hero-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .3rem .7rem;
+    @include border-radius(999px);
+    border: 1px solid $global-border-color;
+    font-size: .85rem;
+    font-weight: 500;
+    color: inherit !important;
+    text-decoration: none;
+
+    i { color: #2d96bd; }
+    &:hover { border-color: #2d96bd; }
+    [theme=dark] & { border-color: $global-border-color-dark; }
+  }
+}
+
+.mantel-hero-media { position: relative; }
+
+.mantel-hero-screen {
+  position: relative;
+  padding: 12px;
+  background: #16181d;
+  @include border-radius(18px);
+  box-shadow: 0 30px 60px -20px rgba(22, 24, 29, .45), 0 0 0 1px rgba(255, 255, 255, .06) inset;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -24px -8px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(45, 150, 189, .22), rgba(123, 92, 214, .12), transparent);
+    filter: blur(8px);
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    @include border-radius(8px);
+    background: #000;
+  }
+}
+
+.mantel-hero-caption {
+  margin: .75rem 0 0;
+  font-size: .8rem;
+  text-align: center;
+  opacity: .6;
+}
+
+@media only screen and (max-width: 1100px) {
+  .mantel-hero.mantel-hero-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+}
+
+@media only screen and (max-width: 680px) {
+  .mantel-hero.mantel-hero-split .mantel-hero-title { font-size: 2.5rem; }
+}

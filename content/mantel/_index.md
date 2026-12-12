@@ -1,7 +1,15 @@
 ---
 title: "Mantel"
 navTitle: "Overview"
-kicker: "Built with Claude · Open source"
+kicker: "Mantel · Built with Claude · Open source"
+heroTitle: "Your family’s week, <span>on the wall.</span>"
+heroClip: "1-week-with-dinner"
+heroChips:
+  - { label: "Skylight calendar", icon: "fa-regular fa-calendar", href: "/mantel/features/#calendar" }
+  - { label: "Meals", icon: "fa-solid fa-utensils", href: "/mantel/features/#meals" }
+  - { label: "Photos", icon: "fa-regular fa-image", href: "/mantel/features/#photos-and-the-slideshow" }
+  - { label: "Thermostat", icon: "fa-solid fa-temperature-half", href: "/mantel/features/#house" }
+  - { label: "Doorbell", icon: "fa-regular fa-bell", href: "/mantel/under-the-hood/#the-doorbell" }
 tagline: "The kitchen screen that runs your family: who's where, what's for dinner, your photos, your music and the thermostat, all on one wall."
 description: "A family wall calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
