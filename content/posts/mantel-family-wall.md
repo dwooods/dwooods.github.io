@@ -128,6 +128,8 @@ Whenever I watched something on the wall while testing from my Mac, the network 
 
 The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p, which is fine for a kitchen screen.
 
+The last round of choppy video had nothing to do with the wall either. The NAS that serves Plex was still busy converting a movie left over from earlier restarts. Both times, the fix I'd have reached for was in the wrong place. Measure before you fix.
+
 ## Lessons
 
 **I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests, and check everything it could measure. What it couldn't do was stand across the room and try to use it.
