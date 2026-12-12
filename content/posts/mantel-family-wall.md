@@ -1,5 +1,5 @@
 ---
-title: "Herding Our Family's Week Onto One Screen (Claude Did the Typing)"
+title: "Claude, Duct Tape, One Calendar, and Optimism"
 date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
