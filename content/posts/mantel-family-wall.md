@@ -3,7 +3,7 @@ title: "Claude, Duct Tape, One Family Calendar, and Optimism"
 date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
-description: "How Claude and I built Mantel, a family wall display on a Raspberry Pi, in about five weeks: the calls I made, the ones Claude got wrong, and why being the customer mattered more than the code."
+description: "How Claude and I built Mantel, a family wall display on a Raspberry Pi, in about five weeks: what it does, what testing and iterating turned up, the calls I made, and why being the customer mattered more than the code."
 summary: "Claude wrote nearly all the code for our new kitchen screen. The parts that made it work for my family were the calls only someone standing in that kitchen could make."
 ---
 
@@ -25,6 +25,22 @@ So Mantel replaces the Skylight screen, not Skylight. Events and meals still liv
 
 The first plan was the opposite. On 11 November Mantel's first real events went to Google Calendar. Four days later, after the first run on the Pi, I reversed it: Mantel writes to Skylight, and Skylight's own sync carries events to Google. The first real Skylight write went in on 17 November. I didn't know yet how it would all work out, and I'd already built the Skylight integration for the dinner project. I wanted Mantel to use it rather than start a second path.
 
+## What we built
+
+Nine jobs on one screen. Here are the highlights:
+
+- **The week, with dinner.** Everyone's events and every night's dinner in one view, with a year of calendar instead of two months. Adding an event shows exactly what will be written before it saves, and the "where" box looks up real addresses.
+- **Photos.** When nobody touches the wall, the family photos take over. Anyone on the home Wi-Fi uploads by scanning a QR code: no app, no sign-in.
+- **Notes by text.** Text the wall and the note lands on today as a loose sticky note.
+- **Kitchen timers.** Up to three at once, floating over every screen, and you can start one straight from the night's dinner.
+- **Music and shows.** Spotify and Pandora keep playing behind the calendar, while Plex, Prime Video and YouTube close when the wall goes idle. Music plays on; films don't.
+- **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
+- **Weather and the doorbell.** The forecast and any alerts, and a popup when someone rings the door.
+- **Holiday themes.** The wall dresses itself for the holidays, with a small scene in the corner, like a Christmas tree in December.
+- **The phone.** A small website for adding events and meals from anywhere. Nobody installs an app.
+
+Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one, and dinner is never hidden on the calendar.
+
 ## How it fits together
 
 ![The wall and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
@@ -33,13 +49,19 @@ There are three parts. The wall is a Raspberry Pi 5 driving a 15.6 inch touchscr
 
 The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow, if you want the details.
 
+### The printed parts
+
+The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand in PLA+, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is printed in PETG, with a lid that slides down side grooves and needs no screws, and it's the last part still on the printer. Photos and print files will follow once it's done.
+
+{{< placeholder "Photo: the printed cradle holding the screen" >}}
+
+{{< placeholder "Photo: the Pi case on the cradle's rail" >}}
+
 ### Tools & AI assist
 
 Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from. It debugged on the real hardware from the logs and screenshots I pasted, and rendered the wall in a headless browser to check layouts.
 
 I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the real screen?
-
-For the first couple of weeks on the Pi I couldn't answer that properly. The touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it also lied to me in ways I'll come back to. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
 
 Mantel started in a private repo. In the first week of December it had burned through 1,803 of its 2,000 free GitHub Actions minutes, and Actions are free on public repos, so on 8 December all work moved to the [public one](https://github.com/dwooods/mantel). Now every push is public the moment it lands, so a guard checks each change for household details first.
 
@@ -49,19 +71,34 @@ Claude was wrong plenty, and always sounded sure. It gave me two causes for the 
 
 ### Calls I made
 
-Claude built what I described. These were the descriptions:
+Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look. Claude built what I described.
 
-- Skylight stays where our events live. Mantel writes to it only through the library, always with a preview first, and every sign-in stays in one locked-down place in the cloud, never pasted into a chat.
-- It's a family screen, not a locked-down one: no PIN, no child-proofing, no undo, and dinner is never hidden on the calendar.
-- Music plays on; films don't. Spotify and Pandora keep playing behind the calendar, while Plex, Prime Video and YouTube close when the wall goes idle.
-- Timers float over every screen, and texts to the wall land as loose sticky notes. I redesigned the notes four times in one morning.
-- Photos go up with no app and no sign-in: anyone on the home Wi-Fi scans a QR code and uploads from their phone's browser.
-- A year of calendar, not two months, and the "where" box on a new event looks up real addresses.
-- Thermostats and lights are controlled directly, not through Home Assistant, the popular open-source smart-home hub. No lists, no chores, no night dimming.
+## What we ran into
 
-The rest was mine too: how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look.
+The feature list makes it sound tidy. It wasn't.
 
-## What went wrong
+### Testing without the real screen
+
+For the first couple of weeks on the Pi, the touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it was wrong in four ways, each of which looked like a bug in Mantel. It scaled the Pi's picture to fit my window, so resizing proved nothing about layout. While it was watching, the Pi read its lit screen as off and wouldn't switch it, so the wall stayed lit at night. Its frame rate skipped a whole 0.7-second animation, so the sticky-note drop looked broken when it wasn't. And it caused the network collapse further down.
+
+The automated checks had gaps too. On 21 November a form passed every unit test with its Preview button below the bottom of the screen. That's why there's now a fit check that tries every form at every text size.
+
+Once the touchscreen went up, it showed things no test had. The monitor flashed a blue "No signal" screen before going dark. The UV tile read "3, Low" because the number was rounded and the word wasn't. The on-screen keyboard covered the Plex password box. A phone video from across the room showed the note drop reading as a pop, so it was slowed to 1.1 seconds with a bounce. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
+
+### Iterating until it held up
+
+Keeping a kitchen timer visible took six pull requests over two days. Each version passed its tests, and each failed once I used it like I would at the stove: a sheet covered it, then a recipe hid it entirely, because recipes open in a second browser window. It ended as a floating card above everything, with the countdown in the recipe window's close bar too. The sticky notes took four redesigns in one morning.
+
+The one that could have hurt was saving. On 20 November a change could land in Skylight and still come back as an error, because the library read the calendar back after every write and didn't handle that read failing. The wall then said "Nothing was changed", which is exactly the message that makes you tap Save again and create a duplicate. Now there are three answers after Save, and two of them say plainly that Mantel isn't sure and to check before trying again. Even that took two more rounds of tests to get right.
+
+The holiday themes had their own version. On 1 December the Christmas tree covered a "No school" bar, so Claude added a guard: hide the scene whenever it would cover a card. The tests passed. A week later it turned out that on a busy week something is always in that corner, so the tree never showed at all. The fix flipped the rule: the tree always shows, and the list makes room.
+
+### Designing for the kitchen
+
+Claude spread Settings across six tabs, with Sleep on one and "keep the calendar up" on another and nothing saying which wins, so a screen that was correctly dark at 6:00 looked like the wall failing to wake. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
+
+Claude graded its own layout 20 out of 20. A later review found the text too small to read across the room. Smaller things were the same story: "Every 2 weeks on Sunday, Monday, ... Saturday" wrapped to four lines and pushed the keyboard off the screen, so days now read as "Mon–Fri".
+
 
 ### The doorbell, and the shortcut I turned down
 
@@ -103,13 +140,7 @@ The thermostats took more Google paperwork than code: a one-time $5 Device Acces
 
 ## Lessons
 
-**I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests. What it couldn't do was stand in my kitchen.
-
-You could see it in the Settings screen. Claude spread it across six tabs, with Sleep on one and "keep the calendar up" on another and nothing saying which wins, so a screen that was correctly dark at 6:00 looked like the wall failing to wake. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
-
-You could see it in the timers. Keeping a timer visible took six pull requests over two days. Each version passed its tests, and each failed once I used it like I would at the stove: a sheet covered it, then a recipe hid it entirely, because recipes open in a second browser window. It ended as a floating card above everything, with the countdown in the recipe window's close bar too.
-
-And you could see it in the design grade. Claude gave its own layout 20 out of 20. A later review found the text too small to read across the room. Claude had checked everything it could measure, but nobody had stood across the room and tried to read it.
+**I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests. What it couldn't do was stand in my kitchen. The Settings tabs, the timers and the 20-out-of-20 grade all came down to the same thing: Claude checked everything it could measure, and nobody had stood across the room and tried to use it.
 
 **Nothing counted as fixed until it worked on the real screen.** Not in the simulator, not over screen sharing, not after one good afternoon.
 
@@ -117,7 +148,6 @@ A few smaller ones, each learned the hard way:
 
 - **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the wall page died.
 - **A browser that's running isn't a page that's working.** Watch the thing that fails.
-- **A guard that hides decoration can hide it every time.** The Christmas tree was set to hide whenever it would cover a card, so on a busy week it never showed.
 
 **The one you can steal for your own project.** The builder can only grade what it can measure, and an AI builder will grade it confidently. If you're the person who has to live with the thing, the calls that need someone standing in the room are yours. Make them, and check the rest on the real thing, not on the tool you used to build it.
 
