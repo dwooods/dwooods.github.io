@@ -1,5 +1,5 @@
 ---
-title: "Claude, Duct Tape, One Calendar, and Optimism"
+title: "Claude, Duct Tape, One Family Calendar, and Optimism"
 date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
