@@ -6,9 +6,17 @@
 
 {{- define "content" -}}
     <div class="page home" data-home="posts">
-        <h2 class="single-title animate__animated animate__pulse animate__faster">
-            {{- .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" -}}
-        </h2>
+        {{- /* Same intro as the homepage: profile, then the "What I'm building" text from content/_index.md */ -}}
+        {{- if ne .Site.Params.home.profile.enable false -}}
+            {{- partial "home/profile.html" . -}}
+        {{- end -}}
+        {{- with .Site.Home.Content -}}
+            <div class="single">
+                <div class="content" id="content">
+                    {{- . -}}
+                </div>
+            </div>
+        {{- end -}}
         {{- $pages := where .Pages "Params.hiddenfromhomepage" "!=" true -}}
         {{- with .Site.Params.home.posts.paginate | default .Site.Params.paginate -}}
             {{- $pages = $.Paginate $pages . -}}
