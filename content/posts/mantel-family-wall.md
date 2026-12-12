@@ -27,17 +27,13 @@ The first plan was the opposite. On 11 November Mantel's first real events went 
 
 ## What we built
 
-Nine jobs on one screen. Here are the highlights:
+Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These five are the ones the stories below come back to:
 
-- **The week, with dinner.** Everyone's events and every night's dinner in one view, with a year of calendar instead of two months. Adding an event shows exactly what will be written before it saves, and the "where" box looks up real addresses.
-- **Photos.** When nobody touches the wall, the family photos take over. Anyone on the home Wi-Fi uploads by scanning a QR code: no app, no sign-in.
-- **Notes by text.** Text the wall and the note lands on today as a loose sticky note.
-- **Kitchen timers.** Up to three at once, floating over every screen, and you can start one straight from the night's dinner.
-- **Music and shows.** Spotify and Pandora keep playing behind the calendar, while Plex, Prime Video and YouTube close when the wall goes idle. Music plays on; films don't.
+- **The week, with dinner.** Everyone's events and every night's dinner in one view, with a preview of exactly what will be written before anything saves.
+- **Kitchen timers.** Up to three at once, floating over every screen.
+- **Notes by text.** Text the wall and the note lands on today as a sticky note.
+- **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the wall goes idle.
 - **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
-- **Weather and the doorbell.** The forecast and any alerts, and a popup when someone rings the door.
-- **Holiday themes.** The wall dresses itself for the holidays, with a small scene in the corner, like a Christmas tree in December.
-- **The phone.** A small website for adding events and meals from anywhere. Nobody installs an app.
 
 Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one, and dinner is never hidden on the calendar.
 
