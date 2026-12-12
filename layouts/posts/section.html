@@ -1,0 +1,23 @@
+{{- /* Posts page: show each post as a summary card (image, title, summary), the same way the homepage does,
+       instead of LoveIt's default title-and-date archive list. */ -}}
+{{- define "title" }}
+    {{- .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" }} - {{ .Site.Title -}}
+{{- end -}}
+
+{{- define "content" -}}
+    <div class="page home" data-home="posts">
+        <h2 class="single-title animate__animated animate__pulse animate__faster">
+            {{- .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" -}}
+        </h2>
+        {{- $pages := where .Pages "Params.hiddenfromhomepage" "!=" true -}}
+        {{- with .Site.Params.home.posts.paginate | default .Site.Params.paginate -}}
+            {{- $pages = $.Paginate $pages . -}}
+        {{- else -}}
+            {{- $pages = $.Paginate $pages -}}
+        {{- end -}}
+        {{- range $pages.Pages -}}
+            {{- .Render "summary" -}}
+        {{- end -}}
+        {{- partial "paginator.html" . -}}
+    </div>
+{{- end -}}
