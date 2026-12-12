@@ -57,8 +57,24 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 {{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}
 {{< /tiles >}}
 
-{{< head id="whats-next" eyebrow="Coming up" title="What's next" >}}
+{{< head id="whats-next" eyebrow="Coming up" title="What's next" sub="A build log, not a promise: nothing here is built yet unless it says Live." >}}
 
-Finish the cradle and the Pi case and hang the screen in the kitchen; later, once Pi prices come down, move to a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).
+{{< tiles cards >}}
+{{< tile title="Daily word" label="Design stage" icon="fa-solid fa-spell-check" >}}A five-letter puzzle on the wall, one a day, typed on Mantel's own big letter pad, with a family streak board. Our own look, with a free word list (SCOWL).{{< /tile >}}
+{{< tile title="Family trivia night" label="Design stage" icon="fa-solid fa-circle-question" >}}The wall shows the question and a QR code. Everyone answers from their phone, signed in to the family site, and the scores go up after each 20-second question.{{< /tile >}}
+{{< tile title="Family polls" label="Design stage" icon="fa-solid fa-square-poll-vertical" >}}Anyone asks from their phone ("what's for dinner Friday?"), everyone votes, and the wall shows the results live.{{< /tile >}}
+{{< tile title="This day in history" label="Design stage" icon="fa-solid fa-landmark" >}}A daily fact card on the wall.{{< /tile >}}
+{{< tile title="Arcade games, later" label="Design stage" icon="fa-solid fa-gamepad" >}}Three touch games of our own design: a lane-crossing hopper, paddle and bricks, and a city defence where you tap the sky to stop falling missiles. No emulators.{{< /tile >}}
+{{< tile title="Finishing the hardware" label="In progress" icon="fa-solid fa-screwdriver-wrench" >}}Finish the cradle and the Pi case and hang the screen in the kitchen; later, once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
+{{< /tiles >}}
+
+### Recently shipped
+
+- {{< status live >}} A CPU and temperature log that records every 30 seconds, so "why was it slow last night?" has an answer.
+- {{< status live >}} Volume that stays at full when the monitor reconnects.
+- {{< status live >}} Add a calendar by link from any phone.
+- {{< status live >}} Security hardening on the wall itself, following the checklist in [Build your own](/mantel/setup/).
+
+How the games and trivia will work on a Pi is on [Under the hood](/mantel/under-the-hood/#coming-next-under-the-hood).
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-family-wall/" >}}

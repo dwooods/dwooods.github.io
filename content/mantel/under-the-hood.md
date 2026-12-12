@@ -312,6 +312,16 @@ Pi's files change, but waits while someone is using it.
 | Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photos have no integration to use; a local copy works with the NAS off or the internet down |
 {.wide}
 
+## Coming next, under the hood
+
+{{< status design >}} None of this is built yet. It's here so builders can see the plan.
+
+**Games on a Pi.** The wall is a Raspberry Pi 5 with no hardware video decode, so the planned games (a daily word puzzle and, later, three touch arcade games of our own design) are drawn lightly, and they pause whenever the screen sleeps or a doorbell or timer pops up.
+
+**Trivia night and polls.** The wall shows the question and a QR code; everyone answers from their phone through the family site, which needs a family sign-in. A game runs in a Cloudflare Durable Object, and the wall shows live scores after each 20-second question. Polls share the same phone-voting plumbing.
+
+{{< status live >}} **The wall's own CPU and temperature log.** The wall records its CPU and temperature every 30 seconds, so "why was it slow last night?" has an answer.
+
 ## How it was built
 
 Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
