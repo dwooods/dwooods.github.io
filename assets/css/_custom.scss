@@ -806,7 +806,15 @@ body:has(.mantel-page) #back-to-top {
 a.lightgallery[href$="mantel-nest.svg"] img,
 a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 750px; width: auto; display: block; margin: 0 auto; }
 a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 520px; }
-a.lightgallery[href$="mantel-shipping-a-change.svg"] img { max-height: 560px; width: auto; display: block; margin: 0 auto; }
+a.lightgallery[href$="mantel-shipping-a-change.svg"] img { width: 100%; max-width: 600px; display: block; margin: 0 auto; }
+@media only screen and (min-width: 1100px) {
+  // The wide sequences break out of the text column like the wide tables.
+  .mantel-page .content a.lightgallery[href$="mantel-texts-to-the-wall.svg"] img,
+  .mantel-page .content a.lightgallery[href$="mantel-reading-the-week.svg"] img {
+    width: unquote("min(960px, 94vw)"); max-width: none;
+    margin-left: unquote("calc((100% - min(960px, 94vw)) / 2)");
+  }
+}
 
 // Tables on the Mantel pages: wider than the text column on laptops, so rows wrap less and the page is shorter.
 @media only screen and (min-width: 1100px) {
@@ -929,3 +937,6 @@ a.lightgallery[href$="mantel-shipping-a-change.svg"] img { max-height: 560px; wi
 @media only screen and (max-width: 680px) {
   .mantel-hero.mantel-hero-split .mantel-hero-title { font-size: 2.5rem; }
 }
+
+// Narrow sequence: keep it near its natural size instead of stretching it.
+a.lightgallery[href$="mantel-preview-then-commit.svg"] img { width: 100%; max-width: 700px; display: block; margin: 0 auto; }
