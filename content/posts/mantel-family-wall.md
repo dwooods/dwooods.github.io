@@ -87,8 +87,6 @@ Keeping a kitchen timer visible took six pull requests over two days. Each versi
 
 The one that could have hurt was saving. On 20 November a change could land in Skylight and still come back as an error, because the library read the calendar back after every write and didn't handle that read failing. The wall then said "Nothing was changed", which is exactly the message that makes you tap Save again and create a duplicate. Now there are three answers after Save, and two of them say plainly that Mantel isn't sure and to check before trying again. Even that took two more rounds of tests to get right.
 
-The holiday themes had their own version. On 1 December the Christmas tree covered a "No school" bar, so Claude added a guard: hide the scene whenever it would cover a card. The tests passed. A week later it turned out that on a busy week something is always in that corner, so the tree never showed at all. The fix flipped the rule: the tree always shows, and the list makes room.
-
 ### Designing for the kitchen
 
 Claude spread Settings across six tabs, with Sleep on one and "keep the calendar up" on another and nothing saying which wins, so a screen that was correctly dark at 6:00 looked like the wall failing to wake. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
