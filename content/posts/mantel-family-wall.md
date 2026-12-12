@@ -1,5 +1,5 @@
 ---
-title: "Claude Was the Workhorse. The Kitchen Screen Was My Idea."
+title: "I Was the Customer: Building Our Family's Wall Screen With Claude"
 date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
