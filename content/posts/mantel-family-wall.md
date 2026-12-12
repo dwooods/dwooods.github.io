@@ -4,7 +4,7 @@ date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
 description: "How Claude and I built Mantel, a family wall display on a Raspberry Pi, in about five weeks: what it does, what testing and iterating turned up, the calls I made, and why being the customer mattered more than the code."
-summary: "Claude wrote nearly all the code for our new kitchen screen. The parts that made it work for my family were the calls only someone standing in that kitchen could make."
+summary: "Claude wrote nearly all the code for our family's new wall screen. The parts that made it work for us were the calls only the person who has to live with it could make."
 ---
 
 {{< clip src="1-week-with-dinner" caption="Mantel's week view with dinner on each day. Recorded in demo mode with a made-up family, not ours." >}}
@@ -37,6 +37,18 @@ Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These five
 
 Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one, and dinner is never hidden on the calendar.
 
+### Calls I made
+
+Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look. Claude built what I described.
+
+### The printed parts
+
+The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA is the standard screw pattern on the back of a monitor) in PLA+, a common 3D-printing plastic, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is printed in PETG, a tougher printing plastic, with a lid that slides down side grooves and needs no screws, and it's the last part still on the printer. Photos and print files will follow once it's done.
+
+{{< placeholder "Photo: the printed cradle holding the screen" >}}
+
+{{< placeholder "Photo: the Pi case on the cradle's rail" >}}
+
 ## How it fits together
 
 ![The wall and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
@@ -45,17 +57,9 @@ There are three parts. The wall is a Raspberry Pi 5 driving a 15.6 inch touchscr
 
 The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow, if you want the details.
 
-### The printed parts
-
-The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand in PLA+, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is printed in PETG, with a lid that slides down side grooves and needs no screws, and it's the last part still on the printer. Photos and print files will follow once it's done.
-
-{{< placeholder "Photo: the printed cradle holding the screen" >}}
-
-{{< placeholder "Photo: the Pi case on the cradle's rail" >}}
-
 ### Tools & AI assist
 
-Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from. It debugged on the real hardware from the logs and screenshots I pasted, and rendered the wall in a headless browser to check layouts.
+Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from.
 
 I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the real screen?
 
@@ -63,11 +67,7 @@ Mantel started in a private repo. In the first week of December it had burned th
 
 ### Where Claude got it wrong
 
-Claude was wrong plenty, and always sounded sure. It gave me two causes for the slideshow's memory growth, and both were wrong when measured. It told me the Pi "peaks at 5 A", which turned out to be the power supply's rating. Its swipe passed every simulated test and failed the first time a real finger tried it. It also blamed the Wi-Fi chip, called Plex fixed after one good afternoon, spread Settings across six tabs and graded its own design 20 out of 20. More on those four below.
-
-### Calls I made
-
-Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look. Claude built what I described.
+Claude was wrong plenty, and always sounded sure. It gave me two causes for the slideshow's memory growth, and both were wrong when measured. It told me the Pi "peaks at 5 A", which turned out to be the power supply's rating. Its swipe passed every simulated test and failed the first time a real finger tried it. The bigger misses are in the stories below.
 
 ## What we ran into
 
@@ -77,7 +77,7 @@ The feature list makes it sound tidy. It wasn't.
 
 For the first couple of weeks on the Pi, the touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it was wrong in four ways, each of which looked like a bug in Mantel. It scaled the Pi's picture to fit my window, so resizing proved nothing about layout. While it was watching, the Pi read its lit screen as off and wouldn't switch it, so the wall stayed lit at night. Its frame rate skipped a whole 0.7-second animation, so the sticky-note drop looked broken when it wasn't. And it caused the network collapse further down.
 
-The automated checks had gaps too. On 21 November a form passed every unit test with its Preview button below the bottom of the screen. That's why there's now a fit check that tries every form at every text size.
+Passing tests didn't mean the screen worked. On 21 November a form passed every unit test with its Preview button below the bottom of the screen. That's why there's now a fit check that tries every form at every text size.
 
 Once the touchscreen went up, it showed things no test had. The monitor flashed a blue "No signal" screen before going dark. The UV tile read "3, Low" because the number was rounded and the word wasn't. The on-screen keyboard covered the Plex password box. A phone video from across the room showed the note drop reading as a pop, so it was slowed to 1.1 seconds with a bounce. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
 
@@ -130,13 +130,9 @@ Whenever I watched something on the wall while testing from my Mac, the network 
 
 The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p, which is fine for a kitchen screen.
 
-### Google's seven-day sign-out
-
-The thermostats took more Google paperwork than code: a one-time $5 Device Access fee, and then a sign-in that quietly expired after seven days, because Google limits apps left in Testing mode that way. Switching to a Personal-type project, meant for your own use, removed the limit, and a thermostat change from the wall a week later went through.
-
 ## Lessons
 
-**I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests. What it couldn't do was stand in my kitchen. The Settings tabs, the timers and the 20-out-of-20 grade all came down to the same thing: Claude checked everything it could measure, and nobody had stood across the room and tried to use it.
+**I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests, and check everything it could measure. What it couldn't do was stand across the room and try to use it.
 
 **Nothing counted as fixed until it worked on the real screen.** Not in the simulator, not over screen sharing, not after one good afternoon.
 
@@ -144,6 +140,7 @@ A few smaller ones, each learned the hard way:
 
 - **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the wall page died.
 - **A browser that's running isn't a page that's working.** Watch the thing that fails.
+- **Read the fine print on test modes.** Google signs out apps left in Testing mode after seven days. Switching the thermostat project to Personal fixed it.
 
 **The one you can steal for your own project.** The builder can only grade what it can measure, and an AI builder will grade it confidently. If you're the person who has to live with the thing, the calls that need someone standing in the room are yours. Make them, and check the rest on the real thing, not on the tool you used to build it.
 
