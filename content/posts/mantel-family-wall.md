@@ -1,5 +1,5 @@
 ---
-title: "I Was the Customer: Building Our Family's Wall Screen With Claude"
+title: "Herding Our Family's Week Onto One Screen (Claude Did the Typing)"
 date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
