@@ -24,7 +24,6 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< head id="see-it-working" eyebrow="In action" title="Watch Mantel at work" >}}
 
 {{< clips >}}
-{{< clip src="1-week-with-dinner" caption="Who's where, and what's for dinner." >}}
 {{< clip src="2-slideshow" caption="Photos take over when the calendar's quiet." >}}
 {{< clip src="3a-phone-add-event" caption="Anyone can add to it from their phone." >}}
 {{< /clips >}}
