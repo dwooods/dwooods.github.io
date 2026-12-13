@@ -7,7 +7,7 @@ featuredImagePreview: "/images/mantel/mantel-counter-week.jpg"
 images: ["/images/mantel/mantel-counter-week.jpg"]
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
 description: "How Claude and I built Mantel, a family digital calendar on a Raspberry Pi, in about five weeks: what it does, what testing and iterating turned up, the calls I made, and why being the customer mattered more than the code."
-summary: "Claude wrote nearly all the code for our family's new digital calendar. The parts that made it work for us were the calls only the person who has to live with it could make."
+summary: "\"What's for dinner?\" and \"wait, that's today?\" now have an answer on the kitchen counter. Claude wrote the code. I made the calls."
 ---
 
 ![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, showing demo mode with a made-up family.")
