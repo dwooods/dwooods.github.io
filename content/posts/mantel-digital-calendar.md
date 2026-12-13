@@ -32,13 +32,16 @@ The first plan was the opposite. On 11 November Mantel's first real events went 
 
 ## What we built
 
-Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These five are the ones the stories below come back to:
+Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These are the ones the stories below come back to, plus the phones:
 
 - **The week, with dinner.** Everyone's events and every night's dinner in one view, with a preview of exactly what will be written before anything saves.
 - **Kitchen timers.** Up to three at once, floating over every screen.
 - **Notes by text.** Text the screen and the note lands on today as a sticky note.
 - **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the screen goes idle.
 - **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
+- **The phone side.** Everyone gets Mantel on their phone as a web app, no install. Add events with the same preview first, plan meals, adjust the heat and lights, subscribe to a school or team calendar from its link, and check on the Manage page whether the screen, Skylight, Nest, Smart Life and photos are all working.
+
+{{< clip src="3a-phone-add-event" shape="phone" caption="Adding an event from a phone. Recorded in demo mode with a made-up family, not ours." >}}
 
 Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one, and dinner is never hidden on the calendar.
 
