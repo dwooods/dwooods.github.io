@@ -993,3 +993,16 @@ a.home-mantel-btn { display: inline-block; white-space: nowrap; padding: .55rem 
 /* Narrow, centered phone clip inside a post */
 .mantel-clip.mantel-clip-phone { max-width: 260px; margin: 1.5rem auto !important;
   video { width: 100%; height: auto; max-height: none !important; aspect-ratio: 390 / 844; background: transparent; } }
+
+/* Screen clip beside a phone clip in a post: {{< clips layout="pair" >}} */
+.mantel-clips.mantel-clips-pair {
+  grid-template-columns: 2.6fr 1fr;
+  align-items: center;
+  margin: 1.5rem 0;
+  .mantel-clip.mantel-clip-phone { max-width: none; margin: 0 !important;
+    video { aspect-ratio: 390 / 844; object-fit: contain; } }
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+    .mantel-clip.mantel-clip-phone { max-width: 220px; margin: 0 auto !important; }
+  }
+}
