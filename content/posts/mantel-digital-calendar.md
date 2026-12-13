@@ -12,17 +12,17 @@ summary: "\"What's for dinner?\" and \"wait, that's today?\" now have an answer 
 
 ![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, showing demo mode with a made-up family.")
 
-The first real event written through Mantel was set for 10:01. It should have been 10:00. Before anything was saved, Mantel showed exactly what it was about to write, and the stray minute got caught before it reached our family's calendar.
+Our family calendar lived on a screen in the living room. In the kitchen, where we actually needed it, we were still reaching for our phones: for the recipe, the timer, the thermostat, who's at the door.
 
-That preview step was one of my calls. Mantel was my chance to build a product end to end, front end and all, around something we use every day. Skylight runs our family calendar, and I kept thinking there was a better way to get the features we wanted without switching away from it.
+So I took the Skylight connection I'd built for planning our dinners and kept going. Five weeks later, Mantel sits on our kitchen counter and does those phone jobs itself. It shows the family's week with dinner on every night, today's plans up front, and the weather, which our Skylight screen didn't show. Tap a meal and the recipe site opens, cooking video and all. Start a timer and it floats over everything. Text the screen and a sticky note drops onto today. Ring the doorbell and it pops up in the kitchen. The thermostat and the lights are a tap away, no phone needed. When nobody's touching it, our own photos take over, kept on our own storage and uploaded without an app.
 
-Five weeks later, a digital calendar on our kitchen counter shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
+It's the screen my wife and I wanted for the whole family, and it needed no new subscription. Claude wrote nearly all of the code. I made the calls, starting with the first event Mantel ever wrote. It was set for 10:01 instead of 10:00, and the preview I'd insisted on caught it before it reached our calendar.
 
 The product pages show [what Mantel does](/mantel/). This post is the story of building it.
 
 ## Why I built this
 
-This is my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server (a small program that gives an AI assistant a menu of things it can do) for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
+Mantel was my chance to build a product end to end, front end and all, around something we use every day. It's also my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server (a small program that gives an AI assistant a menu of things it can do) for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
 
 So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus, which is what meals need, and Mantel adds no new subscription. It's a different screen on the same data, built the way our kitchen uses it.
 
