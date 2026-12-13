@@ -3,6 +3,8 @@ title: "Claude, Duct Tape, One Family Calendar, and Optimism"
 date: 2026-12-10
 draft: true
 aliases: ["/posts/mantel-family-wall/"]
+featuredImagePreview: "/images/mantel/mantel-counter-week.jpg"
+images: ["/images/mantel/mantel-counter-week.jpg"]
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
 description: "How Claude and I built Mantel, a family digital calendar on a Raspberry Pi, in about five weeks: what it does, what testing and iterating turned up, the calls I made, and why being the customer mattered more than the code."
 summary: "Claude wrote nearly all the code for our family's new digital calendar. The parts that made it work for us were the calls only the person who has to live with it could make."
