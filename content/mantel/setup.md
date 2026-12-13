@@ -81,7 +81,9 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 
 ![The screen from behind with the closed white Pi case on the stand's rail](/images/mantel/mantel-pi-case-closed.jpg "The case with its lid on, on the stand's rail.")
 
-Any VESA 75 mount works until the print files are published.
+**Print files.** Download the STLs: [stand](/files/mantel/mantel-stand.stl) (PLA+), [Pi case](/files/mantel/mantel-pi-case.stl) and [lid](/files/mantel/mantel-pi-case-lid.stl) (PETG). Any VESA 75 mount works instead of the stand.
+
+![A render of the assembled hardware from behind: the Pi case with its lid on the stand's rail, behind the 15.6 inch screen](/images/mantel/mantel-hardware-assembled.jpg "The assembled stand and case, from behind.")
 
 {{< head id="power-and-wiring" eyebrow="Step 4" title="Power and wiring" >}}
 

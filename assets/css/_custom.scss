@@ -946,7 +946,8 @@ a.lightgallery[href$="mantel-preview-then-commit.svg"] img { width: 100%; max-wi
 
 // Real photos on the Mantel pages: a little narrower than the column, centred.
 a.lightgallery[href$="mantel-cradle-open-case.jpg"] img,
-a.lightgallery[href$="mantel-pi-case-closed.jpg"] img { width: 100%; max-width: 680px; display: block; margin: 0 auto; }
+a.lightgallery[href$="mantel-pi-case-closed.jpg"] img,
+a.lightgallery[href$="mantel-hardware-assembled.jpg"] img { width: 100%; max-width: 680px; display: block; margin: 0 auto; }
 
 /* Homepage: Mantel feature banner */
 .home-mantel {
