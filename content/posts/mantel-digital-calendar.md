@@ -49,7 +49,9 @@ Every item in that feature list was my call, and so was most of what sits behind
 
 ### The printed parts
 
-The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA is the standard screw pattern on the back of a monitor) in PLA+, a common 3D-printing plastic, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is PLA+ too, with a lid that slides down side grooves and needs no screws. The print files will follow.
+The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA is the standard screw pattern on the back of a monitor) in PLA+, a common 3D-printing plastic, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is PLA+ too, with a lid that slides down side grooves and needs no screws.
+
+**Print files.** Download the STLs: [stand](/files/mantel/mantel-stand.stl), [Pi case](/files/mantel/mantel-pi-case.stl) and [lid](/files/mantel/mantel-pi-case-lid.stl), all printed in PLA+ with no supports. Any VESA 75 mount works instead of the stand.
 
 ![Exploded view of Mantel's hardware: the printed stand on the monitor's VESA mount, the Pi 5 and its power converter in the case, and the lid, with four assembly steps](/images/mantel/mantel-hardware-exploded.jpg "How the printed parts go together: stand, case, Pi and converter, lid.")
 
