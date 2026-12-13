@@ -58,7 +58,7 @@ Day to day|#day-to-day
 
 {{< head id="stay-in-touch" eyebrow="Stay in touch" title="Checking in from wherever you are" >}}
 
-{{< feature id="notes-from-texts" label="Notes from texts" title="Texting the kitchen from anywhere" clip="5-text-note-drops" status="works" flip="true" how="Google Voice forwards the text to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. About 30 seconds from send to screen." >}}
+{{< feature id="notes-from-texts" label="Notes from texts" title="Texting the kitchen from anywhere" clip="5-text-note-drops" status="works" flip="true" how="Google Voice forwards the text to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. It shows on the screen within a minute or two." >}}
 - Anyone on the family list texts Mantel's number
 - The words drop onto today as a sticky note, in a handwriting font
 - Tap the x to dismiss it
@@ -118,7 +118,7 @@ Day to day|#day-to-day
 
 {{< tiles steps >}}
 {{< tile title="Putting the week on Mantel" >}}Tap + Add on the calendar or the meals, fill it in, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
-{{< tile title="Planning from the couch" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the screen. For photos, scan the screen's QR code, choose photos and Upload; they appear within about a minute on home Wi-Fi. {{< status parts "adding an event" >}}{{< /tile >}}
+{{< tile title="Planning from the couch" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the screen. For photos, scan the screen's QR code, choose photos and Upload; they appear within about a minute on home Wi-Fi. {{< status parts "adding an event from a phone, not yet one full run" >}}{{< /tile >}}
 {{< tile title="Leaving each other notes" >}}Send a text to Mantel's number. Within a minute or two it drops onto today.{{< /tile >}}
 {{< tile title="Rescuing the garlic bread" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
 {{< /tiles >}}

@@ -314,13 +314,28 @@ Pi's files change, but waits while someone is using it.
 
 ## Coming next, under the hood
 
-Polls are built but not yet on the screen; trivia night and the games are still at the design stage. It's here so builders can see the plan.
+A build log, not a promise: nothing here is on the screen yet unless it says Live.
+
+{{< tiles cards >}}
+{{< tile title="Today in history" label="Built, not yet on the screen" icon="fa-solid fa-landmark" >}}A one-line daily fact under the date on the screensaver, with an Off switch in Settings.{{< /tile >}}
+{{< tile title="Family polls" label="Built, not yet on the screen" icon="fa-solid fa-square-poll-vertical" >}}Anyone asks from their phone ("what's for dinner Friday?"), everyone votes, and the screen shows the results live.{{< /tile >}}
+{{< tile title="Daily word" label="Design stage" icon="fa-solid fa-spell-check" >}}A five-letter puzzle on the screen, one a day, typed on Mantel's own big letter pad, with a family streak board. Our own look, with a free word list (SCOWL).{{< /tile >}}
+{{< tile title="Family trivia night" label="Design stage" icon="fa-solid fa-circle-question" >}}The screen shows the question, everyone answers on their phone through the family-only site, and live scores show after each round.{{< /tile >}}
+{{< tile title="Arcade games, later" label="Design stage" icon="fa-solid fa-gamepad" >}}Three touch games of our own design: a lane-crossing hopper, paddle and bricks, and a city defence where you tap the sky to stop falling missiles. No emulators.{{< /tile >}}
+{{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
+{{< /tiles >}}
 
 **Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the planned games (a daily word puzzle and, later, three touch arcade games of our own design) are drawn lightly, and they pause whenever the screen sleeps or a doorbell or timer pops up.
 
 **Trivia night and polls.** The screen shows the question; everyone answers on their phone through the family-only site. A game runs in a Cloudflare Durable Object, and the screen shows live scores after each round. Polls share the same phone-voting plumbing.
 
-{{< status live >}} **The Pi's own CPU and temperature log.** The Pi records its CPU and temperature every 30 seconds, so "why was it slow last night?" has an answer.
+### Recently shipped
+
+- {{< status live >}} The screen now sits on our kitchen counter, on its printed stand with the Pi case on the back.
+- {{< status live >}} A CPU and temperature log that records every 30 seconds, so "why was it slow last night?" has an answer.
+- {{< status live >}} Volume that stays at full when the monitor reconnects.
+- {{< status live >}} Add a calendar by link from any phone.
+- {{< status live >}} Security hardening on the Pi itself, following the checklist in [Build your own](/mantel/setup/).
 
 ## How it was built
 

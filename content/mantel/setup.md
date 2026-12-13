@@ -61,7 +61,7 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 | Raspberry Pi 5, 8 GB | The computer. The only size tested; 4 GB is a cautious, untested suggestion (see the [FAQ](/mantel/faq/)) |
 | Raspberry Pi Active Cooler | Clip-on heatsink and fan, for a browser that never closes |
 | Waveshare PCIe to M.2 HAT+ | Adapter for an NVMe drive, a small fast SSD (optional) |
-| Any M.2 2230 NVMe SSD | Storage, ours is 512 GB (optional: I already had one; microSD is untested, and something I plan to try) |
+| Any M.2 2230 NVMe SSD | Storage, ours is 512 GB (optional; microSD is untested) |
 | HOWENS 15.6 in IPS touchscreen | 1920x1080, 10-point touch, VESA 75 mount (the standard 75 mm screw pattern on a screen's back), 12 V. Mantel's layout is measured for 1920x1080 |
 | Mean Well 12 V 5 A power supply | One 60 W supply for everything |
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
@@ -99,7 +99,7 @@ A plain 5 V converter has no USB-PD, so the Pi 5 may limit USB current and warn 
 
 {{< head id="accounts" eyebrow="Step 5" title="Accounts and the gotchas" >}}
 
-The parts nobody sees. Two that bit me: use a Personal-type Google client for Nest, because a Testing one signs you out every 7 days. And Tuya's free IoT Core plan starts as a trial you have to extend; Mantel warns two weeks before it ends.
+The parts nobody sees. Two that are easy to miss: use a Personal-type Google client for Nest, because a Testing one signs you out every 7 days. And Tuya's free IoT Core plan starts as a trial you have to extend; Mantel warns two weeks before it ends.
 
 **Google, for the Nest thermostats.** A Device Access project (a one-time $5 registration fee, not a subscription), a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. [Why it works this way](/mantel/under-the-hood/#nest-thermostats).
 
@@ -163,9 +163,6 @@ What had to be set up, in order:
    confirmation code, then is switched to **Send to a Worker**.
 5. **Add the Worker's address as the Google OAuth redirect** for Nest (`/app/setup/home/nest/done`).
 
-**Why not move the Worker onto the domain:** Access, the Pi's config, everyone's home-screen bookmark and the Google
-redirect would all have to change, for no gain. The domain does mail only. [Why each path was picked](/mantel/under-the-hood/#why-this-path-in-one-table).
-
 Where the values go: your own copy of the config, `wrangler.local.jsonc`, which git ignores. An excerpt of the template, placeholders and all:
 
 ```jsonc
@@ -211,7 +208,7 @@ Turn off what you skip in Settings > Display.
 - `npm run deploy:pi` ends with `smoke: passed`.
 - The screen shows this week from Skylight, with dinner on each day.
 - Add a test event from the screen's + button, see it in the Skylight app, then delete it from the screen.
-- Leave the screen alone for 5 minutes: the slideshow starts.
+- Leave the screen alone for 5 minutes (the default; change it in Settings > Display > Screensaver): the slideshow starts.
 - On a phone, Manage shows the screen as green.
 
 **Lock down the Pi.** Before you start using it:
