@@ -30,12 +30,7 @@ The first plan was the opposite. On 11 November Mantel's first real events went 
 
 ## What we built
 
-Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. Beyond the ones above:
-
-- **The week, with dinner.** Everyone's events and every night's dinner in one view, with a preview of exactly what will be written before anything saves.
-- **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the screen goes idle.
-- **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
-- **The phone side.** Mantel on everyone's phone as a web app, no install: add events and meals, adjust the heat and lights, and check that everything's working.
+Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all.
 
 {{< clips layout="pair" >}}
 {{< clip src="4-timer-from-meal" caption="On the counter: start a timer from a meal and it counts down in the corner." >}}
@@ -48,7 +43,7 @@ Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no l
 
 ### Calls I made
 
-Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the screen, what the House screen controls, and how the weather screen and the holiday themes look.
+Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat.
 
 ### The printed parts
 
@@ -72,7 +67,7 @@ The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow,
 
 ### Tools & AI assist
 
-Claude wrote the screen's page, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from.
+Claude wrote the screen's page, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests (batches of changes). It also kept a dated build log and 250 numbered lessons, where most of the dates here come from.
 
 I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the real screen?
 
@@ -84,7 +79,7 @@ Claude was wrong plenty, and always sounded sure. It gave me two causes for the 
 
 ## What we ran into
 
-The feature list makes it sound tidy. It wasn't.
+All that makes it sound tidy. It wasn't.
 
 ### Testing without the real screen
 
