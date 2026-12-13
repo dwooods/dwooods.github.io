@@ -10,15 +10,13 @@ description: "How Claude and I built Mantel, a family digital calendar on a Rasp
 summary: "Claude wrote nearly all the code for our family's new digital calendar. The parts that made it work for us were the calls only the person who has to live with it could make."
 ---
 
-{{< clip src="1-week-with-dinner" caption="Mantel's week view with dinner on each day. Recorded in demo mode with a made-up family, not ours." >}}
+![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, showing demo mode with a made-up family.")
 
 The first real event written through Mantel was set for 10:01. It should have been 10:00. Before anything was saved, Mantel showed exactly what it was about to write, and the stray minute got caught before it reached our family's calendar.
 
 That preview step was one of my calls. Mantel was my chance to build a product end to end, front end and all, around something we use every day. Skylight runs our family calendar, and I kept thinking there was a better way to get the features we wanted without switching away from it.
 
 Five weeks later, a digital calendar on our kitchen counter shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
-
-![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, showing demo mode with a made-up family.")
 
 The product pages show [what Mantel does](/mantel/). This post is the story of building it.
 
@@ -39,7 +37,7 @@ Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These are 
 - **Notes by text.** Text the screen and the note lands on today as a sticky note.
 - **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the screen goes idle.
 - **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
-- **The phone side.** Everyone gets Mantel on their phone as a web app, no install. Add events with the same preview first, plan meals, adjust the heat and lights, subscribe to a school or team calendar from its link, and check on the Manage page whether the screen, Skylight, Nest, Smart Life and photos are all working.
+- **The phone side.** Mantel on everyone's phone as a web app, no install: add events and meals, adjust the heat and lights, and check that everything's working.
 
 {{< clip src="3a-phone-add-event" shape="phone" caption="Adding an event from a phone. Recorded in demo mode with a made-up family, not ours." >}}
 
@@ -100,7 +98,6 @@ The one that could have hurt was saving. On 20 November a change could land in S
 Claude spread Settings across six tabs, with Sleep on one and "keep the calendar up" on another and nothing saying which wins, so a screen that was correctly dark at 6:00 looked like the screen failing to wake. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
 
 Claude graded its own layout 20 out of 20. A later review found the text too small to read across the room. Smaller things were the same story: "Every 2 weeks on Sunday, Monday, ... Saturday" wrapped to four lines and pushed the keyboard off the screen, so days now read as "Mon–Fri".
-
 
 ### The doorbell, and the shortcut I turned down
 
