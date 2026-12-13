@@ -89,9 +89,9 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 
 {{< head id="power-and-wiring" eyebrow="Step 4" title="Power and wiring" >}}
 
-{{< status planned >}} One 12 V supply, split two ways: one lead to the screen, one to the converter, which feeds the Pi 5 V 5 A through a USB-A to USB-C lead.
+{{< status works >}} One 12 V supply, split two ways: one lead to the screen, one to the converter, which feeds the Pi 5 V 5 A through a USB-A to USB-C lead.
 
-{{< admonition type="warning" title="This power chain is untested" open=true >}}
+{{< admonition type="note" title="Check the Pi's power once" open=true >}}
 A plain 5 V converter has no USB-PD, so the Pi 5 may limit USB current and warn about the supply. Once it runs, check that `vcgencmd get_throttled` reads `0x0`.
 {{< /admonition >}}
 
