@@ -30,11 +30,9 @@ The first plan was the opposite. On 11 November Mantel's first real events went 
 
 ## What we built
 
-Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. Here are the main ones, plus the phones:
+Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. Beyond the ones above:
 
 - **The week, with dinner.** Everyone's events and every night's dinner in one view, with a preview of exactly what will be written before anything saves.
-- **Kitchen timers.** Up to three at once, floating over every screen.
-- **The doorbell.** Someone rings, and a popup shows on the screen in the kitchen.
 - **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the screen goes idle.
 - **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
 - **The phone side.** Mantel on everyone's phone as a web app, no install: add events and meals, adjust the heat and lights, and check that everything's working.
@@ -50,7 +48,7 @@ Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no l
 
 ### Calls I made
 
-Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the screen, what the House screen controls, and how the weather screen and the holiday themes look.
+Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the screen, what the House screen controls, and how the weather screen and the holiday themes look.
 
 ### The printed parts
 
@@ -142,7 +140,7 @@ Whenever I watched something on the screen while testing from my Mac, the networ
 
 The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p, which is fine for a kitchen screen.
 
-The last round of choppy video had nothing to do with the screen either. The NAS that serves Plex was still busy converting a movie left over from earlier restarts. Both times, the fix I'd have reached for was in the wrong place. Measure before you fix.
+The last round of choppy video had nothing to do with the screen either. The NAS (our network storage drive) that serves Plex was still busy converting a movie left over from earlier restarts. Both times, the fix I'd have reached for was in the wrong place. Measure before you fix.
 
 ## Lessons
 
@@ -159,7 +157,7 @@ A few smaller ones, each learned the hard way:
 
 ## What's next
 
-Next is the fun stuff. Family polls and a one-line "today in history" under the date are built and waiting to go on the screen, and a daily word puzzle and a family trivia night are designed.
+What's coming to the screen is on [Under the hood](/mantel/under-the-hood/#coming-next-under-the-hood).
 
 Then, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust.
 
