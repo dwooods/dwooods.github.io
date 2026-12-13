@@ -1,6 +1,6 @@
 ---
 title: "Under the hood"
-description: "How the pieces fit: the wall, the phone, the cloud worker and the services behind them."
+description: "How the pieces fit: the screen, the phone, the cloud worker and the services behind them."
 weight: 6
 type: mantel
 draft: true
@@ -9,12 +9,12 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 aliases: ["/mantel/story/"]
 ---
 
-How the pieces fit: what lives at home, what runs in the cloud, which outside services it talks to, how each feature flows through them, and what the wall shows when something breaks. The accounts behind all this are on [Build your own](/mantel/setup/#accounts).
+How the pieces fit: what lives at home, what runs in the cloud, which outside services it talks to, how each feature flows through them, and what the screen shows when something breaks. The accounts behind all this are on [Build your own](/mantel/setup/#accounts).
 
 ## How it all fits together
 
 These diagrams show how Mantel's pieces connect, what each request goes through, where it can break and what the
-wall shows when it does, and why each path was picked over the obvious alternative. Everything here comes from the
+screen shows when it does, and why each path was picked over the obvious alternative. Everything here comes from the
 public code at [github.com/dwooods/mantel](https://github.com/dwooods/mantel) and its docs, plus the project's own
 build notes. Where a step is inferred rather than read from code, it says so.
 
@@ -46,7 +46,7 @@ never works around the library. A missing field or a new kind of write goes into
 Mantel moves its pinned version.
 
 **Why the two faces differ.** An MCP server hands an AI model a set of tools, and the model decides when to call
-them. That fits planning a week of dinners in a chat. A wall that redraws every five minutes and a phone form that
+them. That fits planning a week of dinners in a chat. A screen that redraws every five minutes and a phone form that
 must show an exact preview need plain function calls with fixed inputs and outputs. The library also returns plain
 objects with no emails, account ids or feed addresses in them, so Mantel never holds those.
 
@@ -71,16 +71,16 @@ Free and Plus come from Skylight's support articles, checked 31 Oct 2026. Skylig
 
 ## The big picture
 
-The wall and the phones never talk to Skylight, Google or Tuya. They talk to one Cloudflare Worker, behind
+The screen and the phones never talk to Skylight, Google or Tuya. They talk to one Cloudflare Worker, behind
 Cloudflare Access, and the Worker holds every sign-in in Durable Objects. The Pi calls a few things directly:
 weather, the doorbell, and the web apps on the Apps screen.
 
-![The wall and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
+![The screen and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
 
-Inside the Pi, each job is its own small service, so one crashing does not take the wall with it. Everything listens
+Inside the Pi, each job is its own small service, so one crashing does not take the screen with it. Everything listens
 on 127.0.0.1 except the photo upload page, which is the only port open to the home network.
 
-![Services on the Pi: wall page, Mantel server, screen service, viewer, upload listener, photo job, doorbell service and watchdogs](/images/mantel/mantel-inside-the-pi.svg)
+![Services on the Pi: calendar page, Mantel server, screen service, viewer, upload listener, photo job, doorbell service and watchdogs](/images/mantel/mantel-inside-the-pi.svg)
 
 ## Where each secret lives
 
@@ -90,7 +90,7 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 | Nest client secret and refresh token, Tuya access secret | `HomeSession` Durable Object | Only that object. Typed once into password fields on Manage > Home |
 | Google Places key, optional Google service account key | Wrangler secrets | The Worker |
 | Google access token (an hour long, traded for with the service account key; no refresh token) | `GoogleSession` Durable Object | Only that object |
-| Who may text the wall | `TextsBox` Durable Object | The Worker. Numbers never appear in a URL or a log |
+| Who may text Mantel | `TextsBox` Durable Object | The Worker. Numbers never appear in a URL or a log |
 | Account ids, team domain, Access audience tag | A config file that git ignores | Deploys from the Mac |
 | The Pi's Access service token | A root-only file on the Pi, loaded into the Mantel server when it starts | The Mantel server |
 {.wide}
@@ -98,15 +98,15 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in
 Cloudflare.
 
-Nothing on the internet can open a connection to the wall. Mantel's own services answer only on the Pi, except photo
+Nothing on the internet can open a connection to the screen. Mantel's own services answer only on the Pi, except photo
 upload, which the home network can reach on purpose. Security updates are automatic, and the always-on browser restarts itself overnight to pick them up.
 
 ## How each feature flows
 
 ### Reading the week
 
-The Pi asks the Worker for the week every five minutes, and not at all during the wall's sleep hours (about a third of
-all calls saved). The wall page only ever talks to the Pi.
+The Pi asks the Worker for the week every five minutes, and not at all during the screen's sleep hours (about a third of
+all calls saved). The calendar page on the screen only ever talks to the Pi.
 
 ![Sequence: the Pi asks the Worker for the week through Access every five minutes; the Worker reads Skylight and Google and returns one week](/images/mantel/mantel-reading-the-week.svg)
 
@@ -129,7 +129,7 @@ a URL, so it does not land in browser history or Cloudflare's logs.
 
 ### Changing the calendar: preview, then commit
 
-Every change to Skylight, from the wall or a phone, is two steps. The preview changes nothing and shows exactly what
+Every change to Skylight, from the screen or a phone, is two steps. The preview changes nothing and shows exactly what
 will happen. The commit checks everything again, writes, and reads the result back.
 
 ![Sequence: a change is previewed, then committed, written to Skylight and read back, with done, not confirmed and outcome unknown results](/images/mantel/mantel-preview-then-commit.svg)
@@ -151,17 +151,17 @@ whose calendar it belongs to, and unsubscribe later. Mantel does this through th
 unsubscribe uses a one-time ticket, so a double tap can't do it twice. The feed's address is treated as a secret: the
 library hands back only its scheme and host, so Mantel never shows or stores the full link.
 
-### Texts to the wall
+### Texts to Mantel
 
-A family member texts a Google Voice number and the words show on the wall as a sticky note. Three services none of
+A family member texts a Google Voice number and the words show on the screen as a sticky note. Three services none of
 which is built for this, chained together, all free.
 
-![Sequence: a text goes from Google Voice to Gmail to Email Routing to the Worker, is checked, and the Pi shows it as a sticky note](/images/mantel/mantel-texts-to-the-wall.svg)
+![Sequence: a text goes from Google Voice to Gmail to Email Routing to the Worker, is checked, and the Pi shows it as a sticky note](/images/mantel/mantel-texts-to-mantel.svg)
 
 **Why this chain:** a real SMS number costs money and registration, carrier email gateways are closing, and a
 forwarding app needs an always-on phone. Google Voice is free and forwards texts to email. Rejected: letting Mantel
 read the Gmail inbox (far too much access). The cost: if Google changes the email format, texts stop without any
-error on the wall. Group texts and pictures are not supported.
+error on the screen. Group texts and pictures are not supported.
 
 ### Nest thermostats
 
@@ -173,7 +173,7 @@ Nest goes through Google's official Smart Device Management API. The two Google 
 **The 7-day trap, and the fix:** a Google OAuth app left in "Testing" gets refresh tokens that expire after 7 days.
 The fix was a Google Cloud project with the **Personal** user type, whose tokens don't carry that limit. {{< status works "a thermostat change more than 7 days after the switch went through" >}}
 
-**Limits:** Mantel reads Nest at most once every 50 seconds whoever asks, and the wall reads only while House is open.
+**Limits:** Mantel reads Nest at most once every 50 seconds whoever asks, and the screen reads only while House is open.
 Changes are capped at 30 in ten minutes. Google's own refusals (Eco on, thermostat off, no fan) come back as one plain
 sentence.
 
@@ -184,7 +184,7 @@ app.
 
 ![Smart Life: one-time Tuya cloud setup, then each tap goes through the Worker to Tuya, capped at 800 calls a day](/images/mantel/mantel-smart-life.svg)
 
-**Limits:** Mantel stops at 800 Tuya calls a day, and the wall warns two weeks before the free plan ends. The data
+**Limits:** Mantel stops at 800 Tuya calls a day, and the screen warns two weeks before the free plan ends. The data
 centre's host is fixed in code, so a Tuya project in another region needs a code change.
 
 **Why not Home Assistant:** we don't run one, and it would be one more always-on box to keep alive. The Worker already
@@ -193,7 +193,7 @@ house.
 
 ### Photos
 
-Photos never pass through Cloudflare to reach the wall. The NAS is optional; without one, photos come from phones (on
+Photos never pass through Cloudflare to reach the screen. The NAS is optional; without one, photos come from phones (on
 the home Wi-Fi only) and USB sticks, and an add-only copy goes to R2.
 
 ![Photos reach the Pi's own folder from the NAS, a phone on home Wi-Fi or a USB stick, with add-only backups to the NAS and R2](/images/mantel/mantel-photos.svg)
@@ -207,7 +207,7 @@ family's photos in [Synology Photos](https://www.synology.com/en-us/dsm/feature/
 a folder from there instead, and phone uploads and USB sticks fill the gap for a home without a NAS.
 
 **The NAS side.** The NAS copies the family's photo folder hourly to a read-only mirror the Pi mounts. Photos
-deleted on the wall go back as requests, and only a root-only script on the NAS acts on them. The Pi's photo job
+deleted on the screen go back as requests, and only a root-only script on the NAS acts on them. The Pi's photo job
 never deletes anything when the share looks empty or unmounted. The Synology steps are on
 [Build your own](/mantel/setup/#accounts).
 
@@ -217,7 +217,7 @@ never deletes anything when the share looks empty or unmounted. The Synology ste
 
 Ring has no public API for this. The working path is the one ring.com's own website uses.
 
-![Doorbell: Ring's web push reaches a hidden ring.com browser window, whose notification the doorbell service turns into a popup on the wall](/images/mantel/mantel-doorbell.svg)
+![Doorbell: Ring's web push reaches a hidden ring.com browser window, whose notification the doorbell service turns into a popup on the screen](/images/mantel/mantel-doorbell.svg)
 
 **Why the odd route:** Mantel uses the open-source [ring-client-api](https://github.com/dgreif/ring) library (pinned
 to 14.3.0) for the Ring sign-in and live view. For alerts, though, the library registers as if it were an Android
@@ -238,23 +238,23 @@ memory for 10 minutes and never saved to disk.
 
 {{< flow steps="home:Sleep hours start|home:Screen service powers HDMI off|home:Monitor goes to standby|person:A touch powers it back on|home:A watchdog restarts the browser after 2 minutes of silence, then waits 10 minutes, doubling to an hour" >}}
 
-### The wall reports its own health
+### The screen reports its own health
 
-{{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the wall measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes.
+{{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the screen measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes.
 
-{{< flow steps="home:Wall times every call to the last byte|home:Reports every minute|cloud:Worker|person:Manage tiles on the phone: green, amber “Having trouble”, or red" >}}
+{{< flow steps="home:The Pi times every call to the last byte|home:Reports every minute|cloud:Worker|person:Manage tiles on the phone: green, amber “Having trouble”, or red" >}}
 
-![The phone's Wall tile in its three states: green, amber "Having trouble" and red](/images/mantel/phone-manage-three-states.jpg "From demo mode. Amber and red were faked with made-up health reports; amber hasn't appeared on the real wall yet.")
+![The phone's "Wall" tile in its three states: green, amber "Having trouble" and red](/images/mantel/phone-manage-three-states.jpg "From demo mode. Amber and red were faked with made-up health reports; amber hasn't appeared on the real screen yet.")
 
 ### Slow Wi-Fi fixes itself
 
-{{< status unproven >}} Acting since 8 Dec; not yet proven on a real stall. The story is in [the blog post](/posts/mantel-family-wall/).
+{{< status unproven >}} Acting since 8 Dec; not yet proven on a real stall. The story is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< flow steps="home:Test download every 15 minutes|home:Slow for 9 minutes while the internet is reachable|home:Reload the Wi-Fi driver|home:Reboot only if that didn't help (capped daily)" >}}
 
-## When things fail, and what the wall shows
+## When things fail, and what the screen shows
 
-![What the wall shows when reading the week works, partly fails, is signed out, is refused or can't connect](/images/mantel/mantel-failure-states.svg)
+![What the screen shows when reading the week works, partly fails, is signed out, is refused or can't connect](/images/mantel/mantel-failure-states.svg)
 
 The rule everywhere is fail closed: show a clear stale or signed-out state, never fall back to another sign-in, and
 never say "Nothing planned" when the truth is "couldn't read".
@@ -267,7 +267,7 @@ from the Pi's own copy. Weather hides after 3 hours. Texts, House, the doorbell 
 |---|---|---|
 | Home Wi-Fi drops | Last good week with its time; retries within seconds | A watchdog rejoins after 2 minutes offline |
 | Wi-Fi connected but slow | Apps and the viewer say "No internet" | After 9 minutes slow, the Wi-Fi driver reloads; a reboot if that fails, capped daily |
-| The wall's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser, then waits 10 minutes before trying again, doubling to an hour |
+| The screen's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser, then waits 10 minutes before trying again, doubling to an hour |
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
 | Skylight sign-in lost (a refresh token spent) | "Signed out" at once | Sign in again on the Manage page |
@@ -275,7 +275,7 @@ from the Pi's own copy. Weather hides after 3 hours. Texts, House, the doorbell 
 | A change may or may not have landed | "Check the calendar before trying again" | Look, then retry by hand |
 | Nest refuses a token refresh | House shows signed out | Connect Nest again on the Manage page |
 | 800 Tuya calls used today | Lights shown as busy | The cap resets at midnight UTC |
-| Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Renew the plan; the wall warns two weeks ahead |
+| Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Renew the plan; the screen warns two weeks ahead |
 | Weather service down | Last reading, hidden after 3 hours | Reads again every 15 minutes |
 | Google changes the Voice email format | Texts stop, silently | Worker log shows a reason code for each dropped text |
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |
@@ -293,7 +293,7 @@ from the Pi's own copy. Weather hides after 3 hours. Texts, House, the doorbell 
 
 The repo is public, so every push is published the moment it lands. A pre-push hook refuses a push that trips
 gitleaks or contains any term from a private list of household details, checked commit by commit. Tests never touch
-the real Skylight: they run the Worker in Cloudflare's own runtime against a fake. The wall reloads itself when the
+the real Skylight: they run the Worker in Cloudflare's own runtime against a fake. The screen reloads itself when the
 Pi's files change, but waits while someone is using it.
 
 ## Why this path, in one table
@@ -316,15 +316,15 @@ Pi's files change, but waits while someone is using it.
 
 {{< status design >}} None of this is built yet. It's here so builders can see the plan.
 
-**Games on a Pi.** The wall is a Raspberry Pi 5 with no hardware video decode, so the planned games (a daily word puzzle and, later, three touch arcade games of our own design) are drawn lightly, and they pause whenever the screen sleeps or a doorbell or timer pops up.
+**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the planned games (a daily word puzzle and, later, three touch arcade games of our own design) are drawn lightly, and they pause whenever the screen sleeps or a doorbell or timer pops up.
 
-**Trivia night and polls.** The wall shows the question and a QR code; everyone answers from their phone through the family site, which needs a family sign-in. A game runs in a Cloudflare Durable Object, and the wall shows live scores after each 20-second question. Polls share the same phone-voting plumbing.
+**Trivia night and polls.** The screen shows the question and a QR code; everyone answers from their phone through the family site, which needs a family sign-in. A game runs in a Cloudflare Durable Object, and the screen shows live scores after each 20-second question. Polls share the same phone-voting plumbing.
 
-{{< status live >}} **The wall's own CPU and temperature log.** The wall records its CPU and temperature every 30 seconds, so "why was it slow last night?" has an answer.
+{{< status live >}} **The Pi's own CPU and temperature log.** The Pi records its CPU and temperature every 30 seconds, so "why was it slow last night?" has an answer.
 
 ## How it was built
 
-Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-family-wall/).
+Mantel was built with Claude in about five weeks. Claude wrote nearly all of the code, and nothing counted as working until it worked on the real screen. The full story, with the misses and the decisions behind them, is in [the blog post](/posts/mantel-digital-calendar/).
 
 | Date | What happened |
 | --- | --- |
@@ -332,17 +332,17 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | 11 Nov | First deploy. Mantel signs in to Skylight and adds its first event. |
 | 14–17 Nov | First run on the Pi. Writes move to Skylight, which syncs them to Google. |
 | 20–29 Nov | Meals, weather, holiday themes, photos from phones. |
-| 1–8 Dec | Photos from USB, smart home, apps, texts to the wall, the doorbell, the phone website, timers and music. All work moves to the public repo. |
+| 1–8 Dec | Photos from USB, smart home, apps, texts to Mantel, the doorbell, the phone website, timers and music. All work moves to the public repo. |
 | 9 Dec | Demo mode, used for every clip on these pages. |
 
 ## Systems used
 
 | System | What Mantel uses it for |
 | --- | --- |
-| Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js | The wall: kiosk browser and the small local server. |
+| Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js | The screen: kiosk browser and the small local server. |
 | Cloudflare Workers | Every read and write, and the phone website. |
 | Cloudflare Durable Objects | One home per secret, so a sign-in never leaves its box. |
-| Cloudflare Access | Family sign-in and the wall's service token. |
+| Cloudflare Access | Family sign-in and the Pi's service token. |
 | Cloudflare Email Routing | Receives forwarded texts on the domain. |
 | Cloudflare R2 | Off-site copy of uploaded photos. |
 | Skylight + skylight-mcp | Events and meals; the library is the only way in. |
@@ -358,7 +358,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 
 ## Repos
 
-- [github.com/dwooods/mantel](https://github.com/dwooods/mantel): the wall, the Pi server, the Worker and the deploy scripts (MIT).
+- [github.com/dwooods/mantel](https://github.com/dwooods/mantel): the calendar page, the Pi server, the Worker and the deploy scripts (MIT).
 - [github.com/dwooods/skylight-mcp](https://github.com/dwooods/skylight-mcp): the reverse-engineered Skylight client Mantel uses, published on npm as @davidwoods/skylight-mcp.
 
 ## Read from code, or inferred

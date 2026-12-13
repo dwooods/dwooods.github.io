@@ -8,7 +8,7 @@ date: 2026-12-10
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-What it takes to build one, in the order you'd do it. This page is the map; every command is in the full setup guide. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built once, for one family; nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-family-wall/).
+What it takes to build one, in the order you'd do it. This page is the map; every command is in the full setup guide. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built once, for one family; nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< admonition type="warning" title="Skylight is unofficial" open=true >}}
 Mantel reads and writes Skylight through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms.
@@ -37,9 +37,9 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 | Feature | What it needs | Required? |
 | --- | --- | --- |
 | Calendar and meals | A Skylight account (no Skylight device needed). The calendar is free; meals need Skylight Plus | Yes |
-| The wall and the phone site | Cloudflare and Cloudflare Zero Trust (both free plans), and GitHub to clone the repo | Yes |
+| The screen and the phone site | Cloudflare and Cloudflare Zero Trust (both free plans), and GitHub to clone the repo | Yes |
 | Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same; Windows is untested (it needs WSL or Git Bash) | Yes |
-| Texts to the wall | A domain on Cloudflare (a yearly registration), Google Voice and Gmail (US only). Voice, Gmail and Email Routing are free | Optional |
+| Texts to Mantel | A domain on Cloudflare (a yearly registration), Google Voice and Gmail (US only). Voice, Gmail and Email Routing are free | Optional |
 | Address search | A Google Cloud project with the Places API and billing turned on; cap its quotas first | Optional |
 | Nest thermostats | A Google Cloud project and Google Device Access (one-time $5 fee) | Optional |
 | Smart Life lights and plugs | A Tuya developer account (free trial plan, renewable) | Optional |
@@ -117,17 +117,17 @@ Never copy a Skylight token from another app. Refresh tokens work once, so the f
 
 **Synology NAS (optional).** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests. Without a NAS, photos come from phones on the home Wi-Fi and USB sticks, with the off-site copy in R2. You lose the hourly feed from the family's photo library and the backup copy on the NAS. How ours is set up:
 
-- **Upload:** phones add photos with the Synology Photos app to one Shared Space folder for the wall. Each uploader can
+- **Upload:** phones add photos with the Synology Photos app to one Shared Space folder for Mantel. Each uploader can
   reach only that folder.
 - **Copy:** a Task Scheduler job runs hourly, copies only images into a separate mirror share with `rsync --delete`
-  (so a photo removed in the app leaves the wall), then resets the files' permissions. Without that reset, Synology
-  gave each copied file an admin-only ACL and the wall's account could list the photos but not open them.
+  (so a photo removed in the app leaves the screen), then resets the files' permissions. Without that reset, Synology
+  gave each copied file an admin-only ACL and Mantel's account could list the photos but not open them.
 - **Read:** the Pi mounts the mirror over SMB as a dedicated account with read-only access to that one share and SMB
   only. The Pi's photo job runs 15 minutes after the copy, resizes each photo to 1920 px, strips its metadata, and
   never deletes anything when the share looks empty or unmounted.
-- **Delete from the wall:** the Pi writes a list of photos deleted on the wall to a requests share; a root-only script
+- **Delete from the screen:** the Pi writes a list of photos deleted on the screen to a requests share; a root-only script
   on the NAS deletes those originals at the next copy. The Pi never gets write access to the photo library itself.
-- **Backup:** photos added on the wall from phones or USB are copied, add-only, to a backup share with the Recycle Bin
+- **Backup:** photos added on the screen from phones or USB are copied, add-only, to a backup share with the Recycle Bin
   on.
 
 {{< head id="domain-and-access" eyebrow="Step 6" title="Domain, DNS and Access" >}}
@@ -136,7 +136,7 @@ Every host name, address and id below is a placeholder: `mantel-worker.your-subd
 `your_team.cloudflareaccess.com`.
 
 The Worker does not have a custom domain. It runs on its `workers.dev` address with Cloudflare Access switched on
-for that route. Mantel needs a domain for one reason: texts to the wall need Cloudflare Email Routing, and Email Routing
+for that route. Mantel needs a domain for one reason: texts to Mantel need Cloudflare Email Routing, and Email Routing
 needs a domain on Cloudflare.
 
 ![Cloudflare setup: the Worker on workers.dev behind an Access application with Family and Pi display policies, and a domain used only for Email Routing](/images/mantel/mantel-domain-dns-access.svg)
@@ -151,7 +151,7 @@ What had to be set up, in order:
 3. **Make a service token for the Pi** and add a **Service Auth** policy to the same Access application, not a second
    application. Cloudflare recommends strict service token mode, so a bad token gets a 401 instead of a login page.
 4. **Buy a domain on Cloudflare Registrar** and turn on **Email Routing**,
-   which adds the MX and SPF records. A `wall@example.com` address first forwards to Gmail to catch Gmail's
+   which adds the MX and SPF records. A `mantel@example.com` address first forwards to Gmail to catch Gmail's
    confirmation code, then is switched to **Send to a Worker**.
 5. **Add the Worker's address as the Google OAuth redirect** for Nest (`/app/setup/home/nest/done`).
 
@@ -201,22 +201,22 @@ Turn off what you skip in Settings > Display.
 {{< head id="check-it-works" eyebrow="Step 10" title="Check it works" >}}
 
 - `npm run deploy:pi` ends with `smoke: passed`.
-- The wall shows this week from Skylight, with dinner on each day.
-- Add a test event from the wall's + button, see it in the Skylight app, then delete it from the wall.
-- Leave the wall alone for 5 minutes: the slideshow starts.
-- On a phone, Manage shows the wall as green.
+- The screen shows this week from Skylight, with dinner on each day.
+- Add a test event from the screen's + button, see it in the Skylight app, then delete it from the screen.
+- Leave the screen alone for 5 minutes: the slideshow starts.
+- On a phone, Manage shows the screen as green.
 
-**Lock down the Pi.** Before the wall goes up:
+**Lock down the Pi.** Before you start using it:
 
 1. Turn on two-factor for your Raspberry Pi ID if you use Raspberry Pi Connect.
 2. Check that your router has no port forwards to the Pi and that UPnP is off.
-3. Install unattended-upgrades and add the Raspberry Pi archive, which is where Chromium comes from. Hold back the kernel, firmware and Mesa if a bad update would leave your wall dark.
-4. Turn off anything you didn't set up for the wall, such as remote desktop (xrdp) and rpcbind, and file sharing (Samba) if you don't use it.
+3. Install unattended-upgrades and add the Raspberry Pi archive, which is where Chromium comes from. Hold back the kernel, firmware and Mesa if a bad update would leave your screen dark.
+4. Turn off anything you didn't set up for Mantel, such as remote desktop (xrdp) and rpcbind, and file sharing (Samba) if you don't use it.
 5. Use ssh keys only, and turn password login off.
-6. Use wall-only accounts for Ring and for any Google or streaming sign-in on the wall.
+6. Use Mantel-only accounts for Ring and for any Google or streaming sign-in on the Pi.
 7. Give the NAS account SMB access only, with no DSM or app access, so its password is useless from outside.
 8. Use Node.js 24 LTS on the Pi, not 20.
 
-When something isn't right, [what the wall shows when things fail](/mantel/under-the-hood/#when-things-fail-and-what-the-wall-shows) says what each state means and what fixes it.
+When something isn't right, [what the screen shows when things fail](/mantel/under-the-hood/#when-things-fail-and-what-the-screen-shows) says what each state means and what fixes it.
 
 <p class="mantel-cta-row"><a class="mantel-btn mantel-btn-primary" href="https://github.com/dwooods/mantel/blob/main/docs/setup.md"><i class="fa-brands fa-github" aria-hidden="true"></i> Full setup guide</a></p>

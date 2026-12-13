@@ -809,7 +809,7 @@ a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 520px; }
 a.lightgallery[href$="mantel-shipping-a-change.svg"] img { width: 100%; max-width: 600px; display: block; margin: 0 auto; }
 @media only screen and (min-width: 1100px) {
   // The wide sequences break out of the text column like the wide tables.
-  .mantel-page .content a.lightgallery[href$="mantel-texts-to-the-wall.svg"] img,
+  .mantel-page .content a.lightgallery[href$="mantel-texts-to-mantel.svg"] img,
   .mantel-page .content a.lightgallery[href$="mantel-reading-the-week.svg"] img {
     width: unquote("min(960px, 94vw)"); max-width: none;
     margin-left: unquote("calc((100% - min(960px, 94vw)) / 2)");
