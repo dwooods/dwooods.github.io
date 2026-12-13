@@ -160,7 +160,9 @@ A few smaller ones, each learned the hard way:
 
 ## What's next
 
-Next, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust. After that, maybe more apps, once this is out and I've lived with it a while longer.
+Next comes the fun stuff, now that the useful parts work. Two features are built and waiting to go on the screen: a one-line "today in history" fact under the date on the screensaver (with an Off switch in Settings), and family polls, where anyone asks a question from their phone ("what's for dinner Friday?"), everyone votes, and Mantel shows the results. Two more are designed. One is a daily five-letter word puzzle, typed on Mantel's own big letter pad, with a family streak board. The other is a trivia night: the screen shows the question, everyone answers on their phone, and live scores come up after each round. Later, maybe three touch arcade games of my own design: a lane-crossing hopper, a paddle-and-bricks game, and a city-defence game where you tap the sky to stop falling missiles.
+
+Then, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust.
 
 ## Try it yourself
 
