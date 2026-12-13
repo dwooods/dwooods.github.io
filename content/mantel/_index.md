@@ -56,11 +56,9 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 {{< tiles cards >}}
 {{< tile title="Build your own" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}A Raspberry Pi 5, a 15.6 inch touchscreen, the printed cradle and Pi case, and the accounts it takes.{{< /tile >}}
 {{< tile title="Under the hood" href="/mantel/under-the-hood/" icon="fa-solid fa-diagram-project" cta="See how it works" >}}The architecture and how each feature flows, for builders.{{< /tile >}}
-{{< tile title="The story" href="/posts/mantel-digital-calendar/" icon="fa-solid fa-book-open" cta="Read the story" >}}Why we built it, and how it came together with Claude.{{< /tile >}}
+{{< tile title="The story" href="/posts/mantel-digital-calendar/" icon="fa-solid fa-book-open" cta="Read the story" >}}Why we wanted it, the calls I made, and how Claude built it.{{< /tile >}}
 {{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}
 {{< /tiles >}}
-
-{{< head id="whats-next" eyebrow="Coming up" title="What's next" >}}
 
 Family polls and a daily fact on the screensaver are built; trivia night, a daily word puzzle and touch games are being designed. [See what's coming and what just shipped](/mantel/under-the-hood/#coming-next-under-the-hood).
 

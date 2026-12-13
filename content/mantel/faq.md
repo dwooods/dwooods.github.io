@@ -22,7 +22,7 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Is it allowed? Will Skylight break it?" >}}Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours. The same client also powers Duet, Claude's AI assistant: see [one Skylight integration, used two ways](/mantel/under-the-hood/#one-skylight-integration-used-two-ways).{{< /q >}}
 
-{{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (Access for sign-in, Workers and Durable Objects). Only for the features you want: a domain on Cloudflare with Email Routing, plus Google Voice and Gmail, for texts to Mantel; Google Cloud with the Places API for address search; Cloudflare R2 for an off-site photo copy; Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts).{{< /q >}}
+{{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (Access for sign-in, Workers and Durable Objects, small locked cloud stores for sign-ins). Only for the features you want: a domain on Cloudflare with Email Routing, plus Google Voice and Gmail, for texts to Mantel; Google Cloud with the Places API for address search; Cloudflare R2 for an off-site photo copy; Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts).{{< /q >}}
 
 {{< q "What does it cost to run?" >}}Mantel adds no subscription of its own (meals need Skylight Plus, which we already pay for). Running it costs close to $0 a month: every service it uses has a free tier, and Mantel caps address search at 250 a day so it stays inside Google's. Two fixed costs, each only if you want the feature: a domain name, about $10 a year, for texts to Mantel, and Google's one-time $5 Device Access fee for Nest. The off-site photo copy is free up to 10 GB (about 20,000 of Mantel's resized photos) and billed past that. The parts are a one-time cost.{{< /q >}}
 
@@ -54,7 +54,7 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Who can change the calendar?" >}}Anyone at the screen (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
-{{< q "Where do my photos go?" >}}They stay home, on the Pi (and the NAS if you have one), with a backup copy in your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
+{{< q "Where do my photos go?" >}}Your photos stay on the Pi (and your NAS, if you have one). A backup copy goes to your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
 
 {{< q "Where are passwords and keys kept?" >}}Not on the Pi. The Pi holds one revocable Cloudflare service token. Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own locked box (a Cloudflare Durable Object). Skylight is signed in once through Mantel's own setup page, so no token is ever pasted anywhere.{{< /q >}}
 
