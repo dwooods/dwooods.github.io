@@ -16,7 +16,7 @@ The first real event written through Mantel was set for 10:01. It should have be
 
 That preview step was one of my calls. Mantel was my chance to build a product end to end, front end and all, around something we use every day. Skylight runs our family calendar, and I kept thinking there was a better way to get the features we wanted without switching away from it.
 
-Five weeks later, a Raspberry Pi touchscreen on our kitchen counter shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
+Five weeks later, a digital calendar on our kitchen counter shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
 
 ![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, showing demo mode with a made-up family.")
 
