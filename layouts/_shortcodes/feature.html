@@ -12,7 +12,7 @@
 {{- with .Get "caption" -}}{{- $media = printf `%s<span class="mantel-feature-caption">%s</span>` $media . -}}{{- end -}}
 {{- $status := "" -}}
 {{- with .Get "status" -}}
-    {{- $labels := dict "works" "Works on our wall" "unproven" "Built, not yet proven" "mysetup" "Tested only on my setup" "parts" "Tested in parts" -}}
+    {{- $labels := dict "works" "Works on our screen" "unproven" "Built, not yet proven" "mysetup" "Tested only on my setup" "parts" "Tested in parts" -}}
     {{- $status = printf `<span class="mantel-status mantel-status-%s">%s</span>` . (index $labels .) -}}
 {{- end -}}
 {{- with .Get "status2" -}}{{- $status = printf `%s<span class="mantel-status mantel-status-unproven">Built, not yet proven: %s</span>` $status . -}}{{- end -}}

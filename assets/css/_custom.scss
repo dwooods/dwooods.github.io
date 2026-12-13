@@ -83,7 +83,7 @@
 
   &.mantel-status-unproven,
   &.mantel-status-parts,
-  &.mantel-status-designed { color: #8a5a00; background-color: #fff6e5; }
+  &.mantel-status-designed, &.mantel-status-printing, &.mantel-status-planned, &.mantel-status-design, &.mantel-status-built { color: #8a5a00; background-color: #fff6e5; }
   &.mantel-status-mysetup { color: #3b4a6b; background-color: #ecf0f8; }
 }
 
@@ -387,6 +387,32 @@ a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
   .mantel-head-sub {
     margin: .75rem 0 0;
     opacity: .75;
+  }
+}
+
+// Build steps on Setup: "Step N" as a bold pill, left of a left-aligned title.
+.mantel-head.mantel-head-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+  text-align: left;
+
+  .mantel-head-eyebrow {
+    display: inline-block;
+    margin: 0;
+    padding: .45rem 1.1rem;
+    @include border-radius(999px);
+    background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .mantel-head-title {
+    font-size: 2rem;
+    &::after { display: none; }
   }
 }
 
@@ -707,44 +733,276 @@ body:has(.mantel-page) #back-to-top {
 .mantel-page a.mantel-btn.mantel-btn-white, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-white { color: #2d6fa0 !important; border-color: #fff; }
 .mantel-page a.mantel-btn.mantel-btn-light, [theme=dark] .mantel-page a.mantel-btn.mantel-btn-light { color: #fff !important; border-color: rgba(255, 255, 255, .8); }
 
-// Setup: the build path as a row of numbered steps.
-.mantel-path {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin: 1.5rem 0 .4rem !important;
-  padding: 0 !important;
-  list-style: none;
-  counter-reset: mpath;
+// Setup: the 10 build steps as a two-column jump list (1-5 left, 6-10 right).
+.mantel-steps {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.1rem 1.3rem 1.2rem;
+  border: 1px solid rgba(45, 150, 189, .25);
+  @include border-radius(12px);
+  background: rgba(45, 150, 189, .04);
 
-  li {
-    margin: 0;
+  .mantel-steps-title {
+    margin: 0 0 .7rem !important;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #2d96bd;
+  }
 
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      padding: .35rem .8rem .35rem .4rem;
-      @include border-radius(999px);
-      border: 1.5px solid rgba(45, 150, 189, .5);
-      background: rgba(45, 150, 189, .06);
-      font-size: .85rem;
-      font-weight: 600;
-      color: #2d96bd !important;
+  ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    column-gap: 2rem;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+  }
 
-      span {
-        display: inline-block;
-        width: 1.4rem;
-        height: 1.4rem;
-        @include border-radius(50%);
-        background: linear-gradient(135deg, #2d96bd, #7b5cd6);
-        color: #fff !important;
-        font-size: .75rem;
-        line-height: 1.4rem;
-        text-align: center;
-      }
+  li { margin: 0; }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .4rem .5rem;
+    @include border-radius(8px);
+    color: inherit !important;
+    font-weight: 600;
+    font-size: .95rem;
+
+    &:hover { background: rgba(45, 150, 189, .1); }
+
+    .n {
+      flex: 0 0 1.6rem;
+      height: 1.6rem;
+      @include border-radius(50%);
+      background: linear-gradient(135deg, #2d96bd, #7b5cd6);
+      color: #fff;
+      font-size: .8rem;
+      line-height: 1.6rem;
+      text-align: center;
     }
 
-    &.mantel-path-optional a { border-style: dashed; background: transparent; }
+    em {
+      margin-left: .4rem;
+      font-style: normal;
+      font-weight: 500;
+      font-size: .75rem;
+      color: #888;
+    }
+  }
+
+  @media (max-width: 680px) {
+    ol { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  }
+}
+[theme=dark] .mantel-steps { border-color: rgba(85, 189, 226, .25); background: rgba(85, 189, 226, .05); }
+[theme=dark] .mantel-steps .mantel-steps-title { color: #55bde2; }
+
+// Tall diagrams on Under the hood: capped at about the big-picture diagram's height; click to zoom.
+a.lightgallery[href$="mantel-nest.svg"] img,
+a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 750px; width: auto; display: block; margin: 0 auto; }
+a.lightgallery[href$="mantel-doorbell.svg"] img { max-height: 520px; }
+a.lightgallery[href$="mantel-shipping-a-change.svg"] img { width: 100%; max-width: 600px; display: block; margin: 0 auto; }
+@media only screen and (min-width: 1100px) {
+  // The wide sequences break out of the text column like the wide tables.
+  .mantel-page .content a.lightgallery[href$="mantel-texts-to-mantel.svg"] img,
+  .mantel-page .content a.lightgallery[href$="mantel-reading-the-week.svg"] img,
+  .mantel-page .content a.lightgallery[href$="mantel-hardware-exploded.jpg"] img {
+    width: unquote("min(960px, 94vw)"); max-width: none;
+    margin-left: unquote("calc((100% - min(960px, 94vw)) / 2)");
+  }
+}
+
+// Tables on the Mantel pages: wider than the text column on laptops, so rows wrap less and the page is shorter.
+@media only screen and (min-width: 1100px) {
+  // Only tables marked {.wide} (long text in every row) break out of the text column.
+  .mantel-page .content table.wide {
+    width: unquote("min(960px, 94vw)"); max-width: none;
+    margin-left: unquote("calc((100% - min(960px, 94vw)) / 2)");
+  }
+}
+// On phones a wide table scrolls sideways instead of squeezing every column.
+@media only screen and (max-width: 680px) {
+  .mantel-page .content table { display: block; overflow-x: auto; font-size: .9rem; }
+  .mantel-page .content table th, .mantel-page .content table td { min-width: 9rem; padding: .3rem .6rem; }
+}
+
+// Phones: wrap the Mantel sub-bar onto two lines instead of hiding links off-screen.
+@media only screen and (max-width: 680px) {
+  .mantel-bar { flex-wrap: wrap; overflow-x: visible; row-gap: .35rem; column-gap: .9rem; }
+}
+
+// ---------- Overview split hero (option A, 2026-12-11) ----------
+.mantel-hero.mantel-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: center;
+  text-align: left;
+  padding: 3rem 0 2.5rem;
+
+  .mantel-kicker { letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; }
+  .mantel-hero-title {
+    font-size: 3.6rem;
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: inherit;
+
+    span {
+      background: linear-gradient(90deg, #2d96bd, #7b5cd6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .mantel-hero-tagline { margin: 0 0 1.5rem; max-width: none; }
+  .mantel-hero-ctas { justify-content: flex-start; }
+}
+
+.mantel-hero-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .3rem .7rem;
+    @include border-radius(999px);
+    border: 1px solid $global-border-color;
+    font-size: .85rem;
+    font-weight: 500;
+    color: inherit !important;
+    text-decoration: none;
+
+    i { color: #2d96bd; }
+    &:hover { border-color: #2d96bd; }
+    [theme=dark] & { border-color: $global-border-color-dark; }
+  }
+}
+
+.mantel-hero-media { position: relative; }
+
+.mantel-hero-screen {
+  position: relative;
+  padding: 12px;
+  background: #16181d;
+  @include border-radius(18px);
+  box-shadow: 0 30px 60px -20px rgba(22, 24, 29, .45), 0 0 0 1px rgba(255, 255, 255, .06) inset;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -24px -8px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(45, 150, 189, .22), rgba(123, 92, 214, .12), transparent);
+    filter: blur(8px);
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    @include border-radius(8px);
+    background: #000;
+  }
+}
+
+.mantel-hero-caption {
+  margin: .75rem 0 0;
+  font-size: .8rem;
+  text-align: center;
+  opacity: .6;
+}
+
+@media only screen and (max-width: 1100px) {
+  .mantel-hero.mantel-hero-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+}
+
+@media only screen and (max-width: 680px) {
+  .mantel-hero.mantel-hero-split .mantel-hero-title { font-size: 2.5rem; }
+}
+
+// Narrow sequence: keep it near its natural size instead of stretching it.
+a.lightgallery[href$="mantel-preview-then-commit.svg"] img { width: 100%; max-width: 700px; display: block; margin: 0 auto; }
+
+// Labels on icon cards line up with the title.
+.mantel-tile.mantel-card .mantel-tile-label { padding: 0; }
+
+// Real photos on the Mantel pages: a little narrower than the column, centred.
+a.lightgallery[href$="mantel-cradle-open-case.jpg"] img,
+a.lightgallery[href$="mantel-pi-case-closed.jpg"] img,
+a.lightgallery[href$="mantel-hardware-assembled.jpg"] img { width: 100%; max-width: 680px; display: block; margin: 0 auto; }
+
+/* Homepage: Mantel product hero (sits above the profile, wider than the post column) */
+.home-mantel { padding: 5.5rem 1rem 0; }
+.home-mantel-inner {
+  max-width: 1120px; margin: 0 auto; padding: 2.5rem 2.5rem;
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.25rem; align-items: center;
+  border-radius: 22px; color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, #3b2f7a 0%, #1d3e5c 45%, #12212f 100%);
+  box-shadow: 0 18px 50px rgba(18, 33, 47, .35);
+}
+.home-mantel-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8fd3ee; margin-bottom: .6rem; }
+.home-mantel-name { font-size: 3.4rem; line-height: 1; margin: 0 0 .5rem; color: #fff; font-weight: 800; letter-spacing: -.02em; }
+.home-mantel-title { font-size: 1.7rem; line-height: 1.2; margin: 0 0 .9rem; font-weight: 700; color: #fff;
+  span { background: linear-gradient(90deg, #6fd0f2, #b79cff); -webkit-background-clip: text; background-clip: text; color: transparent; } }
+.home-mantel-text { margin: 0 0 1.1rem; line-height: 1.6; color: #d4dde6; font-size: 1.05rem; }
+.home-mantel-chips { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .45rem;
+  li { font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #e8eef4; }
+  i { margin-right: .3rem; color: #8fd3ee; } }
+.home-mantel-ctas { display: flex; flex-wrap: wrap; gap: .6rem; }
+a.home-mantel-btn { display: inline-block; white-space: nowrap; padding: .55rem 1rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
+  border: 2px solid rgba(255,255,255,.7); color: #fff !important; text-decoration: none;
+  &:hover { background: rgba(255,255,255,.12); }
+  &.home-mantel-btn-primary { background: #fff; border-color: #fff; color: #1d3e5c !important; &:hover { background: #e6f4fb; } }
+  i { margin-left: .3rem; } }
+.home-mantel-img img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 12px 34px rgba(0,0,0,.45); }
+@media (max-width: 900px) {
+  .home-mantel-inner { grid-template-columns: 1fr; padding: 1.6rem 1.25rem; gap: 1.5rem; }
+  .home-mantel-img { order: -1; }
+  .home-mantel-name { font-size: 2.6rem; }
+  .home-mantel-title { font-size: 1.35rem; }
+}
+
+/* Posts page: plain list */
+.posts-list .single-title { margin-bottom: 1rem; text-align: left; }
+.posts-list-items { list-style: none; padding: 0; margin: 0; }
+.posts-list-item { padding: .9rem 0; border-bottom: 1px solid rgba(128,128,128,.2);
+  time { display: block; font-size: .85rem; color: #888; margin-bottom: .15rem; }
+  .posts-list-title { font-size: 1.15rem; font-weight: 600; }
+  .posts-list-summary { margin: .3rem 0 0; color: #666; line-height: 1.5; font-size: .95rem; } }
+[theme=dark] .posts-list-item .posts-list-summary { color: #aaa; }
+
+/* Narrow, centered phone clip inside a post */
+.mantel-clip.mantel-clip-phone { max-width: 260px; margin: 1.5rem auto !important;
+  video { width: 100%; height: auto; max-height: none !important; aspect-ratio: 390 / 844; background: transparent; } }
+
+/* Screen clip beside a phone clip in a post: {{< clips layout="pair" >}} */
+.mantel-clips.mantel-clips-pair {
+  grid-template-columns: 2.6fr 1fr;
+  align-items: center;
+  margin: 1.5rem 0;
+  .mantel-clip.mantel-clip-phone { max-width: none; margin: 0 !important;
+    video { aspect-ratio: 390 / 844; object-fit: contain; } }
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+    .mantel-clip.mantel-clip-phone { max-width: 220px; margin: 0 auto !important; }
   }
 }

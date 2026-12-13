@@ -1,23 +1,21 @@
-{{- /* Posts page: show each post as a summary card (image, title, summary), the same way the homepage does,
-       instead of LoveIt's default title-and-date archive list. */ -}}
+{{- /* Posts page: a simple, compact list of every post (newest first): date, title and summary.
+       The homepage keeps the profile, intro and image cards, so this page stays plain. */ -}}
 {{- define "title" }}
     {{- .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" }} - {{ .Site.Title -}}
 {{- end -}}
 
 {{- define "content" -}}
-    <div class="page home" data-home="posts">
-        <h2 class="single-title animate__animated animate__pulse animate__faster">
-            {{- .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" -}}
-        </h2>
+    <div class="page archive posts-list">
+        <h2 class="single-title">All posts</h2>
         {{- $pages := where .Pages "Params.hiddenfromhomepage" "!=" true -}}
-        {{- with .Site.Params.home.posts.paginate | default .Site.Params.paginate -}}
-            {{- $pages = $.Paginate $pages . -}}
-        {{- else -}}
-            {{- $pages = $.Paginate $pages -}}
+        <ul class="posts-list-items">
+        {{- range $pages.ByDate.Reverse -}}
+            <li class="posts-list-item">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                <a class="posts-list-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                {{- with .Params.summary | default .Summary }}<p class="posts-list-summary">{{ . | plainify | truncate 180 }}</p>{{ end -}}
+            </li>
         {{- end -}}
-        {{- range $pages.Pages -}}
-            {{- .Render "summary" -}}
-        {{- end -}}
-        {{- partial "paginator.html" . -}}
+        </ul>
     </div>
 {{- end -}}

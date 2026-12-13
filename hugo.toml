@@ -21,17 +21,24 @@ enableGitInfo = false
     url = "/about/"
   [[menu.main]]
     weight = 2
+    identifier = "mantel"
+    name = "Mantel"
+    url = "/mantel/"
+  [[menu.main]]
+    weight = 3
     identifier = "posts"
     name = "Posts"
     url = "/posts/"
   [[menu.main]]
-    weight = 3
+    weight = 4
     identifier = "tags"
     name = "Tags"
     url = "/tags/"
 
 [params]
   defaultTheme = "auto"
+  # Cache-busting: CSS/JS URLs change whenever their content changes, so browsers never keep an old stylesheet
+  fingerprint = "sha256"
   title = "David Woods"
   description = "Notes from hardware, software, and whatever else I'm building."
   images = []
@@ -157,6 +164,8 @@ enableGitInfo = false
     lineNumbersInTable = true
   [markup.goldmark.renderer]
     unsafe = true
+  [markup.goldmark.parser.attribute]
+    block = true
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 6
