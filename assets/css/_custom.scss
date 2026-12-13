@@ -989,3 +989,7 @@ a.home-mantel-btn { display: inline-block; white-space: nowrap; padding: .55rem 
   .posts-list-title { font-size: 1.15rem; font-weight: 600; }
   .posts-list-summary { margin: .3rem 0 0; color: #666; line-height: 1.5; font-size: .95rem; } }
 [theme=dark] .posts-list-item .posts-list-summary { color: #aaa; }
+
+/* Narrow, centered phone clip inside a post */
+.mantel-clip.mantel-clip-phone { max-width: 260px; margin: 1.5rem auto !important;
+  video { width: 100%; height: auto; max-height: none !important; aspect-ratio: 390 / 844; background: transparent; } }
