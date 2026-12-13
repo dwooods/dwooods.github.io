@@ -10,6 +10,7 @@ heroChips:
   - { label: "Photos", icon: "fa-regular fa-image", href: "/mantel/features/#photos-and-the-slideshow" }
   - { label: "Thermostat", icon: "fa-solid fa-temperature-half", href: "/mantel/features/#house" }
   - { label: "Doorbell", icon: "fa-regular fa-bell", href: "/mantel/under-the-hood/#the-doorbell" }
+heroNote: "Works with your Skylight account. Open source; you build it on a Raspberry Pi 5."
 tagline: "The kitchen screen that runs your family: who's where, what's for dinner, your photos, your music and the thermostat, all on one screen."
 description: "A family digital calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
