@@ -24,17 +24,17 @@ The product pages show [what Mantel does](/mantel/). This post is the story of b
 
 Mantel was my chance to build a product end to end, front end and all, around something we use every day. It's also my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server (a small program that gives an AI assistant a menu of things it can do) for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
 
-So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus, which is what meals need, and Mantel adds no new subscription. It's a different screen on the same data, built the way our kitchen uses it.
+So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus, which is what meals need. It's a different screen on the same data, built the way our kitchen uses it.
 
 The first plan was the opposite. On 11 November Mantel's first real events went to Google Calendar. Four days later, after the first run on the Pi, I reversed it: Mantel writes to Skylight, and Skylight's own sync carries events to Google. The first real Skylight write went in on 17 November. I didn't know yet how it would all work out, and I'd already built the Skylight integration for the dinner project. I wanted Mantel to use it rather than start a second path.
 
 ## What we built
 
-Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These are the ones the stories below come back to, plus the phones:
+Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. Here are the main ones, plus the phones:
 
 - **The week, with dinner.** Everyone's events and every night's dinner in one view, with a preview of exactly what will be written before anything saves.
 - **Kitchen timers.** Up to three at once, floating over every screen.
-- **Notes by text.** Text the screen and the note lands on today as a sticky note.
+- **The doorbell.** Someone rings, and a popup shows on the screen in the kitchen.
 - **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the screen goes idle.
 - **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
 - **The phone side.** Mantel on everyone's phone as a web app, no install: add events and meals, adjust the heat and lights, and check that everything's working.
@@ -50,7 +50,7 @@ Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no l
 
 ### Calls I made
 
-Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the screen, what the House screen controls, and how the weather screen and the holiday themes look. Claude built what I described.
+Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the screen, what the House screen controls, and how the weather screen and the holiday themes look.
 
 ### The printed parts
 
@@ -153,14 +153,13 @@ The last round of choppy video had nothing to do with the screen either. The NAS
 A few smaller ones, each learned the hard way:
 
 - **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the screen's page died.
-- **A browser that's running isn't a page that's working.** Watch the thing that fails.
-- **Read the fine print on test modes.** Google signs out apps left in Testing mode after seven days. Switching the thermostat project to Personal fixed it.
+- **Read the fine print on test modes.** The thermostats kept dropping off, because Google signs out apps left in Testing mode after seven days. Switching the thermostat project to Personal fixed it.
 
 **The one you can steal for your own project.** The builder can only grade what it can measure, and an AI builder will grade it confidently. If you're the person who has to live with the thing, the calls that need someone standing in the room are yours. Make them, and check the rest on the real thing, not on the tool you used to build it.
 
 ## What's next
 
-Next comes the fun stuff, now that the useful parts work. Two features are built and waiting to go on the screen: a one-line "today in history" fact under the date on the screensaver (with an Off switch in Settings), and family polls, where anyone asks a question from their phone ("what's for dinner Friday?"), everyone votes, and Mantel shows the results. Two more are designed. One is a daily five-letter word puzzle, typed on Mantel's own big letter pad, with a family streak board. The other is a trivia night: the screen shows the question, everyone answers on their phone, and live scores come up after each round. Later, maybe three touch arcade games of my own design: a lane-crossing hopper, a paddle-and-bricks game, and a city-defence game where you tap the sky to stop falling missiles.
+Next is the fun stuff. Family polls and a one-line "today in history" under the date are built and waiting to go on the screen, and a daily word puzzle and a family trivia night are designed.
 
 Then, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust.
 
@@ -175,7 +174,5 @@ Mantel is open source (MIT). It's a working product for our family, but not a ki
 If something doesn't work for your setup, open an issue.
 
 ## The real test
-
-It's started. Mantel now sits on the kitchen counter for good, on its printed stand with the Pi's case on the back.
 
 Claude can tell me the tests pass, and I can tell you the screen fits. Whether it works is my wife's call. She'll let me know.
