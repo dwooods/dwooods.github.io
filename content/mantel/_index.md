@@ -65,11 +65,12 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 {{< tile title="Family polls" label="Design stage" icon="fa-solid fa-square-poll-vertical" >}}Anyone asks from their phone ("what's for dinner Friday?"), everyone votes, and the wall shows the results live.{{< /tile >}}
 {{< tile title="This day in history" label="Design stage" icon="fa-solid fa-landmark" >}}A daily fact card on the wall.{{< /tile >}}
 {{< tile title="Arcade games, later" label="Design stage" icon="fa-solid fa-gamepad" >}}Three touch games of our own design: a lane-crossing hopper, paddle and bricks, and a city defence where you tap the sky to stop falling missiles. No emulators.{{< /tile >}}
-{{< tile title="Finishing the hardware" label="In progress" icon="fa-solid fa-screwdriver-wrench" >}}Finish the cradle and the Pi case and hang the screen in the kitchen; later, once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
+{{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 
 ### Recently shipped
 
+- {{< status live >}} The screen now hangs on our kitchen wall.
 - {{< status live >}} A CPU and temperature log that records every 30 seconds, so "why was it slow last night?" has an answer.
 - {{< status live >}} Volume that stays at full when the monitor reconnects.
 - {{< status live >}} Add a calendar by link from any phone.
