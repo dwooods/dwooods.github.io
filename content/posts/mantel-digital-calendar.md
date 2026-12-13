@@ -53,7 +53,7 @@ The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA 
 
 **Print files.** Download the STLs: [stand](/files/mantel/mantel-stand.stl), [Pi case](/files/mantel/mantel-pi-case.stl) and [lid](/files/mantel/mantel-pi-case-lid.stl), all printed in PLA+ with no supports. Any VESA 75 mount works instead of the stand.
 
-![Exploded view of Mantel's hardware: the printed stand on the monitor's VESA mount, the Pi 5 and its power converter in the case, and the lid, with four assembly steps](/images/mantel/mantel-hardware-exploded.jpg "How the printed parts go together: stand, case, Pi and converter, lid.")
+![Exploded view of Mantel's hardware: the printed stand on the monitor's VESA mount, the Pi 5 and its power converter in the case, and the lid, with four assembly steps](/images/mantel/mantel-hardware-unboxed.jpg "How the printed parts go together: stand, case, Pi and converter, lid.")
 
 ![The back of the screen on its printed stand, with the Pi in the open case base: SSD board on top, power converter beside it, ventilation slots in the side walls](/images/mantel/mantel-cradle-open-case.jpg "The printed stand from behind, with the Pi in the case base before the lid went on.")
 
