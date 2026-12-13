@@ -3,8 +3,8 @@ title: "Claude, Duct Tape, One Family Calendar, and Optimism"
 date: 2026-12-10
 draft: true
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
-description: "How Claude and I built Mantel, a family wall display on a Raspberry Pi, in about five weeks: what it does, what testing and iterating turned up, the calls I made, and why being the customer mattered more than the code."
-summary: "Claude wrote nearly all the code for our family's new wall screen. The parts that made it work for us were the calls only the person who has to live with it could make."
+description: "How Claude and I built Mantel, a family kitchen display on a Raspberry Pi, in about five weeks: what it does, what testing and iterating turned up, the calls I made, and why being the customer mattered more than the code."
+summary: "Claude wrote nearly all the code for our family's new kitchen screen. The parts that made it work for us were the calls only the person who has to live with it could make."
 ---
 
 {{< clip src="1-week-with-dinner" caption="Mantel's week view with dinner on each day. Recorded in demo mode with a made-up family, not ours." >}}
@@ -31,15 +31,15 @@ Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These five
 
 - **The week, with dinner.** Everyone's events and every night's dinner in one view, with a preview of exactly what will be written before anything saves.
 - **Kitchen timers.** Up to three at once, floating over every screen.
-- **Notes by text.** Text the wall and the note lands on today as a sticky note.
-- **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the wall goes idle.
+- **Notes by text.** Text the screen and the note lands on today as a sticky note.
+- **Music and shows.** Spotify and Pandora keep playing behind the calendar; Plex, Prime Video and YouTube close when the screen goes idle.
 - **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
 
 Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one, and dinner is never hidden on the calendar.
 
 ### Calls I made
 
-Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the wall, what the House screen controls, and how the weather screen and the holiday themes look. Claude built what I described.
+Every item in that feature list was my call, and so was most of what sits behind it. Skylight stays where our events live, and Mantel writes to it only through the library, always with a preview first. Every sign-in stays in one locked-down place in the cloud, never pasted into a chat. I decided how each screen navigates, which apps go on the screen, what the House screen controls, and how the weather screen and the holiday themes look. Claude built what I described.
 
 ### The printed parts
 
@@ -51,15 +51,15 @@ The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA 
 
 ## How it fits together
 
-![The wall and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
+![The kitchen screen and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
 
-There are three parts. The wall is a Raspberry Pi 5 driving a 15.6 inch touchscreen, running the page in a full-screen browser. The phones use a small website, so nobody installs an app. Both talk to one Cloudflare Worker, a small program on Cloudflare's network that holds the sign-ins for Skylight, Google, the thermostats and the smart plugs. A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in Cloudflare, the key that lets it reach the Worker, and it's cut off.
+There are three parts. The kitchen screen is a Raspberry Pi 5 driving a 15.6 inch touchscreen, running the page in a full-screen browser. The phones use a small website, so nobody installs an app. Both talk to one Cloudflare Worker, a small program on Cloudflare's network that holds the sign-ins for Skylight, Google, the thermostats and the smart plugs. A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in Cloudflare, the key that lets it reach the Worker, and it's cut off.
 
 The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow, if you want the details.
 
 ### Tools & AI assist
 
-Claude wrote the wall, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from.
+Claude wrote the screen's page, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests. It also kept a dated build log and, by the end, 250 numbered lessons, which is where most of the dates in this post come from.
 
 I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the real screen?
 
@@ -75,32 +75,32 @@ The feature list makes it sound tidy. It wasn't.
 
 ### Testing without the real screen
 
-For the first couple of weeks on the Pi, the touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it was wrong in four ways, each of which looked like a bug in Mantel. It scaled the Pi's picture to fit my window, so resizing proved nothing about layout. While it was watching, the Pi read its lit screen as off and wouldn't switch it, so the wall stayed lit at night. Its frame rate skipped a whole 0.7-second animation, so the sticky-note drop looked broken when it wasn't. And it caused the network collapse further down.
+For the first couple of weeks on the Pi, the touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it was wrong in four ways, each of which looked like a bug in Mantel. It scaled the Pi's picture to fit my window, so resizing proved nothing about layout. While it was watching, the Pi read its lit screen as off and wouldn't switch it, so the screen stayed lit at night. Its frame rate skipped a whole 0.7-second animation, so the sticky-note drop looked broken when it wasn't. And it caused the network collapse further down.
 
 Passing tests didn't mean the screen worked. On 21 November a form passed every unit test with its Preview button below the bottom of the screen. That's why there's now a fit check that tries every form at every text size.
 
-Once the touchscreen went up, it showed things no test had. The monitor flashed a blue "No signal" screen before going dark. The UV tile read "3, Low" because the number was rounded and the word wasn't. The on-screen keyboard covered the Plex password box. A phone video from across the room showed the note drop reading as a pop, so it was slowed to 1.1 seconds with a bounce. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
+Once the touchscreen arrived, it showed things no test had. The monitor flashed a blue "No signal" screen before going dark. The UV tile read "3, Low" because the number was rounded and the word wasn't. The on-screen keyboard covered the Plex password box. A phone video from across the room showed the note drop reading as a pop, so it was slowed to 1.1 seconds with a bounce. I knew Mantel worked once the touchscreen was plugged in and I could stand in front of it.
 
 ### Iterating until it held up
 
 Keeping a kitchen timer visible took six pull requests over two days. Each version passed its tests, and each failed once I used it like I would at the stove: a sheet covered it, then a recipe hid it entirely, because recipes open in a second browser window. It ended as a floating card above everything, with the countdown in the recipe window's close bar too. The sticky notes took four redesigns in one morning.
 
-The one that could have hurt was saving. On 20 November a change could land in Skylight and still come back as an error, because the library read the calendar back after every write and didn't handle that read failing. The wall then said "Nothing was changed", which is exactly the message that makes you tap Save again and create a duplicate. Now there are three answers after Save, and two of them say plainly that Mantel isn't sure and to check before trying again. Even that took two more rounds of tests to get right.
+The one that could have hurt was saving. On 20 November a change could land in Skylight and still come back as an error, because the library read the calendar back after every write and didn't handle that read failing. The screen then said "Nothing was changed", which is exactly the message that makes you tap Save again and create a duplicate. Now there are three answers after Save, and two of them say plainly that Mantel isn't sure and to check before trying again. Even that took two more rounds of tests to get right.
 
 ### Designing for the kitchen
 
-Claude spread Settings across six tabs, with Sleep on one and "keep the calendar up" on another and nothing saying which wins, so a screen that was correctly dark at 6:00 looked like the wall failing to wake. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
+Claude spread Settings across six tabs, with Sleep on one and "keep the calendar up" on another and nothing saying which wins, so a screen that was correctly dark at 6:00 looked like the screen failing to wake. On 9 December Claude built a new "Schedule" tab to fix it. I closed that and drew my own: four tabs, with Sleep first and the times the calendar stays up inside it.
 
 Claude graded its own layout 20 out of 20. A later review found the text too small to read across the room. Smaller things were the same story: "Every 2 weeks on Sunday, Monday, ... Saturday" wrapped to four lines and pushed the keyboard off the screen, so days now read as "Mon–Fri".
 
 
 ### The doorbell, and the shortcut I turned down
 
-I wanted a popup on the wall when someone rings the doorbell. Ring's alerts never arrived through the library Mantel uses for Ring, even after its push receiver was fixed. Claude's proposal was to poll: ask Ring every few seconds whether anyone had rung.
+I wanted a popup on the screen when someone rings the doorbell. Ring's alerts never arrived through the library Mantel uses for Ring, even after its push receiver was fixed. Claude's proposal was to poll: ask Ring every few seconds whether anyone had rung.
 
-I said no. I'm against polling. I'd rather the doorbell tell us when it rings than have the wall keep asking.
+I said no. I'm against polling. I'd rather the doorbell tell us when it rings than have the screen keep asking.
 
-So I went looking myself. I searched ring.com and found its Notification Preferences, and inside them, Web Push Notifications: alerts sent to a web browser, switched on per device. Mantel already runs in Chromium. So the wall keeps a signed-in browser window out of sight with alerts on, the browser hands each alert to the desktop's notification service like any other website would, and Mantel listens there:
+So I went looking myself. I searched ring.com and found its Notification Preferences, and inside them, Web Push Notifications: alerts sent to a web browser, switched on per device. Mantel already runs in Chromium. So the Pi keeps a signed-in browser window out of sight with alerts on, the browser hands each alert to the desktop's notification service like any other website would, and Mantel listens there:
 
 ```ts
 /** ring.com's own alerts start their text with its address (Chromium puts the site first). */
@@ -118,17 +118,17 @@ export function ringFrom(n: Notify): string | null {
 
 From [`src/ring-alerts.ts`](https://github.com/dwooods/mantel/blob/36d413a/src/ring-alerts.ts#L74-L85) (one comment shortened, two added).
 
-No polling, and no traffic Ring didn't already send to every browser that asks for alerts. The catch is that it depends on the wording of Ring's alert. If Ring changes "Ding Alert", the popup stops, and the wall's status line says it's not getting rings.
+No polling, and no traffic Ring didn't already send to every browser that asks for alerts. The catch is that it depends on the wording of Ring's alert. If Ring changes "Ding Alert", the popup stops, and the screen's status line says it's not getting rings.
 
 ### A show while we cook
 
-The wall is meant to double as our kitchen TV: music or a show while dinner cooks, and the cooking video from the night's recipe. That turned out to be the hardest thing to get right.
+The screen is meant to double as our kitchen TV: music or a show while dinner cooks, and the cooking video from the night's recipe. That turned out to be the hardest thing to get right.
 
-Whenever I watched something on the wall while testing from my Mac, the network collapsed for minutes at a time. Claude was sure it was the Pi's Wi-Fi chip and drafted a bug report. When we measured both directions, the Pi was barely downloading and uploading up to 100 Mbps: the screen-sharing tool I was testing with was streaming the moving picture back to my Mac. On 8 December I disconnected it mid-stall, and the upload dropped to nearly nothing within two seconds. The Wi-Fi chip was innocent.
+Whenever I watched something on the screen while testing from my Mac, the network collapsed for minutes at a time. Claude was sure it was the Pi's Wi-Fi chip and drafted a bug report. When we measured both directions, the Pi was barely downloading and uploading up to 100 Mbps: the screen-sharing tool I was testing with was streaming the moving picture back to my Mac. On 8 December I disconnected it mid-stall, and the upload dropped to nearly nothing within two seconds. The Wi-Fi chip was innocent.
 
 The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p, which is fine for a kitchen screen.
 
-The last round of choppy video had nothing to do with the wall either. The NAS that serves Plex was still busy converting a movie left over from earlier restarts. Both times, the fix I'd have reached for was in the wrong place. Measure before you fix.
+The last round of choppy video had nothing to do with the screen either. The NAS that serves Plex was still busy converting a movie left over from earlier restarts. Both times, the fix I'd have reached for was in the wrong place. Measure before you fix.
 
 ## Lessons
 
@@ -138,7 +138,7 @@ The last round of choppy video had nothing to do with the wall either. The NAS t
 
 A few smaller ones, each learned the hard way:
 
-- **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the wall page died.
+- **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the screen's page died.
 - **A browser that's running isn't a page that's working.** Watch the thing that fails.
 - **Read the fine print on test modes.** Google signs out apps left in Testing mode after seven days. Switching the thermostat project to Personal fixed it.
 
@@ -150,7 +150,7 @@ Next, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, whi
 
 ## Try it yourself
 
-Mantel is open source (MIT), but it's a reference, not a product. It was built for one family's wall, some things are hard-coded for our house, and there's no installer and no support. It also reads and writes Skylight through an unofficial, reverse-engineered client, so it can break whenever Skylight changes, and using it may break Skylight's terms. The README says so plainly.
+Mantel is open source (MIT), but it's a reference, not a product. It was built for one family's kitchen, some things are hard-coded for our house, and there's no installer and no support. It also reads and writes Skylight through an unofficial, reverse-engineered client, so it can break whenever Skylight changes, and using it may break Skylight's terms. The README says so plainly.
 
 - What it does: [the Mantel pages](/mantel/)
 - Parts, accounts and setup: [Build your own](/mantel/setup/) and the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md)
@@ -160,6 +160,6 @@ If something doesn't work for your setup, open an issue.
 
 ## The real test
 
-It's started. Mantel now sits on the kitchen counter, on its printed stand with the Pi's case on the back.
+It's started. Mantel now sits on the kitchen counter for good, on its printed stand with the Pi's case on the back.
 
 Claude can tell me the tests pass, and I can tell you the screen fits. Whether it works is my wife's call. She'll let me know.
