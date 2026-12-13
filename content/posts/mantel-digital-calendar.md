@@ -155,7 +155,7 @@ Next, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, whi
 
 ## Try it yourself
 
-Mantel is open source (MIT), but it's a reference, not a product. It was built for one family's kitchen, some things are hard-coded for our house, and there's no installer and no support. It also reads and writes Skylight through an unofficial, reverse-engineered client, so it can break whenever Skylight changes, and using it may break Skylight's terms. The README says so plainly.
+Mantel is open source (MIT). It's a working product for our family, but not a kit: some things are hard-coded for our house, and there's no installer and no support. It also reads and writes Skylight through an unofficial, reverse-engineered client, so it can break whenever Skylight changes, and using it may break Skylight's terms. The README says so plainly.
 
 - What it does: [the Mantel pages](/mantel/)
 - Parts, accounts and setup: [Build your own](/mantel/setup/) and the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md)
