@@ -16,6 +16,8 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Do I need to know how to code?" >}}You don't need to be a developer, but you do need to be comfortable using a terminal, editing configuration files, setting up cloud accounts (and a domain, if you want texts to Mantel) and deploying software to a Raspberry Pi. The setup guide walks through it; expect to troubleshoot when something doesn't work. Claude wrote most of the code; [the blog post](/posts/mantel-digital-calendar/) says how. Start at [Build your own](/mantel/setup/).{{< /q >}}
 
+{{< q "How long does it take to build one?" >}}About a day, I think, if you're comfortable with a Raspberry Pi and follow the setup guide. That's my estimate, not a timed build. Creating Mantel in the first place took about five weeks.{{< /q >}}
+
 {{< q "Does it need a Skylight account?" >}}Yes. Events and calendar sync are on Skylight's free plan. Meals are a Skylight Plus feature, which we pay for; without Plus, turn Meals off in Settings > Display.{{< /q >}}
 
 {{< q "Is it allowed? Will Skylight break it?" >}}Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours. The same client also powers Duet, Claude's AI assistant: see [one Skylight integration, used two ways](/mantel/under-the-hood/#one-skylight-integration-used-two-ways).{{< /q >}}
