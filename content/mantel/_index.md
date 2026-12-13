@@ -60,25 +60,8 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 {{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}
 {{< /tiles >}}
 
-{{< head id="whats-next" eyebrow="Coming up" title="What's next" sub="A build log, not a promise: nothing here is on the screen yet unless it says Live." >}}
+{{< head id="whats-next" eyebrow="Coming up" title="What's next" >}}
 
-{{< tiles cards >}}
-{{< tile title="Today in history" label="Built, not yet on the screen" icon="fa-solid fa-landmark" >}}A one-line daily fact under the date on the screensaver, with an Off switch in Settings.{{< /tile >}}
-{{< tile title="Family polls" label="Built, not yet on the screen" icon="fa-solid fa-square-poll-vertical" >}}Anyone asks from their phone ("what's for dinner Friday?"), everyone votes, and the screen shows the results live.{{< /tile >}}
-{{< tile title="Daily word" label="Design stage" icon="fa-solid fa-spell-check" >}}A five-letter puzzle on the screen, one a day, typed on Mantel's own big letter pad, with a family streak board. Our own look, with a free word list (SCOWL).{{< /tile >}}
-{{< tile title="Family trivia night" label="Design stage" icon="fa-solid fa-circle-question" >}}The screen shows the question, everyone answers on their phone through the family-only site, and live scores show after each round.{{< /tile >}}
-{{< tile title="Arcade games, later" label="Design stage" icon="fa-solid fa-gamepad" >}}Three touch games of our own design: a lane-crossing hopper, paddle and bricks, and a city defence where you tap the sky to stop falling missiles. No emulators.{{< /tile >}}
-{{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
-{{< /tiles >}}
-
-### Recently shipped
-
-- {{< status live >}} The screen now sits on our kitchen counter, on its printed stand with the Pi case on the back.
-- {{< status live >}} A CPU and temperature log that records every 30 seconds, so "why was it slow last night?" has an answer.
-- {{< status live >}} Volume that stays at full when the monitor reconnects.
-- {{< status live >}} Add a calendar by link from any phone.
-- {{< status live >}} Security hardening on the Pi itself, following the checklist in [Build your own](/mantel/setup/).
-
-How the games and trivia will work on a Pi is on [Under the hood](/mantel/under-the-hood/#coming-next-under-the-hood).
+Family polls and a daily fact on the screensaver are built; trivia night, a daily word puzzle and touch games are being designed. [See what's coming and what just shipped](/mantel/under-the-hood/#coming-next-under-the-hood).
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-digital-calendar/" >}}
