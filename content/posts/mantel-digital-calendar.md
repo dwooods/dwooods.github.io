@@ -30,7 +30,7 @@ The first plan was the opposite. On 11 November Mantel's first real events went 
 
 ## What we built
 
-Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all.
+[The Mantel pages](/mantel/) cover all nine jobs.
 
 {{< clips layout="pair" >}}
 {{< clip src="4-timer-from-meal" caption="On the counter: start a timer from a meal and it counts down in the corner." >}}
@@ -67,7 +67,7 @@ The [Under the hood](/mantel/under-the-hood/) page has a diagram for every flow,
 
 ### Tools & AI assist
 
-Claude wrote the screen's page, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests (batches of changes). It also kept a dated build log and 250 numbered lessons, where most of the dates here come from.
+Claude wrote the screen's page, the Pi's services, the Worker, the tests and the deploy scripts. By 8 December that came to 458 commits and 257 merged pull requests (batches of changes). It also kept a dated build log, which is where most of the dates here come from, and 250 numbered lessons.
 
 I didn't read every line. What I did was test. Every feature got tests as it went in, and there are now 2,708 of them, plus 29 scripts that load the real page in Chrome, take screenshots and check that nothing runs off the screen. Then the real check: does it work on the real screen?
 
@@ -152,7 +152,7 @@ A few smaller ones, each learned the hard way:
 
 ## What's next
 
-What's coming to the screen is on [Under the hood](/mantel/under-the-hood/#coming-next-under-the-hood).
+The [Under the hood](/mantel/under-the-hood/#coming-next-under-the-hood) page tracks what's coming next.
 
 Then, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust.
 
