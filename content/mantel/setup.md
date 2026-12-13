@@ -38,7 +38,7 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 | --- | --- | --- |
 | Calendar and meals | A Skylight account (no Skylight device needed). The calendar is free; meals need Skylight Plus | Yes |
 | The screen and the phone site | Cloudflare and Cloudflare Zero Trust (both free plans), and GitHub to clone the repo | Yes |
-| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same; Windows is untested (it needs WSL or Git Bash) | Yes |
+| Deploying | A computer with Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same; Windows is untested (it needs WSL, the Linux layer built into Windows, or Git Bash) | Yes |
 | Texts to Mantel | A domain on Cloudflare (a yearly registration), Google Voice and Gmail (US only). Voice, Gmail and Email Routing are free | Optional |
 | Address search | A Google Cloud project with the Places API and billing turned on; cap its quotas first | Optional |
 | Nest thermostats | A Google Cloud project and Google Device Access (one-time $5 fee) | Optional |
@@ -60,9 +60,9 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 | --- | --- |
 | Raspberry Pi 5, 8 GB | The computer. The only size tested; 4 GB is a cautious, untested suggestion (see the [FAQ](/mantel/faq/)) |
 | Raspberry Pi Active Cooler | Clip-on heatsink and fan, for a browser that never closes |
-| Waveshare PCIe to M.2 HAT+ | Adapter for an NVMe drive (optional) |
+| Waveshare PCIe to M.2 HAT+ | Adapter for an NVMe drive, a small fast SSD (optional) |
 | Any M.2 2230 NVMe SSD | Storage, ours is 512 GB (optional: I already had one; microSD is untested, and something I plan to try) |
-| HOWENS 15.6 in IPS touchscreen | 1920x1080, 10-point touch, VESA 75 mount, 12 V. Mantel's layout is measured for 1920x1080 |
+| HOWENS 15.6 in IPS touchscreen | 1920x1080, 10-point touch, VESA 75 mount (the standard 75 mm screw pattern on a screen's back), 12 V. Mantel's layout is measured for 1920x1080 |
 | Mean Well 12 V 5 A power supply | One 60 W supply for everything |
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
 | UCTRONICS 12 V to 5 V buck converter | 5 V 5 A from its USB-A socket, through a USB-A to USB-C lead to the Pi |
@@ -75,7 +75,7 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 
 ![An exploded render of the hardware: the stand, the Pi case, the Pi 5 and 12 to 5 V converter, the lid and the 15.6 inch touchscreen, with four assembly steps](/images/mantel/mantel-hardware-exploded.jpg "How the stand, case and lid go together.")
 
-{{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+, holding the screen since 25 Nov. It's an open frame: no wood, no enclosure. The 10 Dec revision (v16) moved the VESA holes up 10 mm to match the monitor and added the dovetail rail the Pi case slides onto; it has been reprinted.
+{{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+ (a common 3D-printing plastic), holding the screen since 25 Nov. It's an open frame: no wood, no enclosure. The 10 Dec revision (v16) moved the VESA holes up 10 mm to match the monitor and added the dovetail rail the Pi case slides onto; it has been reprinted.
 
 {{< status printed "case v23 and lid v22" >}} **The Pi case.** Printed in PLA+, about 154 x 132 x 53 mm. It slides onto the dovetail rail on the cradle's stem and lifts off upward. Inside: the Pi (with its cooler and M.2 board) and the converter, which sits in its own cradle with its power end outside the case. The splitter sits outside too, and the cables exit downward. The lid is one piece, roof and back panel, with no screws: it slides down side grooves, has a finger hole and two roof vents.
 
@@ -189,7 +189,7 @@ Until the Access values are real, the Worker refuses every request. That's your 
 git clone https://github.com/dwooods/mantel.git
 ```
 
-1. **The Worker:** sign Wrangler in, make your config, deploy with Access off, turn Access on, deploy again, then add the Pi's service token. [Guide, step 4](https://github.com/dwooods/mantel/blob/main/docs/setup.md#4-the-worker-cloudflare).
+1. **The Worker:** sign Wrangler (Cloudflare's command-line tool) in, make your config, deploy with Access off, turn Access on, deploy again, then add the Pi's service token. [Guide, step 4](https://github.com/dwooods/mantel/blob/main/docs/setup.md#4-the-worker-cloudflare).
 2. **The Pi:** flash Raspberry Pi OS (64-bit) with desktop, the Debian 13 release with the labwc desktop; turn on desktop autologin; install Node 24 LTS from NodeSource; then the services, the kiosk and the Access token. [Guide, step 7](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi).
 3. **Ship it:** `npm run deploy:pi` from your computer builds, copies, restarts and runs a smoke check.
 
