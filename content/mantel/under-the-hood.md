@@ -314,11 +314,11 @@ Pi's files change, but waits while someone is using it.
 
 ## Coming next, under the hood
 
-{{< status design >}} None of this is built yet. It's here so builders can see the plan.
+Polls are built but not yet on the screen; trivia night and the games are still at the design stage. It's here so builders can see the plan.
 
 **Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the planned games (a daily word puzzle and, later, three touch arcade games of our own design) are drawn lightly, and they pause whenever the screen sleeps or a doorbell or timer pops up.
 
-**Trivia night and polls.** The screen shows the question and a QR code; everyone answers from their phone through the family site, which needs a family sign-in. A game runs in a Cloudflare Durable Object, and the screen shows live scores after each 20-second question. Polls share the same phone-voting plumbing.
+**Trivia night and polls.** The screen shows the question; everyone answers on their phone through the family-only site. A game runs in a Cloudflare Durable Object, and the screen shows live scores after each round. Polls share the same phone-voting plumbing.
 
 {{< status live >}} **The Pi's own CPU and temperature log.** The Pi records its CPU and temperature every 30 seconds, so "why was it slow last night?" has an answer.
 
