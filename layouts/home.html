@@ -3,14 +3,14 @@
     {{- $profile := .Site.Params.home.profile -}}
     {{- $posts := .Site.Params.home.posts -}}
 
+    {{- /* Mantel product hero: outside .page so it can run wider than the post column */ -}}
+    {{- partial "home/mantel-banner.html" . -}}
+
     <div class="page home"{{ if ne $posts.enable false }} data-home="posts"{{ end }}>
         {{- /* Profile */ -}}
         {{- if ne $profile.enable false -}}
             {{- partial "home/profile.html" . -}}
         {{- end -}}
-
-        {{- /* Mantel feature banner */ -}}
-        {{- partial "home/mantel-banner.html" . -}}
 
         {{- /* Content */ -}}
         {{- if .Content -}}
