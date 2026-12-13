@@ -70,7 +70,7 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 
 ### Recently shipped
 
-- {{< status live >}} The screen now hangs on our kitchen wall.
+- {{< status live >}} The screen now sits on our kitchen counter, on its printed stand with the Pi case on the back.
 - {{< status live >}} A CPU and temperature log that records every 30 seconds, so "why was it slow last night?" has an answer.
 - {{< status live >}} Volume that stays at full when the monitor reconnects.
 - {{< status live >}} Add a calendar by link from any phone.

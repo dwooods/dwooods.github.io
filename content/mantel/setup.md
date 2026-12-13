@@ -67,7 +67,7 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
 | UCTRONICS 12 V to 5 V buck converter | 5 V 5 A from its USB-A socket, through a USB-A to USB-C lead to the Pi |
 | 3D-printed cradle (PLA+) | Y-shaped VESA stand that holds the screen (in use) |
-| 3D-printed Pi case (PETG) | Holds the Pi and the converter; the splitter sits outside (printing now) |
+| 3D-printed Pi case (PETG) | Holds the Pi and the converter; the splitter sits outside |
 | A Synology NAS (ours is a DS918+) | Photo source and backup. Optional; any Synology running DSM 7 with Synology Photos should do |
 {.wide}
 
@@ -75,7 +75,7 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 
 {{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+, holding the screen since 25 Nov. It's an open frame: no wood, no enclosure. The 10 Dec revision (v16) moved the VESA holes up 10 mm to match the monitor and added the dovetail rail the Pi case slides onto; it has been reprinted.
 
-{{< status printing "case v23 and lid v22" >}} **The Pi case.** Printed in PETG, about 154 x 132 x 53 mm. It slides onto the dovetail rail on the cradle's stem and lifts off upward. Inside: the Pi (with its cooler and M.2 board) and the converter, which sits in its own cradle with its power end outside the case. The splitter sits outside too, and the cables exit downward. The lid is one piece, roof and back panel, with no screws: it slides down side grooves, has a finger hole and two roof vents.
+{{< status printed "case v23 and lid v22" >}} **The Pi case.** Printed in PETG, about 154 x 132 x 53 mm. It slides onto the dovetail rail on the cradle's stem and lifts off upward. Inside: the Pi (with its cooler and M.2 board) and the converter, which sits in its own cradle with its power end outside the case. The splitter sits outside too, and the cables exit downward. The lid is one piece, roof and back panel, with no screws: it slides down side grooves, has a finger hole and two roof vents.
 
 Any VESA 75 mount works until the print files are published.
 
