@@ -1,6 +1,5 @@
 ---
 title: "Features"
-kicker: "Mantel features"
 hero: true
 wide: true
 toc: false

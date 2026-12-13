@@ -1,7 +1,6 @@
 ---
 title: "Mantel"
 navTitle: "Overview"
-kicker: "Mantel · Built with Claude · Open source"
 heroTitle: "Your family’s week, <span>at a glance.</span>"
 heroClip: "1-week-with-dinner"
 heroChips:
