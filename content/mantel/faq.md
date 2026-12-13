@@ -24,13 +24,17 @@ The questions people ask first. Tap one to open it.
 
 {{< q "What does it cost to run?" >}}Mantel adds no subscription of its own (meals need Skylight Plus, which we already pay for). Running it costs close to $0 a month, because everything fits in free tiers. The one fixed cost is a domain name, about $10 a year, and only if you want texts to Mantel. The parts are a one-time cost.{{< /q >}}
 
+{{< q "How much upkeep is there?" >}}Not much. Everything runs on free tiers, and we haven't had to pay for or renew a plan yet. The Google side was built to stay inside its free limits, and Tuya's IoT Core plan is free, though it starts as a trial you extend (Mantel warns two weeks before it ends). The rest is yours: keeping the Skylight sign-in working, updating the Pi's operating system, and deploying Mantel updates when you want them.{{< /q >}}
+
+{{< q "What if you stop working on it?" >}}The code is MIT-licensed, so anyone can fork it and carry on. [skylight-mcp](https://github.com/dwooods/skylight-mcp) is open source too, and it's kept up by whoever contributes to it. Neither comes with a promise of updates.{{< /q >}}
+
 {{< q "Will Google Cloud bill me?" >}}Places (address search) is the one part that can bill, so fence it in. Ours sits in its own Google Cloud project with a $1 budget alert (Google offers no hard cap), Autocomplete capped at 300 requests a day and every other Places method at 0, plus Mantel's own cap of 250 a day. The key only works for Places API (New).{{< /q >}}
 
 {{< q "Will it work outside the US?" >}}Not without changes. Fahrenheit and mph, US English with a 12-hour clock, US holidays, the Tuya Americas server and Google Voice (US numbers) are built in. The setup guide lists what to change.{{< /q >}}
 
 {{< head id="hardware" eyebrow="The build" title="Hardware" >}}
 
-{{< q "What hardware does it need?" >}}A Raspberry Pi 5 and a 15.6 inch USB touchscreen on one 12 V supply. Everything plugs in; nothing to solder. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's something I plan to try. See [Build your own](/mantel/setup/).{{< /q >}}
+{{< q "What hardware does it need?" >}}Only a Raspberry Pi 5, a touchscreen, the cables and power are required. Ours is a 15.6 inch USB touchscreen sharing one 12 V supply with the Pi through a converter; with two wall plugs instead, you can skip the converter. Everything plugs in; nothing to solder. The printed stand and case are optional. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's something I plan to try. See [Build your own](/mantel/setup/).{{< /q >}}
 
 {{< q "Can I use a Pi 5 with less memory?" >}}Maybe, but only the 8 GB model has run it. Measured on ours in November, the browser peaked at about 1 GB with the calendar, meals and slideshow, before apps, music and the doorbell existed. That points to 2 GB for those alone. For everything the screen does now I'd suggest 4 GB, untested. On a smaller board, turn off Apps in Settings > Display and leave the doorbell off, since each opens its own browser window.{{< /q >}}
 
@@ -38,7 +42,7 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Is the screen on all night?" >}}No. Set sleep hours in Settings > Display, under Sleep. The screen sleeps at night, and a touch wakes it for a while.{{< /q >}}
 
-{{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. Settings > Display turns Meals, Weather, Photos, House or Apps off, and the NAS is optional.{{< /q >}}
+{{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. The calendar works on its own. Settings > Display turns Meals, Weather, Photos, House or Apps off, and the NAS, Ring doorbell, Nest, Smart Life and music are all optional. Without a NAS, photos live on the Pi, backed up to your own Cloudflare storage.{{< /q >}}
 
 {{< head id="family-and-privacy" eyebrow="Your household" title="Family and privacy" >}}
 
