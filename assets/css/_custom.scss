@@ -973,3 +973,12 @@ a.home-mantel-btn { display: inline-block; white-space: nowrap; padding: .5rem 1
   .home-mantel { grid-template-columns: 1fr; padding: 1rem; }
   .home-mantel-title { font-size: 1.35rem; }
 }
+
+/* Posts page: plain list */
+.posts-list .single-title { margin-bottom: 1rem; text-align: left; }
+.posts-list-items { list-style: none; padding: 0; margin: 0; }
+.posts-list-item { padding: .9rem 0; border-bottom: 1px solid rgba(128,128,128,.2);
+  time { display: block; font-size: .85rem; color: #888; margin-bottom: .15rem; }
+  .posts-list-title { font-size: 1.15rem; font-weight: 600; }
+  .posts-list-summary { margin: .3rem 0 0; color: #666; line-height: 1.5; font-size: .95rem; } }
+[theme=dark] .posts-list-item .posts-list-summary { color: #aaa; }
