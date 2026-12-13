@@ -13,7 +13,7 @@ The first real event written through Mantel was set for 10:01. It should have be
 
 That preview step was one of my calls. Mantel was my chance to build a product end to end, front end and all, around something we use every day. Skylight runs our family calendar, and I kept thinking there was a better way to get the features we wanted without switching away from it.
 
-Five weeks later, a Raspberry Pi touchscreen on my office desk shows the family's week with dinner on every day, waiting for its spot in the kitchen. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
+Five weeks later, a Raspberry Pi touchscreen on our kitchen counter shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
 
 The product pages show [what Mantel does](/mantel/). This post is the story of building it.
 
@@ -43,7 +43,7 @@ Every item in that feature list was my call, and so was most of what sits behind
 
 ### The printed parts
 
-The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA is the standard screw pattern on the back of a monitor) in PLA+, a common 3D-printing plastic, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is printed in PETG, a tougher printing plastic, with a lid that slides down side grooves and needs no screws, and it's the last part still on the printer. Photos and print files will follow once it's done.
+The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA is the standard screw pattern on the back of a monitor) in PLA+, a common 3D-printing plastic, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is printed in PETG, a tougher printing plastic, with a lid that slides down side grooves and needs no screws. The print files will follow.
 
 {{< placeholder "Photo: the printed cradle holding the screen" >}}
 
@@ -146,7 +146,7 @@ A few smaller ones, each learned the hard way:
 
 ## What's next
 
-First, finishing the printed cradle and the case for the Pi, so Mantel can leave my office and go on the wall. Then, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust. After that, maybe more apps, once this is out and I've lived with it a while longer.
+Next, eventually, a Pi of its own. Mantel has only ever run on my 8 GB Pi 5, which I'd like back for other projects. The plan is a 4 GB Pi 5 running from a microSD card instead of the SSD, once memory prices come down, so it may be a while. Neither has been tried yet: the browser has peaked around 1 GB so far, so 4 GB should be enough, but "should" is exactly the word this project taught me not to trust. After that, maybe more apps, once this is out and I've lived with it a while longer.
 
 ## Try it yourself
 
@@ -160,6 +160,6 @@ If something doesn't work for your setup, open an issue.
 
 ## The real test
 
-It hasn't happened yet. Mantel still sits in my office while I finish its cradle and the Pi's case, and the Skylight is still on the wall. The real test is the day I take the Skylight down and hang Mantel in its place, in the kitchen or the living room.
+It's started. Mantel now sits on the kitchen counter, on its printed stand with the Pi's case on the back.
 
 Claude can tell me the tests pass, and I can tell you the screen fits. Whether it works is my wife's call. She'll let me know.
