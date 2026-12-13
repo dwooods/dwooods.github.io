@@ -77,6 +77,10 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 
 {{< status printed "case v23 and lid v22" >}} **The Pi case.** Printed in PETG, about 154 x 132 x 53 mm. It slides onto the dovetail rail on the cradle's stem and lifts off upward. Inside: the Pi (with its cooler and M.2 board) and the converter, which sits in its own cradle with its power end outside the case. The splitter sits outside too, and the cables exit downward. The lid is one piece, roof and back panel, with no screws: it slides down side grooves, has a finger hole and two roof vents.
 
+![The back of the screen on its printed stand, with the Pi in the open case base: SSD board on top, power converter beside it, ventilation slots in the side walls](/images/mantel/mantel-cradle-open-case.jpg "The printed stand from behind, with the case base open.")
+
+![The screen from behind with the closed white Pi case on the stand's rail](/images/mantel/mantel-pi-case-closed.jpg "The case with its lid on, on the stand's rail.")
+
 Any VESA 75 mount works until the print files are published.
 
 {{< head id="power-and-wiring" eyebrow="Step 4" title="Power and wiring" >}}

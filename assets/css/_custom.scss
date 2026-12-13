@@ -943,3 +943,7 @@ a.lightgallery[href$="mantel-preview-then-commit.svg"] img { width: 100%; max-wi
 
 // Labels on icon cards line up with the title.
 .mantel-tile.mantel-card .mantel-tile-label { padding: 0; }
+
+// Real photos on the Mantel pages: a little narrower than the column, centred.
+a.lightgallery[href$="mantel-cradle-open-case.jpg"] img,
+a.lightgallery[href$="mantel-pi-case-closed.jpg"] img { width: 100%; max-width: 680px; display: block; margin: 0 auto; }

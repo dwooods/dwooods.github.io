@@ -23,6 +23,8 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 
 {{< head id="see-it-working" eyebrow="In action" title="Watch Mantel at work" >}}
 
+![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, in demo mode with a made-up family.")
+
 {{< clips >}}
 {{< clip src="2-slideshow" caption="Photos take over when the calendar's quiet." >}}
 {{< clip src="3a-phone-add-event" caption="Anyone can add to it from their phone." >}}
