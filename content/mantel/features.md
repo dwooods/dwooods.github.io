@@ -108,7 +108,7 @@ Day to day|#day-to-day
 - The same controls on the screen and the phone
 {{< /feature >}}
 
-{{< feature id="settings" label="Settings" title="Making it yours" img="/images/mantel/still-settings-display.jpg" alt="Settings, Display tab: switches for each section and the sleep hours" status="works" how="Four tabs: Display, Calendar, Meals and General." >}}
+{{< feature id="settings" label="Settings" title="Making it yours" img="/images/mantel/still-settings-display.jpg" alt="Settings, Display tab: switches for each section and the sleep hours" status="works" how="Four tabs: Display, Calendar, Meals and General. The screensaver starts after 5 minutes by default." >}}
 - Turn off what your household doesn't use: Meals, Weather, Photos, House or Apps
 - Set sleep hours, and when the calendar shows instead of the slideshow
 - Change Wi-Fi from the screen
