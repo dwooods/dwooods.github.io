@@ -836,6 +836,17 @@ a.lightgallery[href$="mantel-shipping-a-change.svg"] img { width: 100%; max-widt
   .mantel-page .content table { display: block; overflow-x: auto; font-size: .9rem; }
   .mantel-page .content table th, .mantel-page .content table td { min-width: 9rem; padding: .3rem .6rem; }
 }
+// Phones, once the script has labelled the cells: one card per row, column heading above each value.
+@media only screen and (max-width: 680px) {
+  .mantel-page .content table.mantel-stack { display: block; overflow: visible; border: 0; width: 100%; }
+  .mantel-page .content table.mantel-stack thead { display: none; }
+  .mantel-page .content table.mantel-stack tbody, .mantel-page .content table.mantel-stack tr { display: block; }
+  .mantel-page .content table.mantel-stack tr { border: 1px solid $global-border-color; border-radius: 10px; padding: .55rem .8rem; margin: 0 0 .75rem; background: transparent; }
+  .mantel-page .content table.mantel-stack td { display: block; min-width: 0; border: 0; padding: .15rem 0; text-align: left; background: transparent; }
+  .mantel-page .content table.mantel-stack td::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
+  .mantel-page .content table.mantel-stack td:first-child { font-weight: 600; }
+  .mantel-page .content table.mantel-stack td:first-child::before { display: none; }
+}
 
 // Phones: wrap the Mantel sub-bar onto two lines instead of hiding links off-screen.
 @media only screen and (max-width: 680px) {
