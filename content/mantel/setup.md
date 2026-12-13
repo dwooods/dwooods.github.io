@@ -73,6 +73,8 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 
 {{< head id="print-and-assemble" eyebrow="Step 3" title="Print and assemble" >}}
 
+![An exploded render of the hardware: the stand, the Pi case, the Pi 5 and 12 to 5 V converter, the lid and the 15.6 inch touchscreen, with four assembly steps](/images/mantel/mantel-hardware-exploded.jpg "How the stand, case and lid go together.")
+
 {{< status works >}} **The cradle.** A one-piece, Y-shaped VESA stand printed in PLA+, holding the screen since 25 Nov. It's an open frame: no wood, no enclosure. The 10 Dec revision (v16) moved the VESA holes up 10 mm to match the monitor and added the dovetail rail the Pi case slides onto; it has been reprinted.
 
 {{< status printed "case v23 and lid v22" >}} **The Pi case.** Printed in PETG, about 154 x 132 x 53 mm. It slides onto the dovetail rail on the cradle's stem and lifts off upward. Inside: the Pi (with its cooler and M.2 board) and the converter, which sits in its own cradle with its power end outside the case. The splitter sits outside too, and the cables exit downward. The lid is one piece, roof and back panel, with no screws: it slides down side grooves, has a finger hole and two roof vents.
