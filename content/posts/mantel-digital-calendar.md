@@ -1,7 +1,7 @@
 ---
 title: "Claude, Duct Tape, One Family Calendar, and Optimism"
-date: 2026-12-10
-draft: true
+date: 2026-12-12
+draft: false
 aliases: ["/posts/mantel-family-wall/"]
 featuredImagePreview: "/images/mantel/mantel-counter-week.jpg"
 images: ["/images/mantel/mantel-counter-week.jpg"]

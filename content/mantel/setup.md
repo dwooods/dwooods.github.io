@@ -3,8 +3,8 @@ title: "Build your own"
 description: "The parts, the printed cradle, the wiring and the accounts it took."
 weight: 4
 type: mantel
-draft: true
-date: 2026-12-10
+draft: false
+date: 2026-12-12
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 

@@ -14,8 +14,8 @@ tagline: "The kitchen screen that runs your family: who's where, what's for dinn
 description: "A family digital calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
 type: mantel
-draft: true
-date: 2026-12-10
+draft: false
+date: 2026-12-12
 toc: false
 outputs: ["HTML"]
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]

@@ -9,8 +9,8 @@ tagline: "The week, dinner, photos, notes, timers, weather, the house and your s
 description: "What Mantel shows on the screen and the phone, how each feature works, and how a family uses it day to day."
 weight: 2
 type: mantel
-draft: true
-date: 2026-12-10
+draft: false
+date: 2026-12-12
 images: ["/images/mantel/6-week-to-month-person-poster.jpg"]
 ---
 
