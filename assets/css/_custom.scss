@@ -947,3 +947,28 @@ a.lightgallery[href$="mantel-preview-then-commit.svg"] img { width: 100%; max-wi
 // Real photos on the Mantel pages: a little narrower than the column, centred.
 a.lightgallery[href$="mantel-cradle-open-case.jpg"] img,
 a.lightgallery[href$="mantel-pi-case-closed.jpg"] img { width: 100%; max-width: 680px; display: block; margin: 0 auto; }
+
+/* Homepage: Mantel feature banner */
+.home-mantel {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: center;
+  margin: 1rem 0 2rem; padding: 1.25rem;
+  border-radius: 16px; background: linear-gradient(135deg, #eaf4fb 0%, #f6f1ff 100%);
+  border: 1px solid rgba(45, 150, 189, .25);
+}
+.home-mantel-img img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.home-mantel-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2d96bd; margin-bottom: .35rem; }
+.home-mantel-title { font-size: 1.45rem; line-height: 1.25; margin: 0 0 .6rem; color: #161209;
+  span { background: linear-gradient(90deg, #2d96bd, #7b5cd6); -webkit-background-clip: text; background-clip: text; color: transparent; } }
+.home-mantel-text { margin: 0 0 1rem; line-height: 1.55; color: #3a3a3a; }
+.home-mantel-ctas { display: flex; flex-wrap: wrap; gap: .6rem; }
+a.home-mantel-btn { display: inline-block; white-space: nowrap; padding: .5rem 1rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
+  border: 2px solid #2d96bd; color: #2d96bd !important; text-decoration: none;
+  &:hover { background: rgba(45,150,189,.08); }
+  &.home-mantel-btn-primary { background: #2d96bd; color: #fff !important; &:hover { background: #237a9b; border-color: #237a9b; } } }
+[theme=dark] .home-mantel { background: linear-gradient(135deg, #1c2a33 0%, #251f33 100%); border-color: rgba(85, 189, 226, .3);
+  .home-mantel-title { color: #ddd; } .home-mantel-text { color: #bbb; } .home-mantel-kicker { color: #55bde2; }
+  a.home-mantel-btn { border-color: #55bde2; color: #55bde2 !important; } a.home-mantel-btn-primary { background: #2d96bd; border-color: #2d96bd; color: #fff !important; } }
+@media (max-width: 680px) {
+  .home-mantel { grid-template-columns: 1fr; padding: 1rem; }
+  .home-mantel-title { font-size: 1.35rem; }
+}

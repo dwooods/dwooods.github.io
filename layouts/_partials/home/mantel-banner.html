@@ -1,0 +1,18 @@
+{{- with site.GetPage "/mantel" -}}
+<section class="home-mantel" aria-label="Featured project: Mantel">
+  <a class="home-mantel-img" href="{{ .RelPermalink }}">
+    <img src="/images/mantel/mantel-counter-week.jpg" alt="Mantel on a kitchen counter, showing the family's week with dinner on each day" loading="eager" width="1600" height="1067">
+  </a>
+  <div class="home-mantel-body">
+    <div class="home-mantel-kicker">Featured project</div>
+    <h2 class="home-mantel-title">Mantel: your family's week, <span>at a glance.</span></h2>
+    <p class="home-mantel-text">A digital calendar for the kitchen counter, built with Claude. Who's where, what's for dinner, your photos, your music and the thermostat, all on one screen.</p>
+    <div class="home-mantel-ctas">
+      <a class="home-mantel-btn home-mantel-btn-primary" href="{{ .RelPermalink }}">See Mantel</a>
+      {{- with site.GetPage "/posts/mantel-digital-calendar" }}
+      <a class="home-mantel-btn" href="{{ .RelPermalink }}">Read the story</a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end -}}
