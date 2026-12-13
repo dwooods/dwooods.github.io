@@ -15,7 +15,7 @@ That preview step was one of my calls. Mantel was my chance to build a product e
 
 Five weeks later, a Raspberry Pi touchscreen on our kitchen counter shows the family's week with dinner on every day. When nobody touches it, our photos take over, and it also runs kitchen timers, plays music, controls the thermostat and pops up when someone rings the doorbell. Claude wrote nearly all of the code. I made the calls, and the calls turned out to be the part that mattered.
 
-![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, showing demo mode with a made-up family. Photo cleaned up with Gemini, an AI image editor, which also blurred some of the on-screen text.")
+![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, showing demo mode with a made-up family. Photo cleaned up with AI, which also blurred some of the on-screen text.")
 
 The product pages show [what Mantel does](/mantel/). This post is the story of building it.
 
@@ -47,9 +47,9 @@ Every item in that feature list was my call, and so was most of what sits behind
 
 The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA is the standard screw pattern on the back of a monitor) in PLA+, a common 3D-printing plastic, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is printed in PETG, a tougher printing plastic, with a lid that slides down side grooves and needs no screws. The print files will follow.
 
-![The back of the screen on its printed stand, with the Pi in the open case base: SSD board on top, power converter beside it, ventilation slots in the side walls](/images/mantel/mantel-cradle-open-case.jpg "The printed stand from behind, with the Pi in the case base before the lid went on. Photo cleaned up with Gemini, which also changed some of the board labels.")
+![The back of the screen on its printed stand, with the Pi in the open case base: SSD board on top, power converter beside it, ventilation slots in the side walls](/images/mantel/mantel-cradle-open-case.jpg "The printed stand from behind, with the Pi in the case base before the lid went on. Photo cleaned up with AI, which also changed some of the board labels.")
 
-![The screen from behind with the closed white Pi case on the stand's rail, on the kitchen counter](/images/mantel/mantel-pi-case-closed.jpg "The case with its lid on, on the stand's rail. Photo cleaned up with Gemini.")
+![The screen from behind with the closed white Pi case on the stand's rail, on the kitchen counter](/images/mantel/mantel-pi-case-closed.jpg "The case with its lid on, on the stand's rail. Photo cleaned up with AI.")
 
 ## How it fits together
 
