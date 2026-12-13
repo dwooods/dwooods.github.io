@@ -46,7 +46,7 @@ Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. Here are t
 
 *Both clips were recorded in demo mode with a made-up family, not ours.*
 
-Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one, and dinner is never hidden on the calendar.
+Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one. And one thing can't be switched off: dinner shows on the calendar every day.
 
 ### Calls I made
 
