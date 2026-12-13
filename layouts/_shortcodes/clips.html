@@ -1,2 +1,2 @@
-{{- /* A row of clips: wrap several {{< clip >}} shortcodes. */ -}}
-<div class="mantel-clips">{{ .Inner }}</div>
+{{- /* A row of clips: wrap several {{< clip >}} shortcodes. Optional layout="pair" puts a wide screen clip beside a phone clip. */ -}}
+<div class="mantel-clips{{ with .Get "layout" }} mantel-clips-{{ . }}{{ end }}">{{ .Inner }}</div>

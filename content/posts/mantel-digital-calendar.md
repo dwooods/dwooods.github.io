@@ -39,7 +39,12 @@ Nine jobs on one screen; [the Mantel pages](/mantel/) cover them all. These are 
 - **The house.** Thermostats and smart plugs, controlled directly rather than through Home Assistant, the popular open-source smart-home hub.
 - **The phone side.** Mantel on everyone's phone as a web app, no install: add events and meals, adjust the heat and lights, and check that everything's working.
 
-{{< clip src="3a-phone-add-event" shape="phone" caption="Adding an event from a phone. Recorded in demo mode with a made-up family, not ours." >}}
+{{< clips layout="pair" >}}
+{{< clip src="4-timer-from-meal" caption="On the counter: start a timer from a meal and it counts down in the corner." >}}
+{{< clip src="3a-phone-add-event" shape="phone" caption="On a phone: adding an event." >}}
+{{< /clips >}}
+
+*Both clips were recorded in demo mode with a made-up family, not ours.*
 
 Just as deliberate is what's not there: no PIN, no child-proofing, no undo, no lists, no chores, no night dimming. It's a family screen, not a locked-down one, and dinner is never hidden on the calendar.
 
