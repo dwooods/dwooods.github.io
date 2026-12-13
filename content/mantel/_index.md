@@ -10,6 +10,7 @@ heroChips:
   - { label: "Photos", icon: "fa-regular fa-image", href: "/mantel/features/#photos-and-the-slideshow" }
   - { label: "Thermostat", icon: "fa-solid fa-temperature-half", href: "/mantel/features/#house" }
   - { label: "Doorbell", icon: "fa-regular fa-bell", href: "/mantel/under-the-hood/#the-doorbell" }
+heroNote: "Works with your Skylight account. Open source; you build it on a Raspberry Pi 5."
 tagline: "The kitchen screen that runs your family: who's where, what's for dinner, your photos, your music and the thermostat, all on one screen."
 description: "A family digital calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
@@ -30,7 +31,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< clip src="3a-phone-add-event" caption="Anyone can add to it from their phone." >}}
 {{< /clips >}}
 
-<div class="mantel-badges"><span>No new subscription</span><span>Photos stay home</span><span>No app to install</span><span>Open source</span></div>
+<div class="mantel-badges"><span>No new subscription</span><span>Your photos, your storage</span><span>No app to install</span><span>Open source</span></div>
 
 {{< head id="what-it-does" eyebrow="Features" title="One screen, nine jobs" sub="Tap any tile for the details." >}}
 
@@ -43,7 +44,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< tile label="House" title="Dimming the lights without getting up" img="/images/mantel/tile-house.jpg" href="/mantel/features/#house" >}}Turn up the heat or switch off the lights with one tap.{{< /tile >}}
 {{< tile label="Apps and music" title="Dancing while you cook" img="/images/mantel/tile-apps.jpg" href="/mantel/features/#apps-and-music" >}}Spotify, Pandora, Plex or Prime Video while dinner cooks. The music keeps going behind the calendar.{{< /tile >}}
 {{< tile label="Holiday themes" title="Decorating for every holiday" img="/images/mantel/tile-holiday.jpg" href="/mantel/features/#holiday-themes" >}}Mantel dresses up for the holidays all on its own.{{< /tile >}}
-{{< tile label="Phone app" title="Taking Mantel with you" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Add events and meals from anywhere. No app store, just sign in.{{< /tile >}}
+{{< tile label="Mantel on your phone" title="Taking Mantel with you" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Add events and meals from anywhere. No app store, just sign in.{{< /tile >}}
 {{< /tiles >}}
 
 {{< admonition type="note" title="Good to know" open=true >}}

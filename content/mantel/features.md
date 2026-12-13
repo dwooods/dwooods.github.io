@@ -4,7 +4,7 @@ kicker: "Mantel features"
 hero: true
 wide: true
 toc: false
-heroTitle: "Everything the family needs, on one screen"
+heroTitle: "More of the family's day, on one screen"
 tagline: "The week, dinner, photos, notes, timers, weather, the house and your shows and music, on a touchscreen made for the kitchen, and on every phone in the family. Every clip here is from Mantel's demo mode, with a made-up family."
 description: "What Mantel shows on the screen and the phone, how each feature works, and how a family uses it day to day."
 weight: 2
@@ -26,7 +26,7 @@ Day to day|#day-to-day
 
 {{< tiles values >}}
 {{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel adds no monthly fee: close to $0 a month on free tiers, plus about $10 a year for a domain if you want texts. Meals use your Skylight Plus plan.{{< /tile >}}
-{{< tile title="Your photos stay home" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
+{{< tile title="Your photos, your storage" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
 {{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one screen.{{< /tile >}}
 {{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
 {{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
@@ -64,7 +64,7 @@ Day to day|#day-to-day
 - Tap the x to dismiss it
 {{< /feature >}}
 
-{{< feature id="the-phone-app" label="The phone app" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" status2="the amber \"Having trouble\" warning" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
+{{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" status2="the amber \"Having trouble\" warning" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
 - Calendar, Meals and House on any phone, no app store
 - Add an event or a meal, with the same preview as the screen
 - Choose who can text Mantel

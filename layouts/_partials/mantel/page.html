@@ -26,6 +26,7 @@
                 <a class="mantel-btn" href="https://github.com/dwooods/mantel"><i class="fa-brands fa-github" aria-hidden="true"></i> Get the code</a>
             </div>
             {{- end -}}
+            {{- with .Params.heroNote -}}<p class="mantel-hero-note">{{ . | markdownify }}</p>{{- end -}}
             {{- with .Params.heroChips -}}
             <ul class="mantel-hero-chips">
                 {{- range . -}}<li><a href="{{ .href }}"><i class="{{ .icon }}" aria-hidden="true"></i>{{ .label }}</a></li>{{- end -}}
