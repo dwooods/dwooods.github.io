@@ -5,7 +5,7 @@ wide: true
 toc: false
 heroTitle: "Family games night, any night"
 tagline: "Polls, a daily word puzzle, trivia on everyone's phone and touch games of our own, all on the kitchen screen. Every clip here is from Mantel's demo mode, with a made-up family."
-description: "The family games on Mantel: polls, Daily word, Family trivia and Lightkeeper."
+description: "The family games on Mantel: polls, Daily word, Family trivia, Lightkeeper and Hop home."
 weight: 3
 type: mantel
 draft: false
@@ -39,12 +39,12 @@ Lightkeeper|#lightkeeper
 - Questions come from the [Open Trivia Database](https://opentdb.com/) (CC BY-SA 4.0): 2,669 easy and medium questions, with politics, celebrities, dated questions and adult topics taken out.
 {{< /feature >}}
 
-{{< feature id="lightkeeper" label="Lightkeeper" title="Saving the town after dinner" clip="13-lightkeeper" status="built" flip="true" how="A touch game of our own design. It runs at about 30 frames a second, only while someone is playing, and pauses for the doorbell, a timer or sleep." >}}
+{{< feature id="lightkeeper" label="Lightkeeper" title="Saving the town after dinner" clip="13-lightkeeper" status="works" flip="true" how="A touch game of our own design. It runs at about 30 frames a second, only while someone is playing, and pauses for the doorbell, a timer or sleep." >}}
 - Comets fall on six houses and a lighthouse; tap the sky to open a shield of light
 - A comet you catch bursts into a shield of its own, so chains score double
 - Ten lights shared across every shield, refilling as you go; every third wave cleared rebuilds a house
 - A best score for each person
-- Hop home, a lane-crossing game of our own, is built too
+- Hop home, a lane-crossing game of our own, is on the screen too
 {{< /feature >}}
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-digital-calendar/" >}}

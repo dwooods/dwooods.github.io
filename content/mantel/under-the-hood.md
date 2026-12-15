@@ -326,9 +326,6 @@ Pi's files change, but waits while someone is using it.
 A build log, not a promise: nothing here is on the screen yet unless it says Live.
 
 {{< tiles cards >}}
-{{< tile title="Today in history, live" label="Built, not yet on the screen" icon="fa-solid fa-landmark" >}}The screensaver's "On this day" card, read fresh from Wikipedia each day instead of from a fixed list. [See it](/mantel/features/#today-in-history).{{< /tile >}}
-{{< tile title="Lightkeeper" label="Built, not yet on the screen" icon="fa-solid fa-shield-halved" >}}Our first touch game: tap the sky to shield the town from falling comets. [See it](/mantel/play/#lightkeeper).{{< /tile >}}
-{{< tile title="Hop home" label="Built, not yet on the screen" icon="fa-solid fa-frog" >}}The second touch game of our own design: get across the lanes and home.{{< /tile >}}
 {{< tile title="Paddle and bricks" label="Design stage" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
@@ -339,6 +336,8 @@ A build log, not a promise: nothing here is on the screen yet unless it says Liv
 
 ### Recently shipped
 
+- {{< status live >}} [Lightkeeper](/mantel/play/#lightkeeper) and Hop home, our first two touch games.
+- {{< status live >}} [Today in history](/mantel/features/#today-in-history) now reads Wikipedia's On This Day feed. A real day's pull hasn't been seen yet.
 - {{< status live >}} [Family polls](/mantel/play/#family-polls), voted on the screen by name.
 - {{< status live >}} [Daily word](/mantel/play/#daily-word), one five-letter puzzle a day for each person, with streaks.
 - {{< status live >}} [Family trivia](/mantel/play/#family-trivia), answered on phones. Not yet played with real phones.
