@@ -50,7 +50,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client. The limits are in the [FAQ](/mantel/faq/).
 {{< /admonition >}}
 
-{{< head id="explore-mantel" eyebrow="Go deeper" title="Want the whole story?" >}}
+{{< head id="explore-mantel" eyebrow="Go deeper" title="Explore Mantel" >}}
 
 {{< tiles cards >}}
 {{< tile title="Build your own" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}A Raspberry Pi 5, a 15.6 inch touchscreen, the printed cradle and Pi case, and the accounts it takes.{{< /tile >}}

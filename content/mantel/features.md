@@ -85,7 +85,7 @@ Day to day|#day-to-day
 {{< feature id="today-in-history" label="Today in history" title="Learning something while the kettle boils" img="/images/mantel/still-history-card.jpg" alt="The screensaver with an \"On this day in 1925\" card at the top right, a poll note and a text note at the top left" caption="From demo mode, with a made-up family." status="works" status2="a day read live from Wikipedia, not yet seen" how="Mantel's cloud worker reads Wikipedia's On This Day feed and keeps each date for 7 days. If Wikipedia can't be reached, the screen shows a list that was checked line by line before it shipped." >}}
 - An "On this day in ..." card at the top right of the screensaver, changing every 10 minutes
 - Each card credits its source
-- Lines pass a family filter first. It works on keywords and no person reads them, so an odd one can slip through
+- Lines pass a family keyword filter first, with no person reading them, so an odd one can slip through
 - Turn it off in Settings
 {{< /feature >}}
 
