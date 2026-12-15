@@ -17,6 +17,7 @@ images: ["/images/mantel/6-week-to-month-person-poster.jpg"]
 Plan the week|#plan-the-week
 Stay in touch|#stay-in-touch
 Enjoy it|#enjoy-it
+Play together|#play-together
 Run the house|#run-the-house
 Day to day|#day-to-day
 {{< /chips >}}
@@ -81,17 +82,32 @@ Day to day|#day-to-day
 - The screen sleeps at night and wakes on touch
 {{< /feature >}}
 
-{{< feature id="apps-and-music" label="Apps and music" title="Turning up the kitchen" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the screen; video closes when you leave it." >}}
+{{< feature id="today-in-history" label="Today in history" title="Learning something while the kettle boils" img="/images/mantel/still-history-card.jpg" alt="The screensaver with an \"On this day in 1925\" card at the top right, a poll note and a text note at the top left" caption="From demo mode, with a made-up family." status="works" status2="reading Wikipedia live, not yet on the screen" how="Mantel's cloud worker reads Wikipedia's On This Day feed and keeps each date for 7 days. If Wikipedia can't be reached, the screen shows a list that was checked line by line before it shipped." >}}
+- An "On this day in ..." card at the top right of the screensaver, changing every 10 minutes
+- Each card credits its source
+- Lines pass a family filter first. It works on keywords and no person reads them, so an odd one can slip through
+- Turn it off in Settings
+{{< /feature >}}
+
+{{< feature id="apps-and-music" flip="true" label="Apps and music" title="Turning up the kitchen" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the screen; video closes when you leave it." >}}
 - Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles
 - Music keeps playing behind the calendar and the slideshow
 - Plex plays at 480p
 {{< /feature >}}
 
-{{< feature id="holiday-themes" label="Holiday themes" title="Decorating for every holiday" clip="9a-holiday-christmas" status="works" flip="true" how="Themes follow the date, so Mantel changes on its own." >}}
+{{< feature id="holiday-themes" label="Holiday themes" title="Decorating for every holiday" clip="9a-holiday-christmas" status="works" how="Themes follow the date, so Mantel changes on its own." >}}
 - Scenes, a tint and a drawn border for eight holidays: New Year's Day, Valentine's Day, St. Patrick's Day, Easter, July 4th, Halloween, Thanksgiving and Christmas
 - Emoji in the side rail, and seasonal art in between
 - In December, a tree always sits in the calendar's corner
 {{< /feature >}}
+
+{{< feature id="play-together" flip="true" label="Play together" title="Family games night, any night" img="/images/mantel/12-trivia-poster.jpg" alt="Family trivia on the screen: a question with four answers and the scores" how="Each game has its clip, its status and how it works on [Play](/mantel/play/)." >}}
+- Family polls, voted on the screen by name
+- Daily word, one five-letter puzzle a day for each person
+- Family trivia, answered on everyone's phone
+- Lightkeeper, a touch game of our own, is on its way
+{{< /feature >}}
+
 
 {{< head id="run-the-house" eyebrow="Run the house" title="Running the house in your socks" >}}
 

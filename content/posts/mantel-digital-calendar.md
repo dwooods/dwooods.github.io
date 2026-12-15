@@ -135,7 +135,11 @@ Whenever I watched something on the screen while testing from my Mac, the networ
 
 The same day, Plex was choppy, so I capped it at 720p and it played smoothly all afternoon. Claude called it fixed. That evening it was choppy again. The Pi 5 has no hardware decoder for H.264, the format most video uses, so the browser does the work in software and 720p is right at its limit. It settled at 480p, which is fine for a kitchen screen.
 
-The last round of choppy video had nothing to do with the screen either. The NAS (our network storage drive) that serves Plex was still busy converting a movie left over from earlier restarts. Both times, the fix I'd have reached for was in the wrong place. Measure before you fix.
+The stutter that kept coming back had nothing to do with the screen, the NAS or the network. Plex's own web player was flipping itself between playing and paused, dozens of times a second, on the first play after it opened. We found it only after I said I couldn't pause because "it keeps pausing and playing." Mantel now ignores a burst of pauses that nobody tapped, and a real Pause still works. Someone else had already reported the same loop on the Plex forum, and [we added what we found](https://forums.plex.tv/t/plex-web-keeps-rapidly-toggling-play-pause-after-releasing-held-space-chrome-ubuntu/942678). Both times, the fix I'd have reached for was in the wrong place. Measure before you fix.
+
+{{< admonition type="note" title="Correction, December 14" open=true >}}
+This paragraph first said the last round of choppy video came from the NAS (our network storage drive), which was still busy converting a movie. That was our guess on the morning of December 12, and it was wrong: the stutter came back, and the cause was Plex's own player. The 480p setting still stands.
+{{< /admonition >}}
 
 ## Lessons
 
