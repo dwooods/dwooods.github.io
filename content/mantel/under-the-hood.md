@@ -323,7 +323,7 @@ Pi's files change, but waits while someone is using it.
 
 ## Coming next, under the hood
 
-A build log, not a promise: nothing here is on the screen yet unless it says Live.
+A build log, not a promise.
 
 {{< tiles cards >}}
 {{< tile title="Paddle and bricks" label="Planned" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
