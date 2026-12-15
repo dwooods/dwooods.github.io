@@ -57,9 +57,9 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 {{< tile title="Under the hood" href="/mantel/under-the-hood/" icon="fa-solid fa-diagram-project" cta="See how it works" >}}The architecture and how each feature flows, for builders.{{< /tile >}}
 {{< tile title="The story" href="/posts/mantel-digital-calendar/" icon="fa-solid fa-book-open" cta="Read the story" >}}Why we wanted it, the calls I made, and how Claude built it.{{< /tile >}}
 {{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}
-{{< tile title="Play together" href="/mantel/play/" icon="fa-solid fa-gamepad" cta="See the games" >}}New: family polls, a daily word puzzle and trivia on everyone's phone.{{< /tile >}}
+{{< tile title="Play together" href="/mantel/play/" icon="fa-solid fa-gamepad" cta="See the games" >}}New: family polls, a daily word puzzle, trivia on everyone's phone and two touch games of our own.{{< /tile >}}
 {{< /tiles >}}
 
-Coming soon: Lightkeeper and a live Today in history. [See what's coming and what just shipped](/mantel/under-the-hood/#coming-next-under-the-hood).
+[See what's coming and what just shipped](/mantel/under-the-hood/#coming-next-under-the-hood).
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-digital-calendar/" >}}
