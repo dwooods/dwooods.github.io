@@ -59,6 +59,6 @@ Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp)
 {{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}
 {{< /tiles >}}
 
-New: [family polls, a daily word puzzle and family trivia](/mantel/features/#play-together) are on the screen. Lightkeeper, a touch game of our own, and a live Today in history are built and on their way. [See what's coming and what just shipped](/mantel/under-the-hood/#coming-next-under-the-hood).
+New: [family polls, a daily word puzzle and family trivia](/mantel/play/) are on the screen. Lightkeeper, a touch game of our own, and a live Today in history are built and on their way. [See what's coming and what just shipped](/mantel/under-the-hood/#coming-next-under-the-hood).
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-digital-calendar/" >}}

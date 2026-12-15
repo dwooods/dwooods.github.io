@@ -1,7 +1,7 @@
 ---
 title: "FAQ"
 description: "What it costs to run, what hardware works, what happens when things go wrong, and what it doesn't do."
-weight: 3
+weight: 4
 type: mantel
 draft: false
 date: 2026-12-12
