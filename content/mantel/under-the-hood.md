@@ -326,7 +326,7 @@ Pi's files change, but waits while someone is using it.
 A build log, not a promise: nothing here is on the screen yet unless it says Live.
 
 {{< tiles cards >}}
-{{< tile title="Paddle and bricks" label="Design stage" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
+{{< tile title="Paddle and bricks" label="Planned" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 

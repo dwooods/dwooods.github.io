@@ -31,7 +31,7 @@ Duck Dash|#duck-dash
 {{< feature id="daily-word" label="Daily word" title="Keeping the streak alive" clip="11-daily-word" status="works" flip="true" how="The day's word is picked on the Pi from a public-domain word list, with no internet needed. The answer reaches the page only once your game is over." >}}
 - A five-letter word, six tries, one game a day for each person
 - Your own streak, plus a family streak
-- Right and near letters are marked by shape as well as colour, so they're easy to tell apart
+- Correct and misplaced letters are marked by shape as well as colour, so they're easy to tell apart
 {{< /feature >}}
 
 {{< feature id="family-trivia" label="Family trivia" title="Racing to answer first" clip="12-trivia" status="works" status2="a game with real phones" how="Start it on the screen and scan the QR code. Everyone answers on their own phone, and a shared game room in Mantel's cloud worker keeps score." >}}
@@ -40,7 +40,7 @@ Duck Dash|#duck-dash
 - Questions come from the [Open Trivia Database](https://opentdb.com/) (CC BY-SA 4.0): 2,669 easy and medium questions, with politics, celebrities, dated questions and adult topics taken out.
 {{< /feature >}}
 
-{{< feature id="lightkeeper" label="Lightkeeper" title="Saving the town after dinner" clip="13-lightkeeper" status="works" flip="true" how="A touch game of our own design. It runs at about 30 frames a second, only while someone is playing, and pauses for the doorbell, a timer or sleep." >}}
+{{< feature id="lightkeeper" label="Lightkeeper" title="Shielding the town from falling comets" clip="13-lightkeeper" status="works" flip="true" how="A touch game of our own design. It runs at about 30 frames a second, only while someone is playing, and pauses for the doorbell, a timer or sleep." >}}
 - Comets fall on six houses and a lighthouse; tap the sky to open a shield of light
 - A comet you catch bursts into a shield of its own, so chains score double
 - Ten lights shared across every shield, refilling as you go; every third wave cleared rebuilds a house
