@@ -34,7 +34,7 @@ Duck Dash|#duck-dash
 - Correct and misplaced letters are marked by shape as well as colour, so they're easy to tell apart
 {{< /feature >}}
 
-{{< feature id="family-trivia" label="Family trivia" title="Racing to answer first" clip="12-trivia" status="works" status2="a game with real phones" how="Start it on the screen and scan the QR code. Everyone answers on their own phone, and a shared game room in Mantel's cloud worker keeps score." >}}
+{{< feature id="family-trivia" label="Family trivia" title="Racing to answer first" clip="12-trivia" caption="From demo mode; the QR code is a placeholder." status="works" status2="a game with real phones" how="Start it on the screen and scan the QR code. Everyone answers on their own phone, and a shared game room in Mantel's cloud worker keeps score." >}}
 - 10 or 20 questions, from one category or all of them
 - Faster answers score more, from 100 points down to 50
 - Questions come from the [Open Trivia Database](https://opentdb.com/) (CC BY-SA 4.0): 2,669 easy and medium questions, with politics, celebrities, dated questions and adult topics taken out.
@@ -43,7 +43,7 @@ Duck Dash|#duck-dash
 {{< feature id="lightkeeper" label="Lightkeeper" title="Shielding the town from falling comets" clip="13-lightkeeper" status="works" flip="true" how="A touch game of our own design. It runs at about 30 frames a second, only while someone is playing, and pauses for the doorbell, a timer or sleep." >}}
 - Comets fall on six houses and a lighthouse; tap the sky to open a shield of light
 - A comet you catch bursts into a shield of its own, so chains score double
-- Ten lights shared across every shield, refilling as you go; every third wave cleared rebuilds a house
+- All shields draw from one pool of ten lights, which refills as you go. Clear every third wave to rebuild a house
 - A best score for each person
 {{< /feature >}}
 
