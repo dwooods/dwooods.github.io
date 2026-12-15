@@ -95,6 +95,9 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 | The Pi's Access service token | A root-only file on the Pi, loaded into the Mantel server when it starts | The Mantel server |
 {.wide}
 
+One more Durable Object, `FamilyRoom`, holds no credential at all: it's the shared room for polls and trivia, and
+it keeps the Today in history lines. Daily word games and the arcade best scores stay on the Pi.
+
 A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in
 Cloudflare.
 
@@ -238,6 +241,8 @@ memory for 10 minutes and never saved to disk.
 
 {{< flow steps="home:Sleep hours start|home:Screen service powers HDMI off|home:Monitor goes to standby|person:A touch powers it back on|home:A watchdog restarts the browser after 2 minutes of silence, then waits 10 minutes, doubling to an hour" >}}
 
+{{< status works "since 14 Dec" >}} {{< status unproven "a full night dark with a morning wake" >}} A few seconds after the screen went off, the monitor briefly dropped off HDMI and came back. The Pi took it for a new screen and lit it, Mantel turned it off again, and it flashed blue all night. The Pi now keeps the HDMI port marked as connected, so the monitor stays asleep.
+
 ### The screen reports its own health
 
 {{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the screen measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes.
@@ -248,9 +253,11 @@ memory for 10 minutes and never saved to disk.
 
 ### Slow Wi-Fi fixes itself
 
-{{< status unproven >}} Acting since 8 Dec; not yet proven on a real stall. The story is in [the blog post](/posts/mantel-digital-calendar/).
+{{< status unproven >}} Faster since 13 Dec; it hasn't acted on a real stall yet. The Pi asks the router as well as the internet. A silent router means the Pi's own link is stuck, so it acts; a router that answers while the internet is dead means an outage, so it waits. The story is in [the blog post](/posts/mantel-digital-calendar/).
 
-{{< flow steps="home:Test download every 15 minutes|home:Slow for 9 minutes while the internet is reachable|home:Reload the Wi-Fi driver|home:Reboot only if that didn't help (capped daily)" >}}
+{{< flow steps="home:Test download every 15 minutes, and ping the router every minute in between|home:Router silent for about 3 minutes|home:Reload the Wi-Fi driver|home:Reboot only if that didn't help (capped daily)" >}}
+
+If you build one, don't leave a remote screen share open on the screen: twice it left the Wi-Fi joined but carrying nothing.
 
 ## When things fail, and what the screen shows
 
@@ -266,7 +273,9 @@ from the Pi's own copy. Weather hides after 3 hours. Texts, House, the doorbell 
 | What breaks | What you see | What fixes it |
 |---|---|---|
 | Home Wi-Fi drops | Last good week with its time; retries within seconds | A watchdog rejoins after 2 minutes offline |
-| Wi-Fi connected but slow | Apps and the viewer say "No internet" | After 9 minutes slow, the Wi-Fi driver reloads; a reboot if that fails, capped daily |
+| Wi-Fi joined but carrying nothing | Apps and the viewer say "No internet" | After about 3 minutes without the router answering, the Wi-Fi driver reloads; a reboot if that fails, capped daily |
+| Plex's web player flips itself between play and pause on the first play | Video stutters | Mantel ignores a burst of pauses nobody tapped; a real tap on Pause still works |
+| Wikipedia's On This Day feed is down | The last good lines for that date (kept 7 days), or a list checked before it shipped | Retries on its own |
 | The screen's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser, then waits 10 minutes before trying again, doubling to an hour |
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
@@ -317,20 +326,24 @@ Pi's files change, but waits while someone is using it.
 A build log, not a promise: nothing here is on the screen yet unless it says Live.
 
 {{< tiles cards >}}
-{{< tile title="Today in history" label="Built, not yet on the screen" icon="fa-solid fa-landmark" >}}A one-line daily fact under the date on the screensaver, with an Off switch in Settings.{{< /tile >}}
-{{< tile title="Family polls" label="Built, not yet on the screen" icon="fa-solid fa-square-poll-vertical" >}}Anyone asks from their phone ("what's for dinner Friday?"), everyone votes, and the screen shows the results live.{{< /tile >}}
-{{< tile title="Daily word" label="Design stage" icon="fa-solid fa-spell-check" >}}A five-letter puzzle on the screen, one a day, typed on Mantel's own big letter pad, with a family streak board. Our own look, with a free word list (SCOWL).{{< /tile >}}
-{{< tile title="Family trivia night" label="Design stage" icon="fa-solid fa-circle-question" >}}The screen shows the question, everyone answers on their phone through the family-only site, and live scores show after each round.{{< /tile >}}
-{{< tile title="Arcade games, later" label="Design stage" icon="fa-solid fa-gamepad" >}}Three touch games of our own design: a lane-crossing hopper, paddle and bricks, and a city defence where you tap the sky to stop falling missiles. No emulators.{{< /tile >}}
+{{< tile title="Today in history, live" label="Built, not yet on the screen" icon="fa-solid fa-landmark" >}}The screensaver's "On this day" card, read fresh from Wikipedia each day instead of from a fixed list. [See it](/mantel/features/#today-in-history).{{< /tile >}}
+{{< tile title="Lightkeeper" label="Built, not yet on the screen" icon="fa-solid fa-shield-halved" >}}Our first touch game: tap the sky to shield the town from falling comets. [See it](/mantel/features/#lightkeeper).{{< /tile >}}
+{{< tile title="Hop home" label="Built, not yet on the screen" icon="fa-solid fa-frog" >}}The second touch game of our own design: get across the lanes and home.{{< /tile >}}
+{{< tile title="Paddle and bricks" label="Design stage" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 
-**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the planned games (a daily word puzzle and, later, three touch arcade games of our own design) are drawn lightly, and they pause whenever the screen sleeps or a doorbell or timer pops up.
+**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right.
 
-**Trivia night and polls.** The screen shows the question; everyone answers on their phone through the family-only site. A game runs in a Cloudflare Durable Object, and the screen shows live scores after each round. Polls share the same phone-voting plumbing.
+**Trivia and polls.** They work the other way round from each other. In trivia, the screen shows the question and everyone answers on their own phone; the game runs in the `FamilyRoom` Durable Object. A poll is asked on a phone but voted on the screen, by name, so the screen can stop double votes and knows when everyone is done. Nothing checks who taps a name. It's a family screen, and that was a choice.
 
 ### Recently shipped
 
+- {{< status live >}} [Family polls](/mantel/features/#family-polls), voted on the screen by name.
+- {{< status live >}} [Daily word](/mantel/features/#daily-word), one five-letter puzzle a day for each person, with streaks.
+- {{< status live >}} [Family trivia](/mantel/features/#family-trivia), answered on phones. Not yet played with real phones.
+- {{< status live >}} The monitor stays asleep at night instead of flashing back on.
+- {{< status live >}} Plex no longer stutters on its first play.
 - {{< status live >}} The screen now sits on our kitchen counter, on its printed stand with the Pi case on the back.
 - {{< status live >}} A CPU and temperature log that records every 30 seconds, so "why was it slow last night?" has an answer.
 - {{< status live >}} Volume that stays at full when the monitor reconnects.
