@@ -336,7 +336,7 @@ A build log, not a promise: nothing here is on the screen yet unless it says Liv
 
 ### Recently shipped
 
-- {{< status live >}} [Lightkeeper](/mantel/play/#lightkeeper) and Hop home, our first two touch games.
+- {{< status live >}} [Lightkeeper](/mantel/play/#lightkeeper) and [Duck Dash](/mantel/play/#duck-dash), our first two touch games.
 - {{< status live >}} [Today in history](/mantel/features/#today-in-history) now reads Wikipedia's On This Day feed. A real day's pull hasn't been seen yet.
 - {{< status live >}} [Family polls](/mantel/play/#family-polls), voted on the screen by name.
 - {{< status live >}} [Daily word](/mantel/play/#daily-word), one five-letter puzzle a day for each person, with streaks.

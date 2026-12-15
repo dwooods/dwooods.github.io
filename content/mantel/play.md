@@ -4,8 +4,8 @@ hero: true
 wide: true
 toc: false
 heroTitle: "Family games night, any night"
-tagline: "Polls, a daily word puzzle, trivia on everyone's phone and touch games of our own, all on the kitchen screen. Every clip here is from Mantel's demo mode, with a made-up family."
-description: "The family games on Mantel: polls, Daily word, Family trivia, Lightkeeper and Hop home."
+tagline: "Polls, a daily word puzzle, trivia on everyone's phone and two touch games of our own, all on the kitchen screen. Every clip here is from Mantel's demo mode, with a made-up family."
+description: "The family games on Mantel: polls, Daily word, Family trivia, Lightkeeper and Duck Dash."
 weight: 3
 type: mantel
 draft: false
@@ -18,6 +18,7 @@ Polls|#family-polls
 Daily word|#daily-word
 Trivia|#family-trivia
 Lightkeeper|#lightkeeper
+Duck Dash|#duck-dash
 {{< /chips >}}
 
 {{< feature id="family-polls" label="Family polls" title="Settling Friday's dinner" clip="10-poll-vote" status="works" how="Polls are asked from the phone and voted on the screen. One vote per name, on the honour system: it's a family screen." >}}
@@ -44,7 +45,14 @@ Lightkeeper|#lightkeeper
 - A comet you catch bursts into a shield of its own, so chains score double
 - Ten lights shared across every shield, refilling as you go; every third wave cleared rebuilds a house
 - A best score for each person
-- Hop home, a lane-crossing game of our own, is on the screen too
+{{< /feature >}}
+
+{{< feature id="duck-dash" label="Duck Dash" title="Getting the ducklings home" clip="14-duck-dash" status="works" how="A touch game of our own design. Like Lightkeeper, it runs at about 30 frames a second only while someone is playing, and pauses for the doorbell, a timer or sleep." >}}
+- Hop a duckling across a busy street, then ride the logs over the creek to the nest
+- Tap above, below or beside the duckling to hop that way
+- 30 seconds per crossing and three lives; get five home to clear the level
+- Each level is faster, with shorter logs and more traffic
+- A best score for each person; Guest can play, but its scores aren't kept
 {{< /feature >}}
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-digital-calendar/" >}}

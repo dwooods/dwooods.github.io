@@ -105,7 +105,7 @@ Day to day|#day-to-day
 - Family polls, voted on the screen by name
 - Daily word, one five-letter puzzle a day for each person
 - Family trivia, answered on everyone's phone
-- Lightkeeper and Hop home, touch games of our own
+- Lightkeeper and Duck Dash, touch games of our own
 {{< /feature >}}
 
 
