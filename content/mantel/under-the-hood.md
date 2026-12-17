@@ -340,6 +340,8 @@ A build log, not a promise.
 
 ### Recently shipped
 
+- {{< status live >}} Family countdowns: anyone adds one from their phone ("8 sleeps to Christmas"), a chip sits beside today's date on the screen, tapping it opens a ticking clock, and the big day gets a morning celebration. Not yet seen on our screen.
+- {{< status live >}} Dad jokes and quotes take turns with Today in history on the screensaver's corner card, from a hand-picked list of 419 jokes.
 - {{< status live >}} [Lightkeeper](/mantel/play/#lightkeeper) and [Duck Dash](/mantel/play/#duck-dash), our first two touch games.
 - {{< status live >}} [Today in history](/mantel/features/#today-in-history) now reads Wikipedia's On This Day feed, and real days now show on our screen.
 - {{< status live >}} [Family polls](/mantel/play/#family-polls), voted on the screen by name.
