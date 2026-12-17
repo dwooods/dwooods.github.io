@@ -257,7 +257,7 @@ memory for 10 minutes and never saved to disk.
 
 {{< flow steps="home:Test download every 15 minutes, and ping the router every minute in between|home:Router silent for about 3 minutes|home:Reload the Wi-Fi driver|home:Reboot only if that didn't help (at most once a day)" >}}
 
-If you build one, don't leave a remote screen share open on the screen. Twice it left the Wi-Fi joined but carrying nothing. Pi Connect's new quality menu helps a little, but even Low still uploads about 43 Mbps while video plays. Use it to check the screen, then close it.
+If you build one, don't leave a remote screen share open on the screen. Twice it left the Wi-Fi joined but carrying nothing. The screen share's new quality menu helps a little, but even Low still uploads about 43 Mbps while video plays. Use it to check the screen, then close it.
 
 ## When things fail, and what the screen shows
 
@@ -270,7 +270,7 @@ never say "Nothing planned" when the truth is "couldn't read".
 from the Pi's own copy. Weather hides after 3 hours. Daily word, Lightkeeper and Duck Dash run entirely on the Pi,
 scores included, so they carry on as normal. The dad jokes are a hand-picked list stored on the Pi, so they keep their
 turn on the corner card. Quotes stay on the last set that arrived. Today in history falls back to a hand-read snapshot
-that ships with Mantel. Countdowns keep the last list the wall read and keep counting down on the wall's own clock.
+that ships with Mantel. Countdowns keep the last list the screen read and keep counting down on the screen's own clock.
 Polls stay on screen, but a vote is refused. Trivia stops, because the game lives in Cloudflare. Texts, House, the
 doorbell and the apps stop, and the viewer says "No internet". Changes are refused, never queued to send later.
 
