@@ -24,7 +24,7 @@ The product pages show [what Mantel does](/mantel/). This post is the story of b
 
 Mantel was my chance to build a product end to end, front end and all, around something we use every day. It's also my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server (a small program that gives an AI assistant a menu of things it can do) for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
 
-So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus, which is what meals need. It's a different screen on the same data, built the way our kitchen uses it.
+So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus. We signed up for it to show photos, and meals are what I use it for now. It's a different screen on the same data, built the way our kitchen uses it.
 
 The first plan was the opposite. On 11 November Mantel's first real events went to Google Calendar. Four days later, after the first run on the Pi, I reversed it: Mantel writes to Skylight, and Skylight's own sync carries events to Google. The first real Skylight write went in on 17 November. I didn't know yet how it would all work out, and I'd already built the Skylight integration for the dinner project. I wanted Mantel to use it rather than start a second path.
 
@@ -140,6 +140,18 @@ The stutter that kept coming back had nothing to do with the screen, the NAS or 
 {{< admonition type="note" title="Correction, December 14" open=true >}}
 This paragraph first said the last round of choppy video came from the NAS (our network storage drive), which was still busy converting a movie. That was our guess on the morning of December 12, and it was wrong: the stutter came back, and the cause was Plex's own player. The 480p setting still stands.
 {{< /admonition >}}
+
+### Getting our photos off Skylight
+
+*Added December 18, 2026.*
+
+We signed up for Skylight Plus to show our photos on the frame. Mantel shows our photos from the NAS, so the ones already on Skylight had to come out.
+
+The frame has its own photo feed, but it refuses a normal user sign-in. So the export reads the feed Skylight's web app uses instead, page by page. What comes back are display copies, resized to around 1200×1600, not the photos we took. They look fine on the counter, but they're no archive. If Skylight is the only place some of your photos live, that's a good reason to start keeping your own.
+
+Each photo link is signed for one file and expires within about a week, so there's nothing worth storing or sharing. The export keeps the files and lets the links go.
+
+I wanted a command I run myself in a terminal, not something an AI assistant can set off. A bulk download should be a step you choose, and the Skylight sign-in only ever goes to Skylight's API. Run it again and it fetches only what's new, so it works as a sync and can stay in your toolbox for as long as you keep Plus. Ours went straight into the NAS album, and every photo is showing on Mantel now. The command is on [Build your own](/mantel/setup/#photos-and-texts).
 
 ## Lessons
 
