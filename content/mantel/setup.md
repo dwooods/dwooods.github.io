@@ -25,7 +25,7 @@ Mantel reads and writes Skylight through a reverse-engineered private API. It ca
 <li><a href="#domain-and-access"><span class="n">6</span><span class="t">Domain and Access</span></a></li>
 <li><a href="#deploy"><span class="n">7</span><span class="t">Worker, then Pi</span></a></li>
 <li><a href="#sign-ins"><span class="n">8</span><span class="t">Sign-ins</span></a></li>
-<li><a href="#photos-and-texts"><span class="n">9</span><span class="t">Photos and texts <em>Optional</em></span></a></li>
+<li><a href="#photos-and-texts"><span class="n">9</span><span class="t">Photos, texts and portrait <em>Optional</em></span></a></li>
 <li><a href="#check-it-works"><span class="n">10</span><span class="t">Check it works</span></a></li>
 </ol>
 </nav>
@@ -62,11 +62,12 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 | Raspberry Pi Active Cooler | Clip-on heatsink and fan, for a browser that never closes |
 | Waveshare PCIe to M.2 HAT+ | Adapter for an NVMe drive, a small fast SSD (optional) |
 | Any M.2 2230 NVMe SSD | Storage, ours is 512 GB (optional; microSD is untested) |
-| HOWENS 15.6 in IPS touchscreen | 1920x1080, 10-point touch, VESA 75 mount (the standard 75 mm screw pattern on a screen's back), 12 V. Mantel's layout is measured for 1920x1080 |
+| HOWENS 15.6 in IPS touchscreen | 1920x1080, 10-point touch, VESA 75 mount (the standard 75 mm screw pattern on a screen's back), 12 V. Mantel's layout is measured for 1920x1080, or 1080x1920 turned to portrait |
 | Mean Well 12 V 5 A power supply | One 60 W supply for everything |
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
 | UCTRONICS 12 V to 5 V buck converter | 5 V 5 A from its USB-A socket, through a USB-A to USB-C lead to the Pi |
 | 3D-printed cradle (PLA+) | Y-shaped VESA stand that holds the screen (in use). Optional; any VESA 75 mount works |
+| A VESA 75 mount that turns | Only if you want the screen in portrait. Optional |
 | 3D-printed Pi case (PLA+) | Holds the Pi and the converter; the splitter sits outside. Optional |
 | A Synology NAS (ours is a DS918+) | Photo source and backup. Optional; any Synology running DSM 7 with Synology Photos should do |
 {.wide}
@@ -196,7 +197,7 @@ git clone https://github.com/dwooods/mantel.git
 2. **Family:** add each person's email to the Zero Trust list. [Guide, step 6](https://github.com/dwooods/mantel/blob/main/docs/setup.md#6-who-can-sign-in).
 3. **Nest and Smart Life:** add the `HOME` Durable Object binding and the `v3` migration to `wrangler.local.jsonc` and deploy, then paste the keys on the setup page, `/app/setup/home`, and connect. [Guide, optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
 
-{{< head id="photos-and-texts" eyebrow="Step 9, optional" title="Photos and texts" >}}
+{{< head id="photos-and-texts" eyebrow="Step 9, optional" title="Photos, texts and portrait" >}}
 
 Turn off what you skip in Settings > Display.
 
@@ -210,6 +211,7 @@ Turn off what you skip in Settings > Display.
 - **You get display copies:** Skylight keeps resized copies (around 1200×1600), not your camera's originals. They look fine on the screen; keep the originals on your phones.
 - **Mantel never reads Skylight's photos:** each Skylight photo link is signed for one file and expires within about a week, so after the export your NAS is the only photo source. On Windows with OneDrive backing up Pictures, always pass `--out`.
 - **Texts:** Google Voice, Email Routing and a Gmail filter. [Guide, optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
+- **Portrait:** a mount that turns, and the window-rule install (`labwc-install.sh`) from [the guide's Pi step](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi), once. Then turn the screen and pick Top left or Top right in Settings > Display > "Which way the screen stands". The touch turns with it. [Runbook, turning the screen to portrait](https://github.com/dwooods/mantel/blob/main/docs/runbook.md#turning-the-screen-to-portrait).
 
 {{< head id="check-it-works" eyebrow="Step 10" title="Check it works" >}}
 

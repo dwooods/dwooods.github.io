@@ -235,6 +235,16 @@ doorbell service opens live view through the library, and ffmpeg turns the first
 shown only if it was taken at or after the ring, so an old frame never passes for the person at the door. It's kept in
 memory for 10 minutes and never saved to disk.
 
+### Turning the screen to portrait
+
+{{< status works "since 18 Dec" >}} It's a switch, not a sensor. The calendar page asks a small service on the Pi to turn the display output (`wlr-randr`). The Pi's window manager doesn't turn the touch with the screen, so the same service rewrites the touchscreen's calibration matrix on every turn, or taps would still land where landscape had them. The layout follows the screen's real shape through CSS, not the setting.
+
+{{< flow steps="person:Pick Top left or Top right in Settings|home:The calendar page asks the screen service|home:The display output turns|home:The touch calibration is rewritten to match|home:The layout follows the screen's new shape" >}}
+
+The same service resizes the recipe and app viewer's window on each turn. One limit: a recipe site laid out wider than a portrait screen shows a sideways scrollbar in the viewer.
+
+**Is there a tilt sensor?** Not yet, and adding one isn't only hardware. The picture, the touch and the layout would already follow a turn, but a sensor needs a small code change: a reader on the Pi that waits for the screen to stop moving before turning it, the calendar page following that turn (today the Settings switch would show the old value), and an "Automatic" choice so the switch and the sensor don't fight.
+
 ### Sleep and wake
 
 {{< status works >}} {{< status unproven "the browser watchdog" >}} Off means off: the monitor really goes to standby.
@@ -331,6 +341,7 @@ A build log, not a promise.
 
 {{< tiles cards >}}
 {{< tile title="Paddle and bricks" label="Planned" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
+{{< tile title="A tilt sensor" label="Planned" icon="fa-solid fa-rotate" >}}Turn the screen and Mantel turns with it, with no trip to Settings. [What it needs](#turning-the-screen-to-portrait).{{< /tile >}}
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 
@@ -340,7 +351,8 @@ A build log, not a promise.
 
 ### Recently shipped
 
-- {{< status live >}} Family countdowns: anyone adds one from their phone ("8 sleeps to Christmas"), a chip sits beside today's date on the screen, tapping it opens a ticking clock, and the big day gets a morning celebration. Not yet seen on our screen.
+- {{< status live >}} [Portrait](/mantel/features/#portrait): turn the screen on its mount and pick Top left or Top right in Settings. Every screen has a portrait layout. On our screen since 18 Dec.
+- {{< status live >}} [Family countdowns](/mantel/features/#countdowns): anyone adds one from their phone ("8 sleeps to Christmas"), a chip sits beside today's date on the screen, tapping it opens a ticking clock, and the big day gets a morning celebration. On our screen since 17 Dec.
 - {{< status live >}} Dad jokes and quotes take turns with Today in history on the screensaver's corner card, from a hand-picked list of 419 jokes.
 - {{< status live >}} [Lightkeeper](/mantel/play/#lightkeeper) and [Duck Dash](/mantel/play/#duck-dash), our first two touch games.
 - {{< status live >}} [Today in history](/mantel/features/#today-in-history) now reads Wikipedia's On This Day feed, and real days now show on our screen.
