@@ -67,7 +67,7 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 | 5.5 x 2.1 mm DC splitter, 1 female to 2 male | Feeds the screen and the converter |
 | UCTRONICS 12 V to 5 V buck converter | 5 V 5 A from its USB-A socket, through a USB-A to USB-C lead to the Pi |
 | 3D-printed cradle (PLA+) | Y-shaped VESA stand that holds the screen (in use). Optional; any VESA 75 mount works |
-| A VESA 75 mount that turns | Only if you want the screen in portrait. Optional |
+| A VESA 75 mount that turns | Only if you want the screen in portrait; our printed stand holds it in landscape. Optional |
 | 3D-printed Pi case (PLA+) | Holds the Pi and the converter; the splitter sits outside. Optional |
 | A Synology NAS (ours is a DS918+) | Photo source and backup. Optional; any Synology running DSM 7 with Synology Photos should do |
 {.wide}

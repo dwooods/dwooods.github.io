@@ -143,7 +143,7 @@ Day to day|#day-to-day
 - Change Wi-Fi from the screen
 {{< /feature >}}
 
-{{< feature id="portrait" label="Portrait" title="Standing it up tall for a narrow spot" img="/images/mantel/still-portrait-trio.jpg" alt="Mantel in portrait: the week as one tall list of seven days, this week's meals over next week's, and the weather with now over the hours, each with a tab bar along the bottom" caption="Week, Meals and Weather in portrait. From Mantel's demo mode, with a made-up family." status="works" flip="true" how="A switch in Settings, not a sensor. Mantel turns the picture and the touch to match, and the layout follows the screen's real shape." >}}
+{{< feature id="portrait" label="Portrait" title="Standing it up tall for a narrow spot" img="/images/mantel/still-portrait-week.jpg" shape="phone" alt="Mantel in portrait: the week as one tall list of seven days, with a tab bar along the bottom" caption="The week in portrait. From Mantel's demo mode, with a made-up family." status="works" flip="true" how="A switch in Settings, not a sensor. Mantel turns the picture and the touch to match, and the layout follows the screen's real shape." >}}
 - Settings > Display > "Which way the screen stands": Landscape, Top left or Top right, so the mount can turn either way
 - The side rail becomes a tab bar along the bottom, and the header takes two rows
 - Week becomes one tall list of the seven days, Meals stacks this week over next, Weather stacks now over the hours, and House puts one thermostat per row
