@@ -153,6 +153,14 @@ Each photo link is signed for one file and expires within about a week, so there
 
 I wanted a command I run myself in a terminal, not something an AI assistant can set off. A bulk download should be a step you choose, and the Skylight sign-in only ever goes to Skylight's API. Run it again and it fetches only what's new, so it works as a sync and can stay in your toolbox for as long as you keep Plus. Ours went straight into the NAS album, and every photo is showing on Mantel now. The command is on [Build your own](/mantel/setup/#photos-and-texts).
 
+### Making a countdown worth looking at
+
+*Added December 18, 2026.*
+
+Mantel now has family countdowns: anyone adds one from a phone, and the nearest one sits beside today's date. Claude's first version of the countdown screen was just numbers. No color, nothing exciting. It was so mechanical.
+
+A countdown is something people are excited to look at, so I wanted the screen to be exciting too. Before any more building, I asked Claude for design directions. It came back with three, and I picked "The path": stepping stones from the day the countdown was added. The screen went through three versions that evening. You can see where it ended up on [Features](/mantel/features/#countdowns).
+
 ## Lessons
 
 **I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests, and check everything it could measure. What it couldn't do was stand across the room and try to use it.

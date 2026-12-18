@@ -41,7 +41,21 @@ Day to day|#day-to-day
 - Add an event with repeats, and see exactly what will save before it does
 {{< /feature >}}
 
-{{< feature id="meals" label="Meals" title="Ending \"what's for dinner?\"" clip="1-week-with-dinner" status="works" flip="true" how="Meals come from Skylight, the same way as events, and every meal change gets the same preview." >}}
+{{< feature id="countdowns" label="Countdowns" title="Counting the sleeps to Christmas" clip="15a-countdown-chip-and-sheet" caption="From Mantel's demo mode, with a made-up family." status="works" flip="true" how="Countdowns are added from a phone and kept in the same small shared room in Mantel's cloud worker as polls and trivia. The screen reads them every 5 minutes and keeps counting on its own clock if the internet drops." >}}
+- Anyone in the family adds one from their phone: a name, a day up to two years ahead, one of 32 icons, and Days or Sleeps. Up to 12 at a time, and each one disappears the day after
+- The nearest one sits as a chip beside today's date. A tap opens it big: the days (or sleeps) left and a path of stepping stones from the day it was added. In December, Christmas gets an advent row of 24 doors instead
+- On the last day it counts hours and minutes ("Tomorrow is Christmas!")
+- An optional time of day, and up to three milestones ("Book the cabin"), shown as "Next stop" on the way
+- The screensaver's corner card gives countdowns a turn ("Counting down")
+- On the day, a full-screen celebration on the first wake of the morning (snow for Christmas, confetti or fireworks for others; silent, gone in 10 seconds), and today's tile takes the countdown's colour
+{{< /feature >}}
+
+{{< clips layout="pair" >}}
+{{< clip src="15c-countdown-the-day" caption="The day itself, on the first wake of the morning. From Mantel's demo mode, with a made-up family." >}}
+{{< clip src="16-phone-add-countdown" shape="phone" caption="Adding a countdown from a phone. From Mantel's demo mode, with a made-up family." >}}
+{{< /clips >}}
+
+{{< feature id="meals" label="Meals" title="Ending \"what's for dinner?\"" clip="1-week-with-dinner" status="works" how="Meals come from Skylight, the same way as events, and every meal change gets the same preview." >}}
 - Two weeks of meals, by kind
 - Dinner always shows on the calendar, every day
 - A recipe link opens the real recipe page right on the screen
@@ -49,7 +63,7 @@ Day to day|#day-to-day
 - Start a kitchen timer straight from a meal
 {{< /feature >}}
 
-{{< feature id="kitchen-timers" label="Kitchen timers" title="Juggling three pots at once" clip="4-timer-from-meal" status="works" how="Timers run on the screen itself, so they keep counting over a recipe, the slideshow or an app." >}}
+{{< feature id="kitchen-timers" label="Kitchen timers" title="Juggling three pots at once" clip="4-timer-from-meal" status="works" flip="true" how="Timers run on the screen itself, so they keep counting over a recipe, the slideshow or an app." >}}
 - Up to three at once
 - Start one from a Timer tile or from a meal
 - The card floats over everything; drag it anywhere
@@ -65,7 +79,7 @@ Day to day|#day-to-day
 {{< /feature >}}
 
 {{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" status2="the amber \"Having trouble\" warning" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
-- Calendar, Meals and House on any phone, no app store
+- Calendar, Meals, House and Countdowns on any phone, no app store
 - Add an event or a meal, with the same preview as the screen
 - Choose who can text Mantel
 - A Manage page shows whether the screen itself is healthy
@@ -127,6 +141,13 @@ Day to day|#day-to-day
 - Turn off what your household doesn't use: Meals, Weather, Photos, House or Apps
 - Set sleep hours, and when the calendar shows instead of the slideshow
 - Change Wi-Fi from the screen
+{{< /feature >}}
+
+{{< feature id="portrait" label="Portrait" title="Standing it up tall for a narrow spot" img="/images/mantel/still-portrait-week.jpg" shape="phone" alt="Mantel in portrait: the week as one tall list of seven days, with a tab bar along the bottom" caption="The week in portrait. From Mantel's demo mode, with a made-up family." status="works" flip="true" how="A switch in Settings, not a sensor. Mantel turns the picture and the touch to match, and the layout follows the screen's real shape." >}}
+- Settings > Display > "Which way the screen stands": Landscape, Top left or Top right, so the mount can turn either way
+- The side rail becomes a tab bar along the bottom, and the header takes two rows
+- Week becomes one tall list of the seven days, Meals stacks this week over next, Weather stacks now over the hours, and House puts one thermostat per row
+- Every screen has a portrait layout, and text and buttons stay the same size as in landscape
 {{< /feature >}}
 
 {{< head id="day-to-day" eyebrow="Day to day" title="A day in your kitchen" sub="What it's used for most." >}}
