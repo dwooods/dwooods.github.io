@@ -201,7 +201,7 @@ git clone https://github.com/dwooods/mantel.git
 Turn off what you skip in Settings > Display.
 
 - **Photos:** a NAS share and the hourly photo job, or no NAS with phone and USB uploads plus the cloud copy. [Guide, photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#75-photos).
-- **Moving from Skylight:** Skylight keeps only reduced copies of your photos (about 1200x1600), not the originals. Export them once with `skylight-mcp photos export` (not on npm yet as of December 18), date them with the repo's script, and add them like any other photos. They look fine on a 1080p screen but aren't an archive, so keep your originals elsewhere. Videos aren't shown. [Guide, moving from Skylight](https://github.com/dwooods/mantel/blob/main/docs/setup.md#moving-your-photos-from-skylight-optional-once).
+- **Bring your Skylight photos:** `npx -y @davidwoods/skylight-mcp@1.34.0 photos export --out` your NAS album folder copies them once; run it again later and it fetches only new ones. You get Skylight's reduced copies (about 1200x1600), not originals, so keep your phone's originals as the archive. [Guide, Skylight photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#bring-your-existing-skylight-photos-optional).
 - **Texts:** Google Voice, Email Routing and a Gmail filter. [Guide, optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
 
 {{< head id="check-it-works" eyebrow="Step 10" title="Check it works" >}}

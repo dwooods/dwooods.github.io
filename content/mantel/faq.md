@@ -56,7 +56,15 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Where do my photos go?" >}}Your photos stay on the Pi (and your NAS, if you have one). A backup copy goes to your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
 
-{{< q "Can I bring my Skylight photos?" >}}Yes, once, as a copy. Skylight keeps only reduced copies (about 1200x1600), not your originals, so that's what you get: fine on a 1080p screen, but not an archive. The `skylight-mcp photos export` command saves them to your computer (it isn't on npm yet as of December 18); then you add them to the NAS album or a USB stick like any other photos. Videos come along but aren't shown. Mantel never shows Skylight's photos live. Steps in the [setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md#moving-your-photos-from-skylight-optional-once).{{< /q >}}
+{{< q "Can I bring my Skylight photos?" >}}Yes. The `skylight-mcp photos export` command (1.34.0) downloads every photo and video in your Skylight feed into a folder; point it at your NAS album and Mantel shows them like any other photos. A few things we learned building it:
+
+- **Copies, not originals.** Skylight keeps display copies (about 1200x1600). They look fine on a 1080p screen, but keep your phone's originals as the archive.
+- **It reads the web app's feed.** The frame's own feed refuses a normal user sign-in, so the export pages through the one Skylight's web app uses: 684 items in 23 pages for us.
+- **The links aren't kept.** Each photo link is a signed link to one file that expires in about a week, so the export saves the files and never stores or shares the links. Mantel never shows Skylight's photos live.
+- **A command, not an AI tool, on purpose.** Bulk downloads should be deliberate, and the sign-in only ever goes to Skylight's API.
+- **Re-runs work as a sync.** Run it again and it fetches only what's new.
+
+Videos come along but the wall doesn't show them. Steps in the [setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md#bring-your-existing-skylight-photos-optional).{{< /q >}}
 
 {{< q "Where are passwords and keys kept?" >}}Not on the Pi. The Pi holds one revocable Cloudflare service token. Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own locked box (a Cloudflare Durable Object). Skylight is signed in once through Mantel's own setup page, so no token is ever pasted anywhere.{{< /q >}}
 
