@@ -201,7 +201,14 @@ git clone https://github.com/dwooods/mantel.git
 Turn off what you skip in Settings > Display.
 
 - **Photos:** a NAS share and the hourly photo job, or no NAS with phone and USB uploads plus the cloud copy. [Guide, photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#75-photos).
-- **Bring your Skylight photos:** `npx -y @davidwoods/skylight-mcp@1.34.0 photos export --out` your NAS album folder copies them once; run it again later and it fetches only new ones. You get Skylight's reduced copies (about 1200x1600), not originals, so keep your phone's originals as the archive. [Guide, Skylight photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#bring-your-existing-skylight-photos-optional).
+- **Bring your Skylight photos (optional):** run this once, with the Skylight sign-in from [Step 8](#sign-ins). We pointed `--out` at our NAS album. Without a NAS, point it at any folder and copy the files onto a USB stick. Run it again later and it fetches only the new ones. [Guide, Skylight photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#bring-your-existing-skylight-photos-optional).
+
+  ```bash
+  npx -y @davidwoods/skylight-mcp photos export --out /path/to/your/nas/photos
+  ```
+
+- **You get display copies:** Skylight keeps resized copies (around 1200×1600), not your camera's originals. They look fine on the screen; keep the originals on your phones.
+- **Mantel never reads Skylight's photos:** each Skylight photo link is signed for one file and expires within about a week, so after the export your NAS is the only photo source. On Windows with OneDrive backing up Pictures, always pass `--out`.
 - **Texts:** Google Voice, Email Routing and a Gmail filter. [Guide, optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
 
 {{< head id="check-it-works" eyebrow="Step 10" title="Check it works" >}}

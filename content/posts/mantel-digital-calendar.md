@@ -141,6 +141,18 @@ The stutter that kept coming back had nothing to do with the screen, the NAS or 
 This paragraph first said the last round of choppy video came from the NAS (our network storage drive), which was still busy converting a movie. That was our guess on the morning of December 12, and it was wrong: the stutter came back, and the cause was Plex's own player. The 480p setting still stands.
 {{< /admonition >}}
 
+### Getting our photos off Skylight
+
+*Added December 18, 2026.*
+
+Photos were the one thing we paid Skylight Plus for. Mantel shows our photos from the NAS, so the ones already on Skylight had to come out.
+
+The frame has its own photo feed, but it refuses a normal user sign-in. So the export reads the feed Skylight's web app uses instead, page by page. What comes back are display copies, resized to around 1200×1600, not the photos we took. They look fine on the counter, but they're no archive. If Skylight is the only place some of your photos live, that's a good reason to start keeping your own.
+
+Each photo link is signed for one file and expires within about a week, so there's nothing worth storing or sharing. The export keeps the files and lets the links go.
+
+It's a command you run in a terminal on purpose, not something an AI assistant can set off. A bulk download should be a step you choose, and the Skylight sign-in only ever goes to Skylight's API. Run it again and it fetches only what's new, so it works as a sync and can stay in your toolbox for as long as you keep Plus. The command is on [Build your own](/mantel/setup/#photos-and-texts).
+
 ## Lessons
 
 **I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests, and check everything it could measure. What it couldn't do was stand across the room and try to use it.
