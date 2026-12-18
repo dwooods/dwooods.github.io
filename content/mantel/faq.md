@@ -56,6 +56,8 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Where do my photos go?" >}}Your photos stay on the Pi (and your NAS, if you have one). A backup copy goes to your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
 
+{{< q "Can I bring my Skylight photos?" >}}Yes, once, as a copy. Skylight keeps only reduced copies (about 1200x1600), not your originals, so that's what you get: fine on a 1080p screen, but not an archive. The `skylight-mcp photos export` command saves them to your computer (it isn't on npm yet as of December 18); then you add them to the NAS album or a USB stick like any other photos. Videos come along but aren't shown. Mantel never shows Skylight's photos live. Steps in the [setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md#moving-your-photos-from-skylight-optional-once).{{< /q >}}
+
 {{< q "Where are passwords and keys kept?" >}}Not on the Pi. The Pi holds one revocable Cloudflare service token. Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own locked box (a Cloudflare Durable Object). Skylight is signed in once through Mantel's own setup page, so no token is ever pasted anywhere.{{< /q >}}
 
 {{< head id="when-things-go-wrong" eyebrow="Reliability" title="When things go wrong" >}}
