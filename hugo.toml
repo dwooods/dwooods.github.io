@@ -1,7 +1,7 @@
 baseURL = "https://thewoodshed.dev/"
 theme = "LoveIt"
 
-languageCode = "en"
+locale = "en"
 languageName = "English"
 title = "The Woodshed"
 
