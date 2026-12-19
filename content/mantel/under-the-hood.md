@@ -187,7 +187,7 @@ app.
 
 ![Smart Life: one-time Tuya cloud setup, then each tap goes through the Worker to Tuya, capped at 800 calls a day](/images/mantel/mantel-smart-life.svg)
 
-**Limits:** Mantel stops at 800 Tuya calls a day, and the screen warns two weeks before the free plan ends. The data
+**Limits:** Mantel stops at 800 Tuya calls a day. The free IoT Core plan is a trial that you extend by hand every six months, and Tuya reviews each request, so apply weeks before it ends; the screen warns two weeks ahead. The data
 centre's host is fixed in code, so a Tuya project in another region needs a code change.
 
 **Why not Home Assistant:** we don't run one, and it would be one more always-on box to keep alive. The Worker already
@@ -298,7 +298,7 @@ doorbell and the apps stop, and the viewer says "No internet". Changes are refus
 | A change may or may not have landed | "Check the calendar before trying again" | Look, then retry by hand |
 | Nest refuses a token refresh | House shows signed out | Connect Nest again on the Manage page |
 | 800 Tuya calls used today | Lights shown as busy | The cap resets at midnight UTC |
-| Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Renew the plan; the screen warns two weeks ahead |
+| Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Extend the trial on Tuya's site weeks before it ends (Tuya reviews each request); the screen warns two weeks ahead |
 | Weather service down | Last reading, hidden after 3 hours | Reads again every 15 minutes |
 | Google changes the Voice email format | Texts stop, silently | Worker log shows a reason code for each dropped text |
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |

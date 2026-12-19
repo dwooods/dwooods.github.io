@@ -42,7 +42,7 @@ Pick the features first; each one brings its own accounts. Everything plugs in, 
 | Texts to Mantel | A domain on Cloudflare (a yearly registration), Google Voice and Gmail (US only). Voice, Gmail and Email Routing are free | Optional |
 | Address search | A Google Cloud project with the Places API and billing turned on; cap its quotas first | Optional |
 | Nest thermostats | A Google Cloud project and Google Device Access (one-time $5 fee) | Optional |
-| Smart Life lights and plugs | A Tuya developer account (free trial plan, renewable) | Optional |
+| Smart Life lights and plugs | A Tuya developer account (free IoT Core trial, extended by hand every six months) | Optional |
 | Photos from a NAS | A Synology NAS | Optional |
 | Off-site photo copy | Cloudflare R2; ours runs on the free tier | Optional |
 | Doorbell popup | A Ring doorbell (no Ring subscription needed) | Optional |
@@ -100,7 +100,7 @@ A plain 5 V converter has no USB-PD, so the Pi 5 may limit USB current and warn 
 
 {{< head id="accounts" eyebrow="Step 5" title="Accounts and the gotchas" >}}
 
-The parts nobody sees. Two that are easy to miss: use a Personal-type Google client for Nest, because a Testing one signs you out every 7 days. And Tuya's free IoT Core plan starts as a trial you have to extend; Mantel warns two weeks before it ends.
+The parts nobody sees. Two that are easy to miss: use a Personal-type Google client for Nest, because a Testing one signs you out every 7 days. And Tuya's free IoT Core plan is a trial you extend by hand every six months. Tuya reviews each extension, so apply weeks before it ends; Mantel's two-week warning may not leave enough time.
 
 **Google, for the Nest thermostats.** A Device Access project (a one-time $5 registration fee, not a subscription), a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. [Why it works this way](/mantel/under-the-hood/#nest-thermostats).
 
@@ -111,6 +111,10 @@ It's the one part of Mantel that can cost money. Use its own Cloud project, rest
 {{< /admonition >}}
 
 **Tuya, for the Smart Life lights.** A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
+
+{{< admonition type="tip" title="Extend Tuya's trial early" open=true >}}
+The free IoT Core plan ends on its date unless you extend it. On platform.tuya.com go to Cloud > Cloud Services > IoT Core > My Subscriptions > Extend Trial Period, and choose 6 Months, Individual Developer and Less than 50 devices, with a short overview saying it's for personal home use. The request sits at "being reviewed" until Tuya approves it, so do it weeks before the end date, then save the new date on Manage > Home. [Full steps](https://github.com/dwooods/mantel/blob/main/docs/runbook.md#home-control-set-up-thermostats-and-lights).
+{{< /admonition >}}
 
 **Ring, for the doorbell.** A Chromium window on the Pi signed in to ring.com, with Web Push Notifications turned on (Control Center > Notification Preferences > Web Push Notifications), Ring on and Motion off for the doorbell. [Why it works this way](/mantel/under-the-hood/#the-doorbell).
 
