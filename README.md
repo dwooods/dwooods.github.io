@@ -6,7 +6,7 @@ Live at: https://thewoodshed.dev/
 
 ## Local development
 
-Requires Hugo **extended**, v0.128.0+.
+Requires Hugo **v0.172.4** and **Dart Sass 1.x** (1.108.2), the same versions as the deploy workflow. Hugo 0.170+ has no built-in Sass. Dart Sass 2 breaks some LoveIt colors, so stay on 1.x until the theme is updated.
 
 ```bash
 git clone --recurse-submodules https://github.com/dwooods/dwooods.github.io.git
