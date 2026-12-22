@@ -188,4 +188,4 @@ If something doesn't work, [open an issue](https://github.com/dwooods/glow-grid/
 
 I wanted something that could sit anywhere in the house, not just on a bench. It sits in my office, where I turn it on. I haven't drawn anything new for it lately, because I've been working on other projects.
 
-The editor is the part that moved on. It has an experimental card that sends a drawing to a 32x32 Bluetooth panel, and I've used it on one. I set out to make pixel art you can hold, and the piece I've reused so far is a web page.
+The editor is the part that moved on. It has an experimental card that drives an off-the-shelf 32x32 Bluetooth panel, and all 40 of my example sprites are now saved on mine. I set out to make pixel art you can hold, and the piece I've reused so far is a web page.
