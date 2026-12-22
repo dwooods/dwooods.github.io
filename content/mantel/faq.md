@@ -8,7 +8,9 @@ date: 2026-12-12
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-The questions people ask first. Tap one to open it.
+Mantel is something you build, not something you buy. Plan on about a day for the core, some work in a terminal, and Skylight and Cloudflare accounts. [Build your own](/mantel/setup/)
+
+Tap a question to open it.
 
 {{< head id="getting-one" eyebrow="Start here" title="Getting one" >}}
 
@@ -24,7 +26,14 @@ The questions people ask first. Tap one to open it.
 
 {{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (Access for sign-in, Workers and Durable Objects, small locked cloud stores for sign-ins). Only for the features you want: a domain on Cloudflare with Email Routing, plus Google Voice and Gmail, for texts to Mantel; Google Cloud with the Places API for address search; Cloudflare R2 for an off-site photo copy; Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts).{{< /q >}}
 
-{{< q "What does it cost to run?" >}}Mantel adds no subscription of its own (meals need Skylight Plus, which we already pay for). Running it costs close to $0 a month: every service it uses has a free tier, and Mantel caps address search at 250 a day so it stays inside Google's. Two fixed costs, each only if you want the feature: a domain name, about $10 a year, for texts to Mantel, and Google's one-time $5 Device Access fee for Nest. The off-site photo copy is free up to 10 GB (about 20,000 of Mantel's resized photos) and billed past that. The parts are a one-time cost.{{< /q >}}
+{{< q "What does it cost to run?" >}}Mantel itself has no subscription, and running it costs close to $0 a month on free tiers. What you may pay for:
+
+- **To build it:** the parts, once.
+- **For meals:** Skylight Plus. We pay for it, and a free account hasn't been tried.
+- **For texts:** your own domain, about $10 a year.
+- **For Nest:** a one-time $5 Google fee.
+- **For off-site photo copies:** free up to 10 GB, billed past that.
+{{< /q >}}
 
 {{< q "How much upkeep is there?" >}}Not much. Beyond Nest's one-time fee, we haven't had to pay for a plan yet. Address search is capped so it stays inside Google's free allowance. Tuya's IoT Core plan is free, but it's a trial: you extend it by hand every six months on Tuya's site, and Tuya reviews each request before it applies, so apply weeks before the end date rather than waiting for Mantel's two-week warning. The rest is yours: keeping the Skylight sign-in working, updating the Pi's operating system, and deploying Mantel updates when you want them.{{< /q >}}
 
@@ -46,7 +55,7 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Is the screen on all night?" >}}No. Set sleep hours in Settings > Display, under Sleep. The screen sleeps at night, and a touch wakes it for a while.{{< /q >}}
 
-{{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. The calendar works on its own; we checked it with nothing optional set up. Settings > Display turns Meals, Weather, Photos, House or Apps off (with all four of the last off, the screen is just Calendar, Meals, Settings and Sleep), and the NAS, Ring doorbell, Nest, Smart Life and music are all optional. Without a NAS, photos live on the Pi, backed up to your own Cloudflare storage.{{< /q >}}
+{{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. The calendar works on its own; we checked it with nothing optional set up. Settings > Display turns Meals, Weather, Photos, House or Apps off (with all four of the last off, the screen is just Calendar, Meals, Settings and Sleep), and the NAS, Ring doorbell, Nest, Smart Life and music are all optional. Without a NAS, photos live on the Pi, with an optional off-site copy in your own Cloudflare storage.{{< /q >}}
 
 {{< head id="family-and-privacy" eyebrow="Your household" title="Family and privacy" >}}
 
@@ -54,7 +63,7 @@ The questions people ask first. Tap one to open it.
 
 {{< q "Who can change the calendar?" >}}Anyone at the screen (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
-{{< q "Where do my photos go?" >}}Your photos stay on the Pi (and your NAS, if you have one). A backup copy goes to your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
+{{< q "Where do my photos go?" >}}Your photos stay on the Pi (and your NAS, if you have one). If you set up the optional off-site copy, uploads are also copied to your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
 
 {{< q "Can I bring my Skylight photos?" >}}Yes. The `skylight-mcp photos export` command (version 1.34.0 and later) downloads every photo and video in your Skylight feed into a folder; point it at your NAS album and Mantel shows them like any other photos. A few things we learned building it:
 
@@ -66,15 +75,20 @@ The questions people ask first. Tap one to open it.
 
 Videos come along, but Mantel doesn't show them. Steps in the [setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md#bring-your-existing-skylight-photos-optional).{{< /q >}}
 
-{{< q "Where are passwords and keys kept?" >}}Not on the Pi. The Pi holds one revocable Cloudflare service token. Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own locked box (a Cloudflare Durable Object). Skylight is signed in once through Mantel's own setup page, so no token is ever pasted anywhere.{{< /q >}}
+{{< q "Where are passwords and keys kept?" >}}Skylight, Google, Nest and Smart Life sign-ins stay in the cloud, each in its own locked box (a Cloudflare Durable Object), not on the Pi. The Pi reaches them with a Cloudflare service token you can revoke. Skylight is signed in once through Mantel's own setup page, so no token is ever pasted anywhere.{{< /q >}}
 
 {{< head id="when-things-go-wrong" eyebrow="Reliability" title="When things go wrong" >}}
 
 {{< q "Does it work offline?" >}}Photos and the last good calendar (up to six hours, marked with its time) keep showing. Changes need the internet.{{< /q >}}
 
-{{< q "What if Skylight goes down?" >}}After a minute the screen shows a banner: "Can't reach the calendar right now. Showing the calendar as it was at 3:42 PM." It keeps the last good week for up to six hours. If only Skylight fails, the banner reads "Some events could not be read just now." On the phone's Manage page the Skylight tile turns red. Photos, weather, timers, the house and the apps keep working. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back. If Skylight changes its API for good, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
+{{< q "What if Skylight goes down?" >}}After a minute the screen shows a banner: "Can't reach the calendar right now. Showing the calendar as it was at 3:42 PM." It keeps the last good week for up to six hours. The banner is the same if your internet is down, so check the phone's Manage page: if Skylight is the problem, its tile there turns red. Two cases look different:
 
-{{< q "What happens when the Wi-Fi drops?" >}}If the Pi has a second saved Wi-Fi network, the system switches to it by priority; Mantel has no setting for this. The first real switch, on 9 Dec, took about 20 seconds, and it doesn't switch back to the main network by itself. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help. {{< status unproven "the watchdog hasn't had to fire yet" >}}{{< /q >}}
+- **Only meals can't be read:** the calendar stays current, and Meals says "Meals could not be read just now."
+- **Mantel is signed out of Skylight:** the banner says so right away. Sign in again from the Manage page.
+
+Photos, weather, timers, the house and the apps keep working through a Skylight outage. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back. If Skylight changes its API for good, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
+
+{{< q "What happens when the Wi-Fi drops?" >}}If the Pi has a second saved Wi-Fi network, the system switches to it by priority; Mantel has no setting for this. The first real switch, on 9 Dec, took about 20 seconds, and it doesn't switch back to the main network by itself. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help.{{< /q >}}
 
 {{< head id="what-it-wont-do" eyebrow="Limits" title="What it won't do" >}}
 
