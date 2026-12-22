@@ -152,16 +152,33 @@ I finished 6–8, took the sixth and last playoff spot, and lost in the first ro
 
 ### How I'll pick players next year
 
-Next year I want a method I can explain, checked in the same order for every player:
+This is the method I'd hand to anyone starting a league like ours: eight teams, full PPR, two FLEX spots and 4-point passing touchdowns. It works in other leagues too, but the numbers will move.
 
-1. **News first.** Is he healthy, and did anything change this week?
-2. **Then his role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
-3. **Then the team.** Who is his quarterback, and does the offense score enough to matter?
-4. **Schedule last.** Bye weeks and matchups break ties. They don't get to overrule the first three.
+**First, know which positions are scarce.** A player is only worth what he scores above the one you could pick up for free. I had Claude score the 2022 through 2025 seasons under our rules and compare the sixth-best player at each position with a typical free pickup:
 
-Then I keep score. Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
+| Position | Extra points over a season |
+|---|---|
+| Running back | 112 |
+| Wide receiver | 90 |
+| Tight end | 30 |
+| Quarterback | 23 |
+| Defense | 14 |
+| Kicker | 12 |
 
-As for which players I'm targeting, my family reads this blog. Nice try.
+So running backs and receivers come first, and kicker and defense come last. I used rounds 12 and 13 on a kicker and a defense this year, while useful receivers were still on the board. In a bigger league, or one where you can start two quarterbacks, run the numbers again before you copy mine.
+
+**Then check every player in the same order.**
+
+1. **News.** Is he healthy, and did anything change this week?
+2. **Role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
+3. **Team.** Who is his quarterback, and does the offense score enough to matter?
+4. **Schedule.** Bye weeks and matchups only break ties. A defense that was easy to score on last year often isn't this year. [4for4 compared seasons from 2015 to 2025](https://www.4for4.com/2026/preseason/do-defenses-repeat-fantasy-football-performances) and found year-to-year correlations of 0.27 for quarterbacks, 0.22 for running backs and 0.16 for tight ends, where 1 would be a perfect repeat.
+
+**Settle the quarterback by week 4.** If mine isn't in the league's top ten by then, I'll replace him and stick with the new one. No more choosing between two every Sunday.
+
+**Then keep score.** Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
+
+I haven't tested this as a complete plan, and one bad season in one family league doesn't prove much. As for which players I'm targeting, my family reads this blog. Nice try.
 
 ## Lessons learned & what's next
 
