@@ -152,16 +152,30 @@ I finished 6–8, took the sixth and last playoff spot, and lost in the first ro
 
 ### How I'll pick players next year
 
-Next year I want a method I can explain, checked in the same order for every player:
+Next year I want a method I can explain, and it starts with which positions are scarce. A player is only worth what he scores above the one I could pick up for free. So I had Claude score the 2022 through 2025 seasons under our rules and compare the sixth-best player at each position with a typical free pickup (the 28th running back, the 30th receiver, and the tenth player everywhere else):
 
-1. **News first.** Is he healthy, and did anything change this week?
-2. **Then his role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
-3. **Then the team.** Who is his quarterback, and does the offense score enough to matter?
-4. **Schedule last.** Bye weeks and matchups break ties. They don't get to overrule the first three.
+| Position | Extra points per season, weeks 1–17 |
+|---|---|
+| Running back | 112 |
+| Wide receiver | 90 |
+| Tight end | 30 |
+| Quarterback | 23 |
+| Defense | 14 |
+| Kicker | 12 |
+
+In our eight-team league, running backs and receivers come first, quarterback can wait, and kicker and defense come last. In a bigger league, or one where you can start two quarterbacks, run the numbers again before you copy mine.
+
+Then I'll check every player in the same order:
+
+1. **News.** Is he healthy, and did anything change this week?
+2. **Role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
+3. **Team.** Who is his quarterback, and does the offense score enough to matter?
+4. **Price.** Has he fallen well past his preseason ranking? That can be a bargain or a warning, so go back to the news.
+5. **Schedule.** Bye weeks and matchups only break ties. A defense that was easy to score on last year often isn't this year. [4for4 looked at 2015 to 2025](https://www.4for4.com/2026/preseason/do-defenses-repeat-fantasy-football-performances), and even the strongest year-to-year correlation, for quarterbacks, was only 0.27, where 1 would be a perfect repeat.
 
 Then I keep score. Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
 
-As for which players I'm targeting, my family reads this blog. Nice try.
+I haven't tested this as a complete plan. As for which players I'm targeting, my family reads this blog. Nice try.
 
 ## Lessons learned & what's next
 
