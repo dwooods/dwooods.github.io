@@ -1,6 +1,7 @@
 ---
 title: "The Scan That Wouldn't Die: ClamAV on a NAS That Only Stays Awake 16 Hours a Day"
 date: 2026-09-24
+lastmod: 2026-12-22
 draft: false
 tags: ["synology", "clamav", "docker", "self-hosted", "nas", "antivirus", "dsm"]
 description: "I had never used Docker. With AI help I built a scheduled ClamAV virus scan on a Synology NAS that has to finish before its nightly shutdown, and learned Docker, ClamAV, and where the AI needed checking along the way."
@@ -9,7 +10,9 @@ featuredImage: "/images/hero-clamav-nas.jpeg"
 featuredImagePreview: "/images/hero-clamav-nas.jpeg"
 ---
 
-My Synology DS918+ shuts itself off every night at 11PM and doesn't wake back up until 7AM. That's a deliberate power-schedule setting, not a bug — there's no reason to keep a home NAS spinning while everyone's asleep. It also means every scheduled job on that box is working inside a roughly 16-hour window, and my antivirus scan spent a long time not fitting inside it.
+The first version of my virus scan ran all day, and then the NAS shut down for the night before it could finish. Nothing told me.
+
+The shutdown is deliberate. My Synology DS918+ turns itself off every night at 11PM and doesn't wake back up until 7AM, because there's no reason to keep a home NAS spinning while everyone's asleep. It also means every scheduled job on that box is working inside a roughly 16-hour window, and my antivirus scan spent a long time not fitting inside it.
 
 This is the story of getting a ClamAV scan, running in Docker, to actually complete — on schedule, unattended, inside that window — and everything that turned out to be in the way: a silent 100MB scan cap, a scan that ran for over an hour before I killed it, and a Synology folder structure that's apparently interesting enough to be almost completely undocumented anywhere public.
 
@@ -39,7 +42,7 @@ Now the part that surprised me, and the reason I'm writing any of this down: **I
 
 I used [Docker](https://www.docker.com/) for the first time on my NAS to run ClamAV and Portainer. I had always thought Docker was something engineers used to package and run code, but it turns out to be useful for something much simpler: running software your device doesn't natively support. Docker runs applications in containers, which are isolated environments with the application and everything it needs packaged together. You start with an image, a packaged blueprint for the software, and Docker uses it to create a running container. In my case the NAS's built-in antivirus had stopped updating, so instead of installing a scanner into the NAS operating system, I ran a current ClamAV in its own container, and did the same with Portainer to manage it. Data that has to survive a restart can live in a volume outside the container. (Foreshadowing: I didn't put my virus signatures in one. More on that below.) I still don't fully understand what Docker is doing under the hood, and I definitely needed Claude to walk me through the setup, but I understand the practical value: a relatively clean, isolated way to run software on my own hardware that otherwise wouldn't be available.
 
-Here's the scale of what I actually set up, so it looks less intimidating: one official image, `clamav/clamav`; my two NAS volumes mounted **read-only**, so the scanner can look at everything and change nothing; a name; and a restart policy so it comes back when the NAS boots at 7AM. No Dockerfile, no published ports. The scan itself is a single `docker exec` command that Synology's Task Scheduler runs. If you copy this, note that the mounts cover both whole volumes, so what gets scanned is decided by the paths and excludes in that command, not by the container.
+Here's the scale of what I actually set up, so it looks less intimidating: one official image, `clamav/clamav`; my two NAS volumes mounted **read-only**, so the scanner can read my files but can't change them; a name; and a restart policy so it comes back when the NAS boots at 7AM. No Dockerfile, no published ports. The scan itself is a single `docker exec` command that Synology's Task Scheduler runs. If you copy this, note that the mounts cover both whole volumes, so what gets scanned is decided by the paths and excludes in that command, not by the container.
 
 ![Synology's own Docker screen, showing the two containers I run: clamav-scanner and portainer](/images/synology-docker-containers-running.png)
 
@@ -56,7 +59,7 @@ Two limits worth knowing before you trust it. The docs themselves say ClamAV isn
 ## Architecture & tech stack
 
 - **NAS**: Synology DS918+ — Celeron J3455, no GPU, DSM 7.x. Two volumes, `/volume1` and `/volume2`.
-- **Scanner**: the official `clamav/clamav:latest` image, running as a container named `clamav-scanner`, with both volumes mounted **read-only**: it can see everything and change nothing, on purpose.
+- **Scanner**: the official `clamav/clamav:latest` image, running as a container named `clamav-scanner`, with both volumes mounted **read-only**: it can read my files but can't change them, on purpose.
 - **Management**: Portainer CE, alongside Synology's own Docker package, because the Synology Docker GUI wouldn't let me mount a top-level shared folder and my version had no Project (compose) tab. (Gemini suggested it. Yes, that's yet another container just to manage the first container.) Portainer let me type the host paths directly, create the container from a form (Containers > Add container), read its logs, and open a console inside it. That console became the backbone of the project: it's a shell *inside the container*, scoped to the read-only mounts, so Claude and I never had to share DSM credentials to test anything.
 - **Scheduling**: DSM's own Task Scheduler, running the `docker exec` command as a User-defined script every Monday and Friday at 11:00 AM Pacific — early enough in the ~16-hour window that even a slow run has room to finish before the 11PM shutdown.
 
@@ -78,9 +81,13 @@ Scanning literally everything, I assume, isn't how a virus scanner is normally u
 
 So the target changed. It wasn't "scan everything," it was "finish inside a window that ends before the NAS goes to bed and doesn't get in the household's way later in the day." That's when the 16-hour window stopped being trivia and became a design constraint: the scan has to *finish*, not just start. It's also why I turned on email notifications in Task Scheduler (how that went is below). A silent failure is the one thing a security job can't afford, and checking a container's logs by hand every week was never going to happen.
 
-### The 100MB cap nobody tells you about
+### The 100MB cap I didn't know about
 
-`clamscan`'s actual defaults — not documented anywhere obvious, only visible by dumping the running binary's real config with `clamconf` — are `MaxFileSize=100MB` and `MaxScanSize=400MB`. Any file over 100MB gets **silently marked clean**. Not flagged, not logged differently from an actually-clean file — just skipped, with the scan reporting success. On a NAS that stores home movies and full-disk backup images, that's most of the interesting content.
+`clamscan`'s defaults are `MaxFileSize=100MB` and `MaxScanSize=400MB`, and you can see your own by dumping the running binary's real config with `clamconf`. Any file over 100MB was **skipped, without telling me**. Not flagged, not logged differently from an actually-clean file, and the scan still reported success. On a NAS that stores home movies and full-disk backup images, that's most of the interesting content.
+
+{{< admonition type="warning" title="Correction, December 22, 2026" open=true >}}
+This section used to say these limits weren't documented anywhere obvious. That was wrong. Both are in the [clamscan manual](https://manpages.debian.org/unstable/clamav/clamscan.1.en.html), and `clamscan --help` says files over the size limit are "skipped and assumed clean." The manual also lists `--alert-exceeds-max`, off by default, which alerts you when a file is over a limit. I haven't tried it on my NAS.
+{{< /admonition >}}
 
 ```
 clamscan --infected --recursive \
@@ -174,7 +181,9 @@ Time: 3139.667 sec (52 m 19 s)
 End Date: 2026:09:29 22:30:52
 ```
 
-The `End Date` line is UTC because it comes from the container, which is why it doesn't match my clock. (This run took 52 minutes on 58,169 files; the earlier runs took 54 minutes on about 58,800. Same job, different days.)
+The `End Date` line is UTC because it comes from the container. 22:30 UTC is 3:30 PM Pacific, and that was a Tuesday, so this wasn't one of the regular Monday or Friday 11AM runs. (This run took 52 minutes on 58,169 files; the earlier runs took 54 minutes on about 58,800. Same job, different days.)
+
+Two alerts are still untested: what a real hit looks like in an email from the new wrapper, and whether a run killed by the shutdown emails at all. As of December 22, I haven't had either one. If you get to one before I do, I'd like to hear what you find.
 
 ### How to check on it
 
@@ -201,7 +210,9 @@ clamscan --version      # version + signature DB number and date
 ps | grep freshclam     # is the update daemon actually running?
 ```
 
-The version line came back `ClamAV 1.5.4/28137/Mon Sep 28 06:24:12 2026`: current software, and a signature database built that same morning. The daemon runs with `--checks=1`, one update check per day, which sounds too slow until you remember the 16-hour NAS. It boots at 7AM, freshclam checks a few minutes later, and the 11AM scan runs on signatures at most four hours old. The nightly shutdown accidentally lines up with the update schedule, which is the closest thing to good luck this project has had.
+The version line came back `ClamAV 1.5.4/28137/Mon Sep 28 06:24:12 2026`: current software, and a signature database built that same morning. The daemon runs with `--checks=1`, one update check per day, which sounds too slow until you remember the 16-hour NAS. It boots at 7AM, freshclam checks a few minutes later, and the 11AM scan runs about four hours after that check. The signatures can be older than four hours, because a check only picks up the newest set ClamAV has published. The nightly shutdown accidentally lines up with the update schedule, which is the closest thing to good luck this project has had.
+
+*Correction, December 22, 2026: this used to say the signatures were at most four hours old. That's roughly how long ago the last check ran, not the age of the signatures.*
 
 **The software does not update itself.** The image refreshes signatures, never the ClamAV binary. The `latest` tag isn't a subscription, it's a snapshot of whatever was current the day I pulled, and ClamAV's own docs recommend pinning a feature-release tag like `clamav/clamav:1.5` instead. Upgrading means pulling a newer image and recreating the container, and the signatures live in the container's own writable layer, not a volume (Portainer's dashboard says the same from another angle: zero volumes). So a recreate means a full signature re-download unless you add a named volume at `/var/lib/clamav`.
 
@@ -217,23 +228,20 @@ Neglect isn't free, either. ClamAV eventually blocks signature downloads for end
 
 **What a clean result does and doesn't mean.** The scan works: it runs, it finishes, and it emails me when something's wrong (tested with a fake virus, the only kind I've personally met). It is not a bodyguard. ClamAV compares files against malware it already knows about, so clean means "nothing here matched," not "nothing bad is here." It's a fire inspector who visits on Mondays and Fridays, not a smoke alarm: a file that lands Tuesday and misbehaves Wednesday gets its first look on Friday. The coverage has holes by design: anything that lands in an excluded folder by another route, like a PC saving over SMB or a download, goes unchecked, and `@docker`, where container image layers live, is out because it's impractical to scan, even though it's where the software I installed via containers actually lives. So "scan where software runs" has a hole in it, and I'd rather say so. Files over the size caps get skipped, I'd expect password-protected archives to be sealed envelopes to it (worth confirming in the [ClamAV docs](https://docs.clamav.net/)), and everything is mounted read-only, so a hit gets me a report and an email, not a cleanup. My one end-to-end test used EICAR, a harmless fake virus, so it proves the alert reaches me, not that ClamAV would catch the real thing.
 
-**How often should you run this at all?** It's an open debate, and I'm not sure I'm on the right side of it. The sources I found lean toward "you barely need antivirus on a NAS": [Marius Hosting](https://mariushosting.com/should-i-install-antivirus-package-on-my-synology-nas/) argues you don't and puts patching and careful downloading first, and [Windows Central](https://www.windowscentral.com/do-i-need-antivirus-synology-nas) calls it optional and names ransomware, not viruses, as the real threat. Neither says how often to scan. The one ClamAV schedule I found, in a [ctrl.blog guide](https://www.ctrl.blog/entry/how-to-periodic-clamav-scan.html) for a Linux machine, scans a web directory daily and the whole filesystem monthly, at quiet hours, because scanning is heavy. That's a small sample, not a survey.
+**How often should you run this at all?** The sources I found lean toward "you barely need antivirus on a NAS": [Marius Hosting](https://mariushosting.com/should-i-install-antivirus-package-on-my-synology-nas/) argues you don't and puts patching and careful downloading first, and [Windows Central](https://www.windowscentral.com/do-i-need-antivirus-synology-nas) calls it optional and names ransomware, not viruses, as the real threat. Neither says how often to scan. The one ClamAV schedule I found, in a [ctrl.blog guide](https://www.ctrl.blog/entry/how-to-periodic-clamav-scan.html) for a Linux machine, scans a web directory daily and the whole filesystem monthly.
 
-My gut agrees with the sources. I'm the only user, not much on this NAS changes, the folders that change most (movies and TV) are excluded anyway, and DSM and everything from Synology's Package Center update themselves. I went years with no working scan at all, so twice a week is already an upgrade, and a regular computer's antivirus doesn't run daily either. But I've also never had a virus take over my computer, and that's exactly how everyone sounds until they do. So: twice a week, cheap insurance I hope never to collect on. I'm concerned, but not over-concerned. The one thing that doesn't update itself is what I installed for this project (containers don't), so the tool I built to watch for trouble is now the one piece of software on the NAS I have to remember to patch, which is the kind of irony I'd love to claim I planned. Most of what goes wrong here will probably be my own doing, plus any door I've left open for someone else, and that's the one thing this scan can't see. If you run yours daily, monthly, or never, tell me why in the comments.
+My gut agrees with the sources. I'm the only user, not much on this NAS changes, and the folders that change most (movies and TV) are excluded anyway. But I've also never had a virus take over my computer, and that's exactly how everyone sounds until they do. So: twice a week, cheap insurance I hope never to collect on. If you run yours daily, monthly, or never, tell me why in the comments.
 
 **The AI lesson: let it explain and draft, and check every claim about your own system against the system.** Several of the problems in this post, including the email assumption and the hand-typed exclude list, were plausible answers nobody had checked against the real system yet, and the fix each time was looking at the real thing. The bigger takeaway is simpler. There's always another way to do something, but it isn't always the easy one. Mine took learning a little Docker, some scripting and some terminal commands. If you're not into tech, that may be more than you're willing to try. I was, and I ended up with a virus scan that works, updates itself, is free, and does what I need.
 
-**Still open, not wrapped up neatly:**
-
-- **Per-folder timing.** The scan takes 52 to 54 minutes, comfortably inside the window, but I don't know which included folder drives that. `@appstore`'s file count is my prime suspect, and "prime suspect" isn't a measurement. The plan is to time each included folder once and decide from real numbers whether `@appstore` earns its place.
-- **Failure-alert loose ends.** I still haven't seen what a real hit looks like in an email from the wrapper, or whether a shutdown-killed run emails at all. If you get to either before I do, I'd like to hear what you find.
+**Still open: per-folder timing.** The scan takes 52 to 54 minutes, comfortably inside the window, but I don't know which included folder drives that. `@appstore`'s file count is my prime suspect, and "prime suspect" isn't a measurement. The plan is to time each included folder once and decide from real numbers whether `@appstore` earns its place.
 
 ## Tell me what I got wrong
 
 This post is what I know today, plus references where I found them. Some of it is probably wrong, or already answered somewhere I didn't look. If you know better, or you've solved the same problem a cleaner way, say so in the comments. I read them, I'll reply, and I'll fix the post where you're right.
 
-The full Task Scheduler script and a Compose equivalent of my container are in the blog repo: [examples/clamav-synology](https://github.com/dwooods/dwooods.github.io/tree/main/examples/clamav-synology). The exclude list is specific to my NAS, so don't copy mine. If you're fighting the same fight: check `clamconf` for your actual running defaults before you trust the docs, and generate any exclude list with `find`, not with whatever you remember scrolling past.
+The full Task Scheduler script and a Compose equivalent of my container are in the blog repo: [examples/clamav-synology](https://github.com/dwooods/dwooods.github.io/tree/main/examples/clamav-synology). The exclude list is specific to my NAS, so don't copy mine. If you're fighting the same fight: check `clamconf` for your actual running defaults, and generate any exclude list with `find`, not with whatever you remember scrolling past.
 
 ---
 
-Every Monday and Friday at 11 in the morning, while nobody in the house knows or cares, the NAS spends under an hour checking the places where its own software runs, so the family's photos, music and movies can just sit there being played. That's not a very exciting sentence to end a blog post on. It's kind of the point — boring is what it's supposed to feel like when it's actually working.
+Every Monday and Friday at 11 in the morning, while nobody in the house knows or cares, the NAS spends under an hour checking its package folders and the other folders I picked, so the family's photos, music and movies can just sit there being played. That's not a very exciting sentence to end a blog post on. It's kind of the point — boring is what it's supposed to feel like when it's actually working.
