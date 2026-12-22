@@ -1,9 +1,10 @@
 ---
 title: "Wagging the Dog: Convincing Plex My Vacation Home Is My Actual Home"
 date: 2026-09-18
+lastmod: 2026-12-22
 draft: false
 tags: ["tailscale", "plex", "synology", "networking", "self-hosted", "vpn", "wireguard"]
-description: "Setting up Tailscale on a Synology NAS so a vacation-home TV thinks it's sitting on my home network — no port forwarding, no Remote Watch Pass, and a deep dive into why Plex quietly deleted the one setting that used to make this easy."
+description: "Setting up Tailscale on a Synology NAS so a vacation-home TV could pass for one on my home network: no port forwarding, no Remote Watch Pass, and a missing Plex setting I drew the wrong conclusion from."
 summary: "My movie library lives on a NAS at home. Plex decided watching it from vacation should cost extra. Here's how I taught my NAS to lie about its address — with a lot of help from Claude and one deeply misleading grep match."
 featuredImage: "/images/plex-marketing-stream-anywhere.png"
 featuredImagePreview: "/images/plex-marketing-stream-anywhere.png"
@@ -19,7 +20,7 @@ Here's the problem: those movies live at our permanent address. We watch them on
 
 I don't actually blame them for wanting recurring revenue. Plex runs infrastructure and payroll, and a lifetime Plex Pass isn't exactly a subscription business model. Charging a few dollars a month for remote streaming is a reasonable way to monetize it. I just happen to already own the media and the server it lives on, so I'd rather spend an evening rerouting my own network traffic than pay a subscription for a feature I already had.
 
-This is the story of how I un-decided that, mostly by asking Claude a lot of increasingly specific questions from an SSH session.
+This is the story of how I un-decided that, mostly by asking Claude a lot of increasingly specific questions from an SSH session. Where it stands: a Windows laptop and a Pixel phone both play my library over the tunnel, with no Plex Pass and no Remote Watch Pass. The TV is untested, and I haven't bought the travel router it would need.
 
 ![The full path a movie takes from my NAS to a vacation-home TV](/images/tailscale-plex-flow.svg)
 
@@ -82,11 +83,11 @@ sudo tailscale up --advertise-routes=192.168.X.X/24 --reset
 
 `tailscale up` demands you restate *every* non-default flag on every invocation or it silently clears them — the `--reset` flag isn't optional decoration, it's what makes the command actually apply the route instead of erroring. Annoying, but I'll take "errors loudly" over "silently clears your config" any day.
 
-### The setting that used to make this easy just isn't there anymore
+### The setting I was counting on wasn't there
 
-The actual plan was simple: Plex has (had) a **LAN Networks** setting where you list IP ranges that should be treated as local, regardless of where they geographically are. Add my home subnet and Tailscale's CGNAT range, and a tunneled device should look exactly as local as the living room TV.
+The actual plan was simple: Plex has a **LAN Networks** setting where you list IP ranges that should be treated as local, regardless of where they geographically are. Add my home subnet and Tailscale's CGNAT range, and a tunneled device should look exactly as local as the living room TV.
 
-It wasn't showing up in the GUI anymore, but a missing menu item doesn't prove much by itself — Plex hides plenty of settings behind an "Advanced" toggle. Going in, I'd told Claude my actual theory: Plex hadn't just buried this setting somewhere behind a toggle, they'd pulled it because it was the exact loophole letting people dodge the new Remote Watch Pass charge. That theory decided which project I was actually building. If LAN Networks still existed in Plex's data model and was only hidden from the GUI, I could probably set it directly through the API and skip Tailscale, the travel router, all of it — a five-minute `curl` command instead of a weekend project. If it had been stripped out of the backend entirely, there was no shortcut, and the network-level trick was the only path left.
+It wasn't showing up in the GUI, but a missing menu item doesn't prove much by itself — Plex hides plenty of settings behind an "Advanced" toggle. Going in, I'd told Claude my actual theory: Plex hadn't just buried this setting somewhere behind a toggle, they'd pulled it because it was the exact loophole letting people dodge the new Remote Watch Pass charge. That theory decided which project I was actually building. If LAN Networks still existed in Plex's data model and was only hidden from the GUI, I could probably set it directly through the API and skip Tailscale, the travel router, all of it — a five-minute `curl` command instead of a weekend project. If it had been stripped out of the backend entirely, there was no shortcut, and the network-level trick was the only path left.
 
 So instead of trusting the settings page, I pulled the server's actual live preferences straight from Plex's own API and grepped the raw file for anything mentioning "lan":
 
@@ -99,17 +100,13 @@ My first attempt came back with nothing, which looked like confirmation the sett
 
 Round two, with simpler search terms, went better right up until one of the promising-looking hits turned out to be the word **"blank"** — b-l-a-n-k — which, if you're doing a case-insensitive substring search for "lan," absolutely contains "lan." Claude does not typically expect to be out-detectived by the word "blank." And yet.
 
-No trace of anything resembling LAN Networks anywhere in the file, once searched correctly. Plex didn't just hide this setting. They deleted it from the backend entirely, conveniently removing the exact mechanism this project would have depended on.
+Once searched correctly, the file had no trace of anything resembling LAN Networks. I took that as proof that Plex had deleted the setting from the backend entirely. All it really showed was that my server wasn't listing it.
 
-So if that setting doesn't exist, what's actually convincing Plex a tunneled device is local? Nothing on Plex's side — it's how Tailscale hands the traffic off before Plex ever sees it. A Tailscale subnet router source-NATs (masquerades) traffic by default before forwarding it onto the real LAN, so by the time a request reaches the NAS, it arrives with a source address inside `192.168.X.X/24` — the same subnet as the living room TV. Plex never sees a Tailscale address, a CGNAT address, or anything to be suspicious of; the packet looks exactly like it came from a device plugged into the router downstairs. That's also why the Windows and Pixel tests below worked with zero Plex-side configuration — there was nothing to configure, because as far as Plex could tell, it was never talking to anything but an ordinary local IP.
+{{< admonition type="warning" title="Correction, December 22, 2026" open=true >}}
+This post originally said Plex had deleted LAN Networks. That was wrong. [Plex's support page](https://support.plex.tv/articles/200430283-network/) still documents the setting and says it needs an active Plex Pass on the server owner's account. Mine had no Plex Pass when I searched, which is the likely reason it was missing, though I haven't tested that. It wouldn't have saved me the fee either: a Plex Pass on the server owner's account [already includes remote playback](https://support.plex.tv/articles/requirements-for-remote-playback-of-personal-media/).
+{{< /admonition >}}
 
-Step by step, that's:
-
-1. **Phone or TV connects to the travel router's Wi-Fi** — a completely ordinary local network at the vacation house.
-2. **The travel router tunnels that traffic home over Tailscale** — WireGuard-encrypted, riding over ordinary HTTPS when a direct connection isn't possible.
-3. **The NAS's Tailscale subnet router source-NATs it onto the home LAN** — the request now carries an address inside `192.168.X.X/24`, same as the living room TV.
-4. **Plex Media Server only ever sees that local address** — no Tailscale IP, no CGNAT range, nothing to flag — and serves the stream as "Local."
-5. **The movie streams back down the same path**, in reverse, to whichever screen asked for it.
+So without that setting, what's actually convincing Plex a tunneled device is local? Nothing on Plex's side — it's how Tailscale hands the traffic off before Plex ever sees it. A Tailscale subnet router source-NATs (masquerades) traffic by default before forwarding it onto the real LAN, so by the time a request reaches the NAS, it arrives with a source address inside `192.168.X.X/24` — the same subnet as the living room TV. Plex never sees a Tailscale address, a CGNAT address, or anything to be suspicious of; the packet looks exactly like it came from a device plugged into the router downstairs. That's also why the Windows and Pixel tests below worked with zero Plex-side configuration — there was nothing to configure, because as far as Plex could tell, it was never talking to anything but an ordinary local IP.
 
 To be clear, I'm not the one who figured this out. It's sitting in the open on Plex's own community forums. A thread called ["Support for Tailscale"](https://forums.plex.tv/t/support-for-tailscale/936755) has a reply from a longtime, highly-trusted community member spelling out this exact mechanism: "Tailscale itself provides a means of allowing remotely connected devices to appear as though they are local (see subnet routers)... you can already allow any Tailscale client device to appear as it were on your local network without modification to Plex." That post has been up since February, with Plex Pass users openly discussing it. I just went and confirmed it on my own setup instead of taking a forum reply's word for it.
 
@@ -125,11 +122,11 @@ I didn't just take my own word for it either. I pulled up Plex's Now Playing pan
 
 The generalizable version of this, for anyone reading this who has never heard of Plex and never will: before you build a workaround around any system's rule — a paywall, a rate limiter, an app-store policy — the question that matters isn't "how do I get around this," it's "what is this thing actually checking, and how likely is that specific check to still exist in six months." Plex was checking a source IP range, which is a genuinely fragile way to define "local." I built an entire project on the bet that fragility would hold. So far it has. That is not the same thing as it being a good bet, and I wrote down four different ways Plex could patch it out from under me, mostly so future-me can feel smug about having seen it coming, right before panicking.
 
-The other lesson wasn't really about networking. It was about using AI for infrastructure work. Claude can move incredibly quickly from "here's what I'm seeing" to "here's what we should try next," which is exactly what I wanted. But speed makes bad assumptions easier to miss. The broken grep was a perfect example: the answer looked right until I checked the raw data. AI was useful for getting me to the evidence; I still had to decide whether the evidence actually supported the conclusion.
+The other lesson wasn't really about networking. It was about using AI for infrastructure work. Claude can move incredibly quickly from "here's what I'm seeing" to "here's what we should try next," which is exactly what I wanted. But speed makes bad assumptions easier to miss. The broken grep was a perfect example: the answer looked right until I checked the raw data. AI was useful for getting me to the evidence; I still had to decide whether the evidence actually supported the conclusion. I got that part wrong here: we fixed the search, and I still read "my server doesn't list it" as "Plex deleted it."
 
 The honest scorecard, tested with no Plex Pass and no Remote Watch Pass active: a Windows laptop off the home network, tunneled in through Tailscale, played media in Plex Web with zero paywall. A Pixel phone, on cellular data only, Wi-Fi fully off, played media in the actual Plex mobile app with zero paywall. Both work today. The phone test isn't just a lab condition, either — it's already my actual commute: riding public transit to work, watching something on my phone, nowhere near either network's Wi-Fi, and Plex has no idea there's anything to charge me for.
 
-What hasn't been tested is the one thing that actually matters for the trip: the smart TV itself. Plex's enforcement reportedly targeted TV platforms first, which means a browser and a phone passing is not proof a TV app will. That test needs a router I haven't bought and a trip we haven't planned, so for now the TV is untested.
+What hasn't been tested is the screen I started this for: the smart TV itself. Plex's enforcement reportedly targeted TV platforms first, which means a browser and a phone passing is not proof a TV app will. That test needs a router I haven't bought and a trip we haven't planned, so for now the TV is untested.
 
 One thing worth being straight about, now that I've actually checked: [Plex's Terms of Service](https://www.plex.tv/about/privacy-legal/plex-terms-of-service/) prohibit "obtaining Plex Pass functionality without a valid Plex Pass," and Remote Watch Pass gates exactly the functionality this project unlocks. On a literal reading, that's this. I'm not touching anyone else's content or breaking into anything — this is my own server and my own media — but "it's my own stuff" and "it's within the contract I agreed to" are two different questions, and I'd rather say that plainly than pretend I found a free loophole with no fine print attached. The actual consequence Plex spells out for a Terms violation is account suspension or termination, not a lawsuit. Whether they'd ever bother enforcing that against someone running their own homelab for personal use — versus the kinds of use cases Plex may have been trying to prevent — I don't know.
 
@@ -137,10 +134,10 @@ Also worth admitting: I have now spent, conservatively, several hours of my life
 
 ## Try this yourself
 
-No GitHub repo to link here — it's a NAS, a $30 travel router, and one very long chat, not code. If you're fighting the same fight, Tailscale's own docs for the Synology package and subnet routers are genuinely good, and the GL.iNet Opal (GL-SFT1200) is the router I'd pick for the price and its WireGuard throughput ceiling over the smaller Mango. Worth a read too: the ["Support for Tailscale"](https://forums.plex.tv/t/support-for-tailscale/936755) thread on Plex's own community forums, where this exact subnet-router trick is already laid out in the replies — I didn't invent anything here, I just went and checked that it actually works. Whether the actual TV cooperates is still unknown — right now the whole thing has been proven on a laptop and a phone, which is a very fancy way of saying "it works, probably, we'll see." If your setup breaks in a way I haven't listed, or you find a fifth way Plex could close this off, I'd like to know before their engineers tell me by breaking it.
+No GitHub repo to link here: it's a NAS and one very long chat, not code. If you're fighting the same fight, Tailscale's own docs for the [Synology package](https://tailscale.com/docs/integrations/synology) and [subnet routers](https://tailscale.com/docs/features/subnet-routers) are genuinely good, and so is the ["Support for Tailscale"](https://forums.plex.tv/t/support-for-tailscale/936755) thread on Plex's forums. For the travel router, I'd pick the GL.iNet Opal (GL-SFT1200) over the smaller Mango for its price and WireGuard throughput ceiling, but I haven't bought or tested one. If your setup breaks in a way I haven't listed, or you find a fifth way Plex could close this off, I'd like to know before their engineers tell me by breaking it.
 
 ---
 
-But the phone test is the one that actually matters: it means that six hundred miles from home, on somebody else's Wi-Fi, without paying Plex a second time for movies I already own, I can hand my kid a phone and let him finish what he started watching at home.
+But the phone already works on my commute, which means that six hundred miles from home, on somebody else's Wi-Fi, without paying Plex a second time for movies I already own, I could hand my kid a phone and let him finish what he started watching at home.
 
-That's the whole point. Everything above — the TUN mode, the vanished preference, the word "blank" pretending to be a security researcher — was just the toll booth.
+That's the whole point. Everything above — the TUN mode, the missing preference, the word "blank" pretending to be a security researcher — was just the toll booth.
