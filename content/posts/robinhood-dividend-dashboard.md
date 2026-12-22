@@ -1,6 +1,7 @@
 ---
 title: "Spec by Screenshot: Building a Dividend Dashboard on Robinhood's MCP Server"
 date: 2026-10-01
+lastmod: 2026-12-22
 draft: false
 tags: ["robinhood", "mcp", "claude", "artifacts", "dividends", "personal-finance", "dataviz"]
 description: "How I built a live income dashboard for my Robinhood account with Claude, and the product decisions along the way: copying the real app, being honest about what the data can't show, and a rule that protects Robinhood from me."
@@ -11,7 +12,7 @@ featuredImagePreview: "/images/hero-income-book.jpeg"
 
 I kept asking Claude the same questions about one Robinhood account. When does each dividend pay? What is each one paying? How much have I made this year? The answers were right, and a week later I'd ask again. None of the questions were about prices. The account is full of mortgage REITs, business development companies, a pipeline MLP and a covered-call ETF, and it exists to throw off income, not to be watched by the minute. Robinhood's app is built for watching, and most of what's been written about its MCP server is about letting AI trade for you. This post is about the other half: using it to see your account the way you actually think about it.
 
-So I built a page for those questions. I call it the Dividend Dashboard. I didn't write any of the code; Claude did. My job turned out to be something I'd do at work without thinking: product management, mostly by holding up a screenshot of Robinhood's app and saying "I like this, but it doesn't show me what I'm getting paid."
+So I built a page for those questions. I call it the Dividend Dashboard. I didn't write any of the code; Claude did. My job turned out to be something I'd do at work without thinking: product management, mostly by holding up a screenshot of Robinhood's app and saying "I like this, but it doesn't show me what I'm getting paid." One chart looked exactly like Robinhood's and meant something different: what today's holdings would have been worth, not what my account was.
 
 ## Why I built this
 
@@ -23,14 +24,14 @@ Few brokerages offer an MCP server; Fidelity, Schwab and E\*TRADE [don't as of t
 
 ## What I built
 
-The whole thing is one interactive web page that Claude built and hosts in my Claude account. Click Refresh and the page [calls Robinhood's MCP server itself](https://x.com/ClaudeDevs/status/2077489907350856038), using my own connection. I only gave the page five read-only tools, so the worst it can do is look at my money, which is also my main hobby. The server itself can place trades; this page can't. (I use the same connection with Claude to research and make trades, but that's a different post.)
+The whole thing is one interactive web page that Claude built and hosts in my Claude account. Click Refresh and the page [calls Robinhood's MCP server itself](https://x.com/ClaudeDevs/status/2077489907350856038), using my own connection. I only gave the page five read-only tools. They cover my positions and what I paid for them, the account's value and cash, live quotes, price history, and each company's fundamentals, including its dividend schedule. So the page can look at my money, which is also my main hobby, but it can't move any of it. The server itself can place trades; this page can't. (I use the same connection with Claude to research and make trades, but that's a different post.)
 
 I expected to lose a weekend to hosting, a database and somewhere safe to keep a password. I lost none. Claude built the page, published it and gave it a small database, all inside Claude.
 
 What's on it: account value, today's change, estimated income, a Positions table with a tiny chart in every row, and a dividend tracker. Click a row and that stock's chart drops open. Hover over any chart and it reads out the date and value, just like Robinhood's.
 
 {{< admonition type="info" title="Sample data, not my account" open=true >}}
-Except for the two Robinhood app screenshots in the dividend tracker section, every screenshot in this post runs on the same made-up sample portfolio, not my account. The tickers are real; the share counts, prices and dollar amounts are not.
+Except for the two Robinhood app screenshots in the dividend tracker section, every screenshot in this post runs on the same made-up sample portfolio, not my account. The tickers are real; the share counts, prices and dollar amounts are not. **[Try the sample dashboard](https://claude.ai/artifact/PBQkes53zewq1pNiPGYxZY)** to click around without connecting an account.
 {{< /admonition >}}
 
 ![The Positions table with AGNC expanded to a three-month chart, cursor reading a single day's value. Sample portfolio, not real numbers.](/images/income-view-concept-positions.jpg)
@@ -111,7 +112,7 @@ That last one taught me something about my own holdings. As far as I can tell, t
 |---|---|---|
 | **Accounts** | One at a time | Both, combined |
 | **Pay dates** | Can pay up to ~17 days early ([Early Dividends](https://finance.yahoo.com/news/robinhood-breaking-wall-street-paying-222238237.html)) | Official pay dates |
-| **"Annual income"** | Paid this year + still scheduled | Market value × yield (a run rate) |
+| **"Annual income"** | Calendar-year total: paid this year + still scheduled | Annual run rate: market value × yield |
 {{< /admonition >}}
 
 ## What I'd ask Robinhood for
@@ -175,9 +176,11 @@ I'm not a day trader, and the agents aren't in my Android app yet, so I'll likel
 
 If you use Robinhood, the thing I'd most like you to take from this is to try the MCP server: connect it to an assistant and ask it a question the app doesn't answer. Setup takes a few minutes on a computer.
 
+Know what you're granting before you connect: the assistant can read all your Robinhood accounts but can only trade in the Agentic one. That's more than my page gets, which is only the five read-only tools.
+
 1. **Add the connector.** In the Claude desktop app, go to Settings → Connectors → Add custom connector and paste `https://agent.robinhood.com/mcp/trading`. Other AI tools work too; Robinhood's [setup article](https://robinhood.com/us/en/support/articles/agentic-trading-overview/) has the steps for each.
 2. **Sign in through Robinhood.** Connecting sends you to Robinhood to log in, so the assistant never sees your password. You need an individual investing account in good standing.
-3. **Finish the Agentic account setup.** Know what you're granting: the assistant can read all your Robinhood accounts but can only trade in the Agentic one.
+3. **Finish the Agentic account setup.** This is the account any trades would land in.
 
 Then ask it something. Three questions to start with:
 
