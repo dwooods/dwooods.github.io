@@ -234,6 +234,8 @@ I ran every Pi test in this post with the CPU overclocked to 3 GHz, and the orig
 - **Speeds.** The Pi numbers below are overclocked numbers. Don't expect a stock board to beat them.
 - **Crashes.** The overclock may have caused the resets, or helped cause them. So may the heat. The data below can't separate the two.
 
+I never ran any of these tests at stock speed, so I can't tell you how much the overclock changed.
+
 I also claimed too much from one logged crash. I wrote that active cooling isn't enough on a Pi 5, that this cooler holds 7 W "indefinitely," and that the crash was "closer to deterministic" than random. What I have is a minute and a half at about 7 W, one reset at about 12 W, and one overclocked board. The text below is fixed to match.
 {{< /admonition >}}
 
