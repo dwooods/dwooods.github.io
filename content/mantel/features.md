@@ -77,7 +77,7 @@ Build your own →|/mantel/setup/
 - Tap the x to dismiss it
 {{< /feature >}}
 
-{{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" status2="the amber \"Having trouble\" warning" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
+{{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
 - Calendar, Meals, House and Countdowns on any phone, no app store
 - Add an event or a meal, with the same preview as the screen
 - Choose who can text Mantel
