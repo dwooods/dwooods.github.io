@@ -152,11 +152,9 @@ I finished 6–8, took the sixth and last playoff spot, and lost in the first ro
 
 ### How I'll pick players next year
 
-This is the method I'd hand to anyone starting a league like ours: eight teams, full PPR, two FLEX spots and 4-point passing touchdowns. It works in other leagues too, but the numbers will move.
+Next year I want a method I can explain, and it starts with which positions are scarce. A player is only worth what he scores above the one I could pick up for free. So I had Claude score the 2022 through 2025 seasons under our rules and compare the sixth-best player at each position with a typical free pickup (the 28th running back, the 30th receiver, and the tenth player everywhere else):
 
-**First, know which positions are scarce.** A player is only worth what he scores above the one you could pick up for free. I had Claude score the 2022 through 2025 seasons under our rules and compare the sixth-best player at each position with a typical free pickup:
-
-| Position | Extra points, weeks 1–17 |
+| Position | Extra points per season, weeks 1–17 |
 |---|---|
 | Running back | 112 |
 | Wide receiver | 90 |
@@ -165,21 +163,19 @@ This is the method I'd hand to anyone starting a league like ours: eight teams, 
 | Defense | 14 |
 | Kicker | 12 |
 
-So running backs and receivers come first, and kicker and defense come last. I used rounds 12 and 13 on a kicker and a defense this year, while useful receivers were still on the board. Quarterback can wait too. When Claude replayed our draft with my first quarterback taken anywhere from round 4 to round 12, the results stayed within about a point a week. In a bigger league, or one where you can start two quarterbacks, run the numbers again before you copy mine.
+In our eight-team league, running backs and receivers come first, quarterback can wait, and kicker and defense come last. In a bigger league, or one where you can start two quarterbacks, run the numbers again before you copy mine.
 
-**Then check every player in the same order.**
+Then I'll check every player in the same order:
 
 1. **News.** Is he healthy, and did anything change this week?
 2. **Role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
 3. **Team.** Who is his quarterback, and does the offense score enough to matter?
-4. **Price.** Has he fallen well past his preseason ranking? That can be a bargain or a warning, so go back to the news. In our draft, Bucky Irving slid 23 spots and scored 238 points through week 14. Brian Thomas Jr. slid 40 and scored 52.
-5. **Schedule.** Bye weeks and matchups only break ties. A defense that was easy to score on last year often isn't this year. [4for4 compared seasons from 2015 to 2025](https://www.4for4.com/2026/preseason/do-defenses-repeat-fantasy-football-performances) and found year-to-year correlations of 0.27 for quarterbacks, 0.22 for running backs and 0.16 for tight ends, where 1 would be a perfect repeat.
+4. **Price.** Has he fallen well past his preseason ranking? That can be a bargain or a warning, so go back to the news.
+5. **Schedule.** Bye weeks and matchups only break ties. A defense that was easy to score on last year often isn't this year. [4for4 looked at 2015 to 2025](https://www.4for4.com/2026/preseason/do-defenses-repeat-fantasy-football-performances), and even the strongest year-to-year correlation, for quarterbacks, was only 0.27, where 1 would be a perfect repeat.
 
-**Settle the quarterback by week 4.** If mine isn't in the league's top ten by then, I'll replace him and stick with the new one. No more choosing between two every Sunday.
+Then I keep score. Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
 
-**Then keep score.** Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
-
-I haven't tested this as a complete plan, and one bad season in one family league doesn't prove much. As for which players I'm targeting, my family reads this blog. Nice try.
+I haven't tested this as a complete plan. As for which players I'm targeting, my family reads this blog. Nice try.
 
 ## Lessons learned & what's next
 
