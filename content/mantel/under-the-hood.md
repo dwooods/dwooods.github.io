@@ -154,6 +154,21 @@ whose calendar it belongs to, and unsubscribe later. Mantel does this through th
 unsubscribe uses a one-time ticket, so a double tap can't do it twice. The feed's address is treated as a secret: the
 library hands back only its scheme and host, so Mantel never shows or stores the full link.
 
+### Countdowns
+
+{{< status works "since 17 Dec" >}} Countdowns are added from a phone and kept in the `FamilyRoom` Durable Object, beside polls and
+trivia. The screen reads them every 5 minutes and keeps counting on its own clock if the internet drops.
+
+- **Adding one:** a name, a day up to two years ahead, one of 32 icons, and Days or Sleeps. Up to 12 at a time, and each
+  one disappears the day after.
+- **Extras:** an optional time of day, and up to three milestones ("Book the cabin"), shown as "Next stop" on the way.
+- **On the calendar:** the nearest one is a chip beside today's date. A tap opens it big, with a path of stepping stones
+  from the day it was added. In December, Christmas gets an advent row of 24 doors instead.
+- **The last day:** it counts hours and minutes ("Tomorrow is Christmas!").
+- **On the screensaver:** countdowns take a turn on the corner card ("Counting down").
+- **The day itself:** a full-screen celebration on the first wake of the morning, silent and gone in 10 seconds: snow for
+  Christmas, confetti or fireworks for others. Today's tile takes the countdown's colour.
+
 ### Texts to Mantel
 
 A family member texts a Google Voice number and the words show on the screen as a sticky note. Three services none of
