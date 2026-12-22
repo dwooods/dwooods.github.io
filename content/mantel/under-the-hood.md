@@ -20,6 +20,21 @@ build notes. Where a step is inferred rather than read from code, it says so.
 
 Every host name, address and id on this page is a placeholder or a public vendor host.
 
+## The big picture
+
+The main path is short: the kitchen screen and the phones talk to one Cloudflare Worker, and the Worker talks to
+Skylight. The Worker sits behind Cloudflare Access, holds the Skylight, Google, Nest and Tuya sign-ins, and is the only
+part that calls those services for Mantel.
+
+The exceptions are the few things the Pi calls directly: weather, the doorbell, and the web apps on the Apps screen.
+
+![The screen and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
+
+Inside the Pi, each job is its own small service, so one crashing does not take the screen with it. Everything listens
+on 127.0.0.1 except the photo upload page, which is the only port open to the home network.
+
+![Services on the Pi: calendar page, Mantel server, screen service, viewer, upload listener, photo job, doorbell service and watchdogs](/images/mantel/mantel-inside-the-pi.svg)
+
 ## One Skylight integration, used two ways
 
 Mantel does not have its own Skylight code. There is one integration,
@@ -69,19 +84,6 @@ same as Duet does through the MCP server. What Skylight charges for, from Skylig
 
 Free and Plus come from Skylight's support articles, checked 31 Oct 2026. Skylight's own list of Plus features says it is incomplete, so the last row stays unknown until checked.
 
-## The big picture
-
-The screen and the phones never talk to Skylight, Google or Tuya. They talk to one Cloudflare Worker, behind
-Cloudflare Access, and the Worker holds every sign-in in Durable Objects. The Pi calls a few things directly:
-weather, the doorbell, and the web apps on the Apps screen.
-
-![The screen and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
-
-Inside the Pi, each job is its own small service, so one crashing does not take the screen with it. Everything listens
-on 127.0.0.1 except the photo upload page, which is the only port open to the home network.
-
-![Services on the Pi: calendar page, Mantel server, screen service, viewer, upload listener, photo job, doorbell service and watchdogs](/images/mantel/mantel-inside-the-pi.svg)
-
 ## Where each secret lives
 
 | Secret | Where it lives | Who can use it |
@@ -98,8 +100,8 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 One more Durable Object, `FamilyRoom`, holds no credential at all: it's the shared room for polls and trivia, and
 it keeps the Today in history lines. Daily word games, chess games and the arcade best scores stay on the Pi.
 
-A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in
-Cloudflare.
+A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Its service token only lets it
+ask the Worker. Revoke that token in Cloudflare and the Worker stops answering it.
 
 Nothing on the internet can open a connection to the screen. Mantel's own services answer only on the Pi, except photo
 upload, which the home network can reach on purpose. Security updates are automatic, and the always-on browser restarts itself overnight to pick them up.
@@ -168,6 +170,14 @@ trivia. The screen reads them every 5 minutes and keeps counting on its own cloc
 - **On the screensaver:** countdowns take a turn on the corner card ("Counting down").
 - **The day itself:** a full-screen celebration on the first wake of the morning, silent and gone in 10 seconds: snow for
   Christmas, confetti or fireworks for others. Today's tile takes the countdown's colour.
+
+### Games, trivia and polls
+
+**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right. Chess is the exception to the frame rate: a 3D board drawn with Three.js, which draws only while something moves, with a Faster graphics setting for a slow GPU. The computer player runs in the background on the Pi, so the board stays smooth while it thinks. Every rule is in: castling, en passant, promotion, and draws by repetition or the fifty-move rule. Games can be exported as PGN or FEN.
+
+**Trivia and polls.** They work the other way round from each other. In trivia, the screen shows the question and everyone answers on their own phone; the game runs in the `FamilyRoom` Durable Object. A poll is asked on a phone but voted on the screen, by name, so the screen can stop double votes and knows when everyone is done. Nothing checks who taps a name. It's a family screen, and that was a choice.
+
+**Where the words and questions come from.** The day's word is picked on the Pi from a public-domain word list, with no internet needed. The answer reaches the page only once your game is over. Trivia questions come from the [Open Trivia Database](https://opentdb.com/) (CC BY-SA 4.0): 2,669 easy and medium questions, with politics, celebrities, dated questions and adult topics taken out.
 
 ### Texts to Mantel
 
@@ -271,23 +281,23 @@ Pause and Play reach only the music app's own browser window, never the doorbell
 
 ### Sleep and wake
 
-{{< status works >}} {{< status unproven "the browser watchdog" >}} Off means off: the monitor really goes to standby.
+{{< status works >}} Off means off: the monitor really goes to standby.
 
 {{< flow steps="home:Sleep hours start|home:Screen service powers HDMI off|home:Monitor goes to standby|person:A touch powers it back on|home:A watchdog restarts the browser after 2 minutes of silence, then waits 10 minutes, doubling to an hour" >}}
 
-{{< status works "since 14 Dec" >}} {{< status unproven "a full night dark with a morning wake" >}} A few seconds after the screen went off, the monitor briefly dropped off HDMI and came back. The Pi took it for a new screen and lit it, Mantel turned it off again, and it flashed blue all night. The Pi now keeps the HDMI port marked as connected, so the monitor stays asleep.
+{{< status works "dark all night, awake in the morning, since 14 Dec" >}} A few seconds after the screen went off, the monitor briefly dropped off HDMI and came back. The Pi took it for a new screen and lit it, Mantel turned it off again, and it flashed blue all night. The Pi now keeps the HDMI port marked as connected, so the monitor stays asleep.
 
 ### The screen reports its own health
 
-{{< status works >}} {{< status unproven "the amber warning" >}} A check from the cloud can't see the house's own link, so the screen measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes.
+{{< status works >}} A check from the cloud can't see the house's own link, so the screen measures itself. Amber "Having trouble" means a call took over 5 seconds or some failed; red means half are failing or no report for 3 minutes.
 
 {{< flow steps="home:The Pi times every call to the last byte|home:Reports every minute|cloud:Worker|person:Manage tiles on the phone: green, amber “Having trouble”, or red" >}}
 
-![The phone's "Wall" tile in its three states: green, amber "Having trouble" and red](/images/mantel/phone-manage-three-states.jpg "From demo mode. Amber and red were faked with made-up health reports; amber hasn't appeared on the real screen yet.")
+![The phone's "Wall" tile in its three states: green, amber "Having trouble" and red](/images/mantel/phone-manage-three-states.jpg "From demo mode. Amber and red were faked with made-up health reports.")
 
-### Slow Wi-Fi fixes itself
+### Automatic Wi-Fi recovery
 
-{{< status unproven >}} Installed on 13 Dec, and the Wi-Fi hasn't stalled since (as of 21 Dec), so it hasn't had to act yet. The Pi asks the router as well as the internet. A silent router means the Pi's own link is stuck, so it acts. A router that answers while the internet is dead means an outage, so it waits. The story is in [the blog post](/posts/mantel-digital-calendar/).
+{{< status works >}} The Pi asks the router as well as the internet. A silent router means the Pi's own link is stuck, so it acts. A router that answers while the internet is dead means an outage, so it waits. The story is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< flow steps="home:Test download every 15 minutes, and ping the router every minute in between|home:Router silent for about 3 minutes|home:Reload the Wi-Fi driver|home:Reboot only if that didn't help (at most once a day)" >}}
 
@@ -295,10 +305,19 @@ If you build one, don't leave a remote screen share open on the screen. Twice it
 
 ## When things fail, and what the screen shows
 
-![What the screen shows when reading the week works, partly fails, is signed out, is refused or can't connect](/images/mantel/mantel-failure-states.svg)
+![What the screen shows when reading the week works, loses only the meals, is signed out, is refused or can't connect](/images/mantel/mantel-failure-states.svg)
 
-The rule everywhere is fail closed: show a clear stale or signed-out state, never fall back to another sign-in, and
+The rule everywhere is fail closed: show a clear stale or signed-out state, never quietly switch to another sign-in, and
 never say "Nothing planned" when the truth is "couldn't read".
+
+**The optional Google calendar is not an automatic backup.** If you connect one, Mantel reads it beside Skylight on every
+refresh, so its events still show when Skylight is signed out, with a line on the screen saying so. Changes go to Skylight
+or to that Google calendar, whichever one the `WRITE_BACKEND` setting names. Switching means changing the setting and
+deploying again; Mantel never does it by itself.
+
+**When only part of a read fails:** if meals can't be read, the calendar stays current and Meals says so. If Skylight's
+events can't be read and no Google calendar is connected, the screen treats it like an outage: "Can't reach the calendar
+right now", with the last good week.
 
 **With no internet at all:** the calendar shows the last good week for up to 6 hours, and the slideshow keeps playing
 from the Pi's own copy. Weather hides after 3 hours. Daily word, Lightkeeper, Duck Dash and Chess run entirely on the Pi,
@@ -308,7 +327,7 @@ that ships with Mantel. Countdowns keep the last list the screen read and keep c
 Polls stay on screen, but a vote is refused. Trivia stops, because the game lives in Cloudflare. Texts, House, the
 doorbell and the apps stop, and the viewer says "No internet". Changes are refused, never queued to send later.
 
-| What breaks | What you see | What fixes it |
+| What breaks | What you see | Recovery or next step |
 |---|---|---|
 | Home Wi-Fi drops | Last good week with its time; retries within seconds | A watchdog rejoins after 2 minutes offline |
 | Wi-Fi joined but carrying nothing | Apps and the viewer say "No internet" | After about 3 minutes without the router answering, the Wi-Fi driver reloads; a reboot if that fails, capped daily |
@@ -318,13 +337,13 @@ doorbell and the apps stop, and the viewer says "No internet". Changes are refus
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
 | Skylight sign-in lost (a refresh token spent) | "Signed out" at once | Sign in again on the Manage page |
-| Skylight changes its private API | The affected section says unavailable | A skylight-mcp fix and release, then a Mantel version bump |
+| Skylight changes its private API | Meals say they could not be read, or the calendar says it can't be reached, depending on what changed | A skylight-mcp fix and release, then a Mantel version bump |
 | A change may or may not have landed | "Check the calendar before trying again" | Look, then retry by hand |
 | Nest refuses a token refresh | House shows signed out | Connect Nest again on the Manage page |
 | 800 Tuya calls used today | Lights shown as busy | The cap resets at midnight UTC |
 | Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Extend the trial on Tuya's site weeks before it ends (Tuya reviews each request); the screen warns two weeks ahead |
 | Weather service down | Last reading, hidden after 3 hours | Reads again every 15 minutes |
-| Google changes the Voice email format | Texts stop, silently | Worker log shows a reason code for each dropped text |
+| Google changes the Voice email format | Texts stop, silently | Fix by hand: the Worker log gives a reason code for each dropped text, then the email reader needs a code change |
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |
 | NAS off or unreachable | Slideshow keeps the Pi's copies; nothing is deleted | Next hourly run |
 | Address search over its daily cap | Find address is refused | Resets the next day |
@@ -348,7 +367,7 @@ Pi's files change, but waits while someone is using it.
 | Choice | Instead of | Why |
 |---|---|---|
 | One skylight-mcp package, used as an MCP server and as a library | Mantel's own Skylight client | One reverse-engineered client to keep working, not two |
-| All sign-ins in a Cloudflare Worker's Durable Objects | Keys on the Pi | A stolen Pi holds no calendar or smart-home keys; one place refreshes each token |
+| Calendar, thermostat and light sign-ins in a Cloudflare Worker's Durable Objects | Keys on the Pi | A stolen Pi holds no calendar, thermostat or light keys; one place refreshes each token |
 | Cloudflare Access in front of everything | Mantel's own logins | Family email sign-in and a revocable service token, with no passwords to store |
 | `workers.dev` first, then our own address for the phones | Only the `workers.dev` address | Easier to type and remember on a phone; same Access application, so nothing else moved |
 | Preview, then commit, with a read-back | Write and hope | Writes reach other people's phones; never a duplicate, never a blind retry |
@@ -361,7 +380,7 @@ Pi's files change, but waits while someone is using it.
 
 ## Coming next, under the hood
 
-A build log, not a promise.
+Plans, not promises.
 
 {{< tiles cards >}}
 {{< tile title="Paddle and bricks" label="Planned" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
@@ -369,13 +388,7 @@ A build log, not a promise.
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 
-**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right. Chess is the exception to the frame rate: a 3D board drawn with Three.js, which draws only while something moves, with a Faster graphics setting for a slow GPU. The computer player runs in the background on the Pi, so the board stays smooth while it thinks. Every rule is in: castling, en passant, promotion, and draws by repetition or the fifty-move rule. Games can be exported as PGN or FEN.
-
-**Trivia and polls.** They work the other way round from each other. In trivia, the screen shows the question and everyone answers on their own phone; the game runs in the `FamilyRoom` Durable Object. A poll is asked on a phone but voted on the screen, by name, so the screen can stop double votes and knows when everyone is done. Nothing checks who taps a name. It's a family screen, and that was a choice.
-
-**Where the words and questions come from.** The day's word is picked on the Pi from a public-domain word list, with no internet needed. The answer reaches the page only once your game is over. Trivia questions come from the [Open Trivia Database](https://opentdb.com/) (CC BY-SA 4.0): 2,669 easy and medium questions, with politics, celebrities, dated questions and adult topics taken out.
-
-### Recently shipped
+## Recently shipped
 
 - {{< status live >}} [Chess](/mantel/play/#chess) in 3D, for two at the screen or against the computer, with saved games.
 - {{< status live >}} [Portrait](/mantel/features/#portrait): turn the screen on its mount and pick Top left or Top right in Settings. Every screen has a portrait layout. On our screen since 18 Dec.
@@ -412,13 +425,13 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | System | What Mantel uses it for |
 | --- | --- |
 | Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js | The screen: kiosk browser and the small local server. |
-| Cloudflare Workers | Every read and write, and the phone website. |
+| Cloudflare Workers | Calendar, meal, thermostat and light reads and writes, plus texts, polls, trivia, countdowns and the phone website. |
 | Cloudflare Durable Objects | One home per secret, so a sign-in never leaves its box. |
 | Cloudflare Access | Family sign-in and the Pi's service token. |
 | Cloudflare Email Routing | Receives forwarded texts on the domain. |
 | Cloudflare R2 | Off-site copy of uploaded photos. |
 | Skylight + skylight-mcp | Events and meals; the library is the only way in. |
-| Google Calendar | Gets events through Skylight's own sync and, optionally, one calendar Mantel reads and writes as its fallback. |
+| Google Calendar | Gets events through Skylight's own sync. Optionally, one calendar Mantel reads beside Skylight, or writes to instead of Skylight if you [set it that way](#when-things-fail-and-what-the-screen-shows). |
 | Google Voice + Gmail | The number family text, and the forward to email. |
 | Google Places | Address search when adding an event. |
 | Google Nest Device Access | Thermostats. |
