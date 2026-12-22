@@ -165,14 +165,15 @@ This is the method I'd hand to anyone starting a league like ours: eight teams, 
 | Defense | 14 |
 | Kicker | 12 |
 
-So running backs and receivers come first, and kicker and defense come last. I used rounds 12 and 13 on a kicker and a defense this year, while useful receivers were still on the board. In a bigger league, or one where you can start two quarterbacks, run the numbers again before you copy mine.
+So running backs and receivers come first, and kicker and defense come last. I used rounds 12 and 13 on a kicker and a defense this year, while useful receivers were still on the board. Quarterback can wait too. When Claude replayed our draft with my first quarterback taken anywhere from round 4 to round 12, the results stayed within about a point a week. In a bigger league, or one where you can start two quarterbacks, run the numbers again before you copy mine.
 
 **Then check every player in the same order.**
 
 1. **News.** Is he healthy, and did anything change this week?
 2. **Role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
 3. **Team.** Who is his quarterback, and does the offense score enough to matter?
-4. **Schedule.** Bye weeks and matchups only break ties. A defense that was easy to score on last year often isn't this year. [4for4 compared seasons from 2015 to 2025](https://www.4for4.com/2026/preseason/do-defenses-repeat-fantasy-football-performances) and found year-to-year correlations of 0.27 for quarterbacks, 0.22 for running backs and 0.16 for tight ends, where 1 would be a perfect repeat.
+4. **Price.** Has he fallen well past his preseason ranking? That can be a bargain or a warning, so go back to the news. In our draft, Bucky Irving slid 23 spots and scored 238 points through week 14. Brian Thomas Jr. slid 40 and scored 52.
+5. **Schedule.** Bye weeks and matchups only break ties. A defense that was easy to score on last year often isn't this year. [4for4 compared seasons from 2015 to 2025](https://www.4for4.com/2026/preseason/do-defenses-repeat-fantasy-football-performances) and found year-to-year correlations of 0.27 for quarterbacks, 0.22 for running backs and 0.16 for tight ends, where 1 would be a perfect repeat.
 
 **Settle the quarterback by week 4.** If mine isn't in the league's top ten by then, I'll replace him and stick with the new one. No more choosing between two every Sunday.
 
