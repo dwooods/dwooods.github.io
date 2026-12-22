@@ -13,7 +13,7 @@
             <li class="posts-list-item">
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
                 <a class="posts-list-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-                {{- with .RawSummary | default .Summary }}<p class="posts-list-summary">{{ . | plainify | truncate 180 }}</p>{{ end -}}
+                {{- with .RawSummary | default .Summary }}<p class="posts-list-summary">{{ . | plainify }}</p>{{ end -}}
             </li>
         {{- end -}}
         </ul>
