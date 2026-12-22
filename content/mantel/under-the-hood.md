@@ -305,7 +305,7 @@ If you build one, don't leave a remote screen share open on the screen. Twice it
 
 ## When things fail, and what the screen shows
 
-![What the screen shows when reading the week works, loses only the meals, is signed out, is refused or can't connect](/images/mantel/mantel-failure-states.svg)
+![What the screen shows when reading the week works, partly fails, is signed out, is refused or can't connect](/images/mantel/mantel-failure-states.svg)
 
 The rule everywhere is fail closed: show a clear stale or signed-out state, never quietly switch to another sign-in, and
 never say "Nothing planned" when the truth is "couldn't read".
@@ -314,10 +314,6 @@ never say "Nothing planned" when the truth is "couldn't read".
 refresh, so its events still show when Skylight is signed out, with a line on the screen saying so. Changes go to Skylight
 or to that Google calendar, whichever one the `WRITE_BACKEND` setting names. Switching means changing the setting and
 deploying again; Mantel never does it by itself.
-
-**When only part of a read fails:** if meals can't be read, the calendar stays current and Meals says so. If Skylight's
-events can't be read and no Google calendar is connected, the screen treats it like an outage: "Can't reach the calendar
-right now", with the last good week.
 
 **With no internet at all:** the calendar shows the last good week for up to 6 hours, and the slideshow keeps playing
 from the Pi's own copy. Weather hides after 3 hours. Daily word, Lightkeeper, Duck Dash and Chess run entirely on the Pi,
@@ -337,7 +333,7 @@ doorbell and the apps stop, and the viewer says "No internet". Changes are refus
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
 | Skylight sign-in lost (a refresh token spent) | "Signed out" at once | Sign in again on the Manage page |
-| Skylight changes its private API | Meals say they could not be read, or the calendar says it can't be reached, depending on what changed | A skylight-mcp fix and release, then a Mantel version bump |
+| Skylight changes its private API | The affected section says unavailable | A skylight-mcp fix and release, then a Mantel version bump |
 | A change may or may not have landed | "Check the calendar before trying again" | Look, then retry by hand |
 | Nest refuses a token refresh | House shows signed out | Connect Nest again on the Manage page |
 | 800 Tuya calls used today | Lights shown as busy | The cap resets at midnight UTC |
