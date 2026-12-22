@@ -4,8 +4,8 @@ hero: true
 wide: true
 toc: false
 heroTitle: "Family games night, any night"
-tagline: "Polls, a daily word puzzle, trivia on everyone's phone and two touch games of our own, all on the kitchen screen. Every clip here is from Mantel's demo mode, with a made-up family."
-description: "The family games on Mantel: polls, Daily word, Family trivia, Lightkeeper and Duck Dash."
+tagline: "Polls, a daily word puzzle, trivia on everyone's phone, two touch games of our own and 3D chess, all on the kitchen screen. Every clip here is from Mantel's demo mode, with a made-up family."
+description: "The family games on Mantel: polls, Daily word, Family trivia, Lightkeeper, Duck Dash and Chess."
 weight: 3
 type: mantel
 draft: false
@@ -19,6 +19,7 @@ Daily word|#daily-word
 Trivia|#family-trivia
 Lightkeeper|#lightkeeper
 Duck Dash|#duck-dash
+Chess|#chess
 {{< /chips >}}
 
 {{< feature id="family-polls" label="Family polls" title="Settling Friday's dinner" clip="10-poll-vote" status="works" how="Polls are asked from the phone and voted on the screen. One vote per name, on the honour system: it's a family screen." >}}
@@ -54,5 +55,16 @@ Duck Dash|#duck-dash
 - Each level is faster, with shorter logs and more traffic
 - A best score for each person; Guest can play, but its scores aren't kept
 {{< /feature >}}
+
+{{< feature id="chess" label="Chess" title="Taking on the computer after dinner" clip="17-chess" caption="From Mantel's demo mode, with a made-up family." status="works" flip="true" how="A 3D board drawn in the browser, and the Stockfish chess engine running on the Pi itself. Every move is saved on the Pi as it's played, so a game waits for you to come back." >}}
+- Two people at the screen, or one against the computer on Easy, Medium or Hard
+- Players are the family, plus guests you add by name
+- Tap a piece to see where it can go, then tap a square, or just drag it
+- Undo and redo, step back through the moves, flip the board or look down from above
+- Save and name games, continue them later, and export them as PGN or FEN
+- Every rule is in: castling, en passant, promotion, and draws by repetition or the fifty-move rule
+{{< /feature >}}
+
+<p class="mantel-credits">Chess uses <a href="https://threejs.org/">Three.js</a> (MIT) for the board, <a href="https://github.com/jhlywa/chess.js">chess.js</a> (BSD-2-Clause) for the rules and <a href="https://stockfishchess.org/">Stockfish</a> 19 (GPL-3.0), shipped unmodified as its own program.</p>
 
 {{< cta title="Want one in your kitchen?" sub="Everything is open source. Start with the parts and the accounts it takes." primary="Build your own" primaryHref="/mantel/setup/" secondary="Read the story" secondaryHref="/posts/mantel-digital-calendar/" >}}

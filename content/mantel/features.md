@@ -82,6 +82,7 @@ Day to day|#day-to-day
 - Calendar, Meals, House and Countdowns on any phone, no app store
 - Add an event or a meal, with the same preview as the screen
 - Choose who can text Mantel
+- Turn the screen's volume up or down from the House page; it changes within about 15 seconds
 - A Manage page shows whether the screen itself is healthy
 {{< /feature >}}
 
@@ -106,8 +107,13 @@ Day to day|#day-to-day
 {{< feature id="apps-and-music" flip="true" label="Apps and music" title="Turning up the kitchen" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the screen; video closes when you leave it." >}}
 - Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles
 - Music keeps playing behind the calendar and the slideshow
+- Turn it up or down with − and + in the music player's bar, from 10% to 100%
+- Back on the calendar, the side rail reads Playing: tap it for the volume, Pause or Play, and the way back to the app
+- The volume sets all of the screen's sound, timers and the doorbell included, and never goes to zero, so the doorbell can't be muted by accident
 - Plex plays at 480p
 {{< /feature >}}
+
+{{< clip src="18-volume" shape="solo" caption="Turning the music down from the player's bar, then from the Playing sheet. From Mantel's demo mode, with a made-up family." >}}
 
 {{< feature id="holiday-themes" label="Holiday themes" title="Decorating for every holiday" clip="9a-holiday-christmas" status="works" how="Themes follow the date, so Mantel changes on its own." >}}
 - Scenes, a tint and a drawn border for eight holidays: New Year's Day, Valentine's Day, St. Patrick's Day, Easter, July 4th, Halloween, Thanksgiving and Christmas
@@ -120,6 +126,7 @@ Day to day|#day-to-day
 - Daily word, one five-letter puzzle a day for each person
 - Family trivia, answered on everyone's phone
 - Lightkeeper and Duck Dash, touch games of our own
+- Chess in 3D, against each other or the computer
 {{< /feature >}}
 
 

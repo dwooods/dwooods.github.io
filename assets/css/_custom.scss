@@ -117,6 +117,12 @@
   .mantel-clip video { aspect-ratio: 16 / 9; height: auto; object-fit: contain; }
 }
 
+// One screen clip on its own: as wide as 420px of 16:9 video, so no black bars.
+.mantel-clip.mantel-clip-solo { max-width: 747px; margin: 1.5rem auto 2.5rem !important; }
+
+// Small credits line under a feature (chess libraries and their licences).
+.mantel-credits { font-size: .85rem; opacity: .75; text-align: center; }
+
 // Tile and card grids.
 .mantel-tiles {
   display: grid;
