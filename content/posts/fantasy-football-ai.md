@@ -20,13 +20,7 @@ The actual appeal was never the competition — it's the trash talk and the excu
 
 So instead of learning to actually manage a fantasy team properly, I decided to get better at building AI tools and see if one could manage it for me.
 
-Jury's still out on whether that actually worked.
-
-{{< admonition type="note" title="Update, December 22" open=true >}}
-The jury is back. I finished 6–8, got the last playoff spot, and lost in the first round. [What went wrong is below](#the-final-score).
-{{< /admonition >}}
-
-After week 3, I was 1–2 and sitting fifth in an eight-team league.
+I finished 6–8 and lost in the first playoff round. [What the numbers say is below](#lessons-learned-the-final-score).
 
 But I did end up with a pretty fun experiment: I connected our family Sleeper league to Claude, gave Claude a persistent memory of our league, and built an MCP server so it could pull real FantasyPros rankings, projections, player news, and injury information. The goal wasn't to build some superhuman fantasy football optimizer. It was much simpler: **could I use AI to make managing our league easier — and maybe have a little more fun doing it?** It turns out the answer is yes.
 
@@ -130,7 +124,7 @@ The only question left was whether any of this actually made managing my team ea
 
 My starting tight end, Harold Fannin, had zero insurance behind him — a real problem in our league because we have two FLEX spots, which makes roster depth more important. The Project notes already had a picture of the other seven rosters: my nephew was sitting on two good tight ends, and I had surplus WR depth. So we traded Jaylen Waddle for Kyle Pitts. Both teams needed exactly what the other team had.
 
-Was this some revolutionary AI-generated trade? No. It was a trade I probably could have figured out myself. The difference was that Claude had the whole league in its head at the same time — I didn't have to remember who was deep at tight end, who needed a receiver, and what I'd already traded away. That's where the AI started feeling less like a chatbot and more like a co-manager. I started Pitts once and he scored 1.5 points. I dropped him, picked him up again in December, never started him, and dropped him again. My nephew never started Waddle either, and traded him away within a few weeks. A trade making sense on paper and a trade working out are two different things.
+Was this some revolutionary AI-generated trade? No. It was a trade I probably could have figured out myself. The difference was that Claude had the whole league in its head at the same time — I didn't have to remember who was deep at tight end, who needed a receiver, and what I'd already traded away. That's where the AI started feeling less like a chatbot and more like a co-manager. I started Pitts once and he scored 1.5 points. I dropped him, picked him up again in December, never started him, and dropped him again. A trade making sense on paper and a trade working out are two different things.
 
 ### Catching an injury before it cost me a roster spot
 
@@ -140,30 +134,30 @@ FantasyPros' injury news flagged my WR5, De'Zhaun Stribling, as out for at least
 
 I still had to make the add and drop myself in the Sleeper app. Claude didn't click the button. But the part that used to mean opening three tabs, scrolling through waiver articles, checking injury news, and trying to figure out who was actually relevant took one message. The pickup itself was less impressive: Robinson never made my starting lineup, and I dropped him a week later.
 
-## The final score
+## Lessons learned: the final score
 
-I finished 6–8, took the sixth and last playoff spot, and lost in the first round, 147.98 to 162.44. When I updated this post, I had Claude pull every matchup from Sleeper and check where the season went. Some of what came back wasn't flattering to either of us.
+I finished 6–8, took the sixth and last playoff spot, and lost in the first round, 147.98 to 162.44. When I updated this post, I had Claude pull every matchup from Sleeper and check where the season went.
 
 **It wasn't bad luck.** More points were scored against me than anyone else in the league, and our notes had been calling the record unlucky. Then we compared my score every week against all seven other teams. That worked out to about 6.6 wins. I got 6.
 
-**It mostly wasn't the weekly lineup, either.** Most of our weekly routine was about who to start. Over the 14 regular-season weeks, simply starting whoever had the highest Sleeper projection would have scored 16 more points in total and won zero extra games. A perfect lineup every week, chosen with hindsight, would have won me two.
+**Quarterback calls were a coin flip.** My quarterbacks averaged 15.8 points a week, the lowest in the league. In the nine weeks when both Jayden Daniels and Patrick Mahomes played, I started the right one five times. Starting Mahomes every time would have scored about 28 more points. In week 8 I left Mahomes on the bench, where he outscored Daniels by 10.5. I lost by 3.5.
 
-**It was the quarterback, and too much cleverness about the quarterback.** My quarterbacks averaged 15.8 points a week, the lowest in the league. In the nine weeks when both Jayden Daniels and Patrick Mahomes played, I started the right one five times, which is a coin flip with extra research. In week 8 I left Mahomes on the bench, where he outscored Daniels by 10.5. I lost by 3.5.
+**The matchup-and-Vegas checklist failed its first test.** In week 6 we added a checklist to the notes: before any lineup swap, look at the matchup and the betting lines, not just the rankings. The call it was written for was Mahomes over Daniels. Daniels outscored him by 9.5. I won that week anyway, which is a great way to learn nothing.
 
-**The fix for that made things worse at first.** In week 6 we added a checklist to the notes: before any lineup swap, look at the matchup and the betting lines, not just the rankings. The call it was written for was Mahomes over Daniels. Daniels outscored him by 9.5. I won that week anyway, which is a great way to learn nothing.
+**A confident number is still a guess.** In week 7 the projection gave me an 83% chance to win, and I lost by 33.
 
-**A confident number is still a guess.** In week 7 the projection gave me an 83% chance to win, and I lost by 33. Over the regular season my team had the highest projected score in the league and the biggest gap between what was projected and what happened.
+**"Verified" notes were still wrong.** They said our waivers used bidding, and our league actually uses a priority order.
 
-**Some of the advice was just bad.** In October, Claude recommended dropping Rome Odunze for Denzel Boston, and I did it. Odunze scored 130 points from that week on. Boston scored 34 before I dropped him too. The notes were wrong in places as well. They said our waivers used bidding, and our league actually uses a priority order. I had to correct that one.
+**More moves didn't help.** I made about 35 transactions. The first-place team made 14.
 
 ### How I'll pick players next year
 
 Next year I want a method I can explain, checked in the same order for every player:
 
-1. **News first.** Is he healthy, and did anything change this week? In week 2 I started Puka Nacua when he was projected for zero. He delivered exactly that.
+1. **News first.** Is he healthy, and did anything change this week?
 2. **Then his role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
 3. **Then the team.** Who is his quarterback, and does the offense score enough to matter?
-4. **Schedule last.** Bye weeks and matchups break ties. They don't get to overrule the first three, which is roughly the mistake I made at quarterback.
+4. **Schedule last.** Bye weeks and matchups break ties. They don't get to overrule the first three.
 
 Then I keep score. Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
 
@@ -189,7 +183,7 @@ I still get blamed when the lineup sucks.
 
 But I don't have to spend as much time collecting all the information required to make those decisions. That's a pretty good deal.
 
-What's next? I wanted the injury and lineup check-ins to be a standing weekly routine before the fantasy playoffs. The playoffs got here first, so that's at the top of the list for next season. I'd also like trade-opportunity scanning to happen automatically instead of waiting for me to ask, "Hey Claude, should I trade somebody?" And the Sleeper side is still read-only from Claude's end, so every actual roster move is still a manual click. Honestly, I'm okay with that. I probably shouldn't give the AI the ability to make roster moves anyway; that's the one decision I actually want to stay mine.
+What's next? Not the weekly injury and lineup check. I had one running during the season and stopped it, because the Sleeper app was already sending me notices and that was good enough. I'd still like trade-opportunity scanning to happen automatically instead of waiting for me to ask, "Hey Claude, should I trade somebody?" And the Sleeper side is still read-only from Claude's end, so every actual roster move is still a manual click. Honestly, I'm okay with that. I probably shouldn't give the AI the ability to make roster moves anyway; that's the one decision I actually want to stay mine.
 
 ## Want to try it?
 
@@ -230,4 +224,4 @@ npx wrangler login
 
 If you're in a family league fighting the same "generic rankings don't fit our scoring" problem, or you hit a wall with Sleeper's API, [open an issue on the repo](https://github.com/dwooods/fantasypros-mcp/issues) — I'd genuinely like to compare notes.
 
-On the first Sunday night of the season, the scheduled check I'd set up looked at one of my players before kickoff and came back: active. There was nothing left for me to do. The lineup was set, the group chat was still talking trash, my son was in it, and I didn't have to remember a thing. I even won that week. It happened five more times.
+One Sunday night, the scheduled check I'd set up looked at one of my players before kickoff and came back: active. There was nothing left for me to do. The lineup was set, the group chat was still talking trash, my son was in it, and I didn't have to remember a thing. None of that got me past the first round of the playoffs. But I didn't join for the competition. I joined for the trash talk and an excuse to stay connected with my son, and I got both.
