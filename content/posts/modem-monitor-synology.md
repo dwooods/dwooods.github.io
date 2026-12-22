@@ -1,6 +1,7 @@
 ---
 title: "I Built a Smoke Alarm for My Internet (and Then Muted It)"
 date: 2026-11-04
+lastmod: 2026-12-22
 draft: false
 tags: ["docker", "synology", "portainer", "networking", "cable-modem", "monitoring", "python", "self-hosted"]
 description: "A Python container on my Synology NAS that logs my cable modem's signal, built after three modems, three tech visits and a year of drops."
@@ -55,37 +56,11 @@ It runs in a `python:3.12-slim` container on my DS918+, deployed as a stack in [
 
 ### Tools & AI assist
 
-Claude wrote the original monitor in an earlier chat and tested it against a simulated modem, which is how it shipped a bug that only appears when a real Gmail login fails: the phone push repeated every minute. In this chat Claude reproduced it (five failed email sends, five pushes) and fixed it with a three-line flag. It also walked me through deployment, read the modem's pages, wrote the patches and ran the CSV analysis that found the bug in the third challenge below.
+Claude wrote the original monitor in an earlier chat and tested it against a simulated modem, which is how it shipped a bug that only appears when a real Gmail login fails: the phone push repeated every minute. In this chat Claude reproduced it (five failed email sends, five pushes) and fixed it with a three-line flag. It also walked me through deployment, read the modem's pages, wrote the patches and ran the CSV analysis that found the bug in the first challenge below.
 
 The misses: it assumed my NAS ran Container Manager, guessed wrong about why Google blocked my app password, set up a 24/7 heartbeat without noticing the NAS sleeps at night, and told me a CSV contained data it didn't. No other AI tools. It was Claude from start to finish.
 
 ## Key challenges
-
-### Claude assumed the wrong NAS, and Google said no
-
-The original README walked through Container Manager, Synology's newer container app. My NAS runs the older Docker package with Portainer. Different tools, different steps, so Claude redid the deployment as a Portainer stack.
-
-Then, alerts. I wanted to reuse my NAS's own email notifications so the monitor wouldn't need another credential. It can't: the NAS signs in to Google through OAuth, and the container can't reuse that login. So the monitor needed a Gmail app password, and Google's page for those said "setting not available." Claude guessed Advanced Protection and sent me to a URL that returned a 404. The real cause was on my screen the whole time. 2-Step Verification was off, and the page said "Turn on." I turned it on, made the password, and the first alert landed a few minutes later. That first alert was about an event from before the monitor existed: the modem keeps its own log, and the monitor reads it on startup. A later restart didn't repeat it, so the monitor remembers what it has already seen.
-
-The alarm earned its keep fast. Around 5:30 PM, less than an hour after I deployed it, the modem logged "RCS Partial Service," which I read as it losing some of its channels, and the error count jumped by 63,704 between two polls. My phone buzzed. It was the first time the monitor told me something I couldn't have known.
-
-### The heartbeat that would have paged me every night
-
-The monitor has a blind spot: when the internet is down, it can't tell me, because ntfy and Gmail are on the far side of the outage. So I added a dead-man's switch. Every loop the script pings a URL at healthchecks.io, but only while the internet is up. If the pings stop, that service, which lives outside my network, emails me and pushes a notification. It's the one alert that still works when my connection is the thing that died, and as a side effect it also catches the monitor itself dying.
-
-Claude set it up to run around the clock. My NAS powers off at 11 PM and back on at 7 AM, so left alone it would have declared the monitor dead every night. Claude caught that late, as a reminder tacked onto the end of an answer ("don't forget the healthchecks cron change before 23:00 tonight"), and I asked why it hadn't said so earlier. Fair question. The fix was a schedule instead of a fixed interval:
-
-```
-Schedule:   */2 7-22 * * *    (every second minute, 07:00 through 22:59)
-Time zone:  America/Los_Angeles
-Grace:      10 minutes
-```
-
-The time zone matters, because without it the service reads the schedule in UTC and the quiet hours land mid-afternoon. The grace window gives the NAS time to boot at 7 before anyone panics. That's the everyday setup. For the nights of October 29 and 30 I turned the NAS shutdown off so the monitor could watch overnight, and both nights were quiet: about 86 polls each, no events, no new uncorrectable errors, all 32 downstream channels locked.
-
-I tested it the only way that counts, by stopping the container on purpose. The email arrived. The phone push needed its own integration and a test message ("TEST is DOWN") before it showed up, and I never saw the matching "UP" on the phone. An alarm you've never set off is a hope.
-
-That's the design. Here's where it caught me instead. That same evening, healthchecks emailed that the monitor was back up after 1 hour and 11 minutes of downtime. The file running on my NAS wasn't the one I thought. A different version, with a feature I didn't have and without the heartbeat, had replaced mine, so the pings had stopped. Most likely I'd uploaded an old copy over the new one, which is easy to do when a file has been through this many chats and downloads. Claude merged the two into one file and tested it, and I uploaded it. A dead-man's switch catches your mistakes too, and mine caught one on day one.
 
 ### Four days of blank columns
 
@@ -127,9 +102,35 @@ What the fix did and didn't recover:
 
 The monitor's only outages are on the morning of October 29: 35 minutes from 8:38 AM and 15 minutes from 9:19 AM. Those were the Thursday tech visit, with the outside drop replaced in the first window and the inside components in the second. The modem never rebooted.
 
+### Claude assumed the wrong NAS, and Google said no
+
+The original README walked through Container Manager, Synology's newer container app. My NAS runs the older Docker package with Portainer. Different tools, different steps, so Claude redid the deployment as a Portainer stack.
+
+Then, alerts. I wanted to reuse my NAS's own email notifications so the monitor wouldn't need another credential. It can't: the NAS signs in to Google through OAuth, and the container can't reuse that login. So the monitor needed a Gmail app password, and Google's page for those said "setting not available." Claude guessed Advanced Protection and sent me to a URL that returned a 404. The real cause was on my screen the whole time. 2-Step Verification was off, and the page said "Turn on." I turned it on, made the password, and the first alert landed a few minutes later. That first alert was about an event from before the monitor existed: the modem keeps its own log, and the monitor reads it on startup. A later restart didn't repeat it, so the monitor remembers what it has already seen.
+
+The alarm earned its keep fast. Around 5:30 PM, less than an hour after I deployed it, the modem logged "RCS Partial Service," which I read as it losing some of its channels, and the error count jumped by 63,704 between two polls. My phone buzzed. It was the first time the monitor told me something I couldn't have known.
+
+### The heartbeat that would have paged me every night
+
+The monitor has a blind spot: when the internet is down, it can't tell me, because ntfy and Gmail are on the far side of the outage. So I added a dead-man's switch. Every loop the script pings a URL at healthchecks.io, but only while the internet is up. If the pings stop, that service, which lives outside my network, emails me and pushes a notification. It's the one alert that still works when my connection is the thing that died, and as a side effect it also catches the monitor itself dying.
+
+Claude set it up to run around the clock. My NAS powers off at 11 PM and back on at 7 AM, so left alone it would have declared the monitor dead every night. Claude caught that late, as a reminder tacked onto the end of an answer ("don't forget the healthchecks cron change before 23:00 tonight"), and I asked why it hadn't said so earlier. Fair question. The fix was a schedule instead of a fixed interval:
+
+```
+Schedule:   */2 7-22 * * *    (every second minute, 07:00 through 22:59)
+Time zone:  America/Los_Angeles
+Grace:      10 minutes
+```
+
+The time zone matters, because without it the service reads the schedule in UTC and the quiet hours land mid-afternoon. The grace window gives the NAS time to boot at 7 before anyone panics. That's the everyday setup. For the nights of October 29 and 30 I turned the NAS shutdown off so the monitor could watch overnight, and both nights were quiet: about 86 polls each, no events, no new uncorrectable errors, all 32 downstream channels locked.
+
+I tested it the only way that counts, by stopping the container on purpose. The email arrived. The phone push needed its own integration and a test message ("TEST is DOWN") before it showed up, and I never saw the matching "UP" on the phone. An alarm you've never set off is a hope.
+
+That's the design. Here's where it caught me instead. That same evening, healthchecks emailed that the monitor was back up after 1 hour and 11 minutes of downtime. The file running on my NAS wasn't the one I thought. A different version, with a feature I didn't have and without the heartbeat, had replaced mine, so the pings had stopped. Most likely I'd uploaded an old copy over the new one, which is easy to do when a file has been through this many chats and downloads. Claude merged the two into one file and tested it, and I uploaded it. A dead-man's switch catches your mistakes too, and mine caught one on day one.
+
 ## Lessons learned & what's next
 
-Here is what the monitor recorded from the first poll on Wednesday, October 28 to the afternoon of Tuesday, November 3, counted from the raw polls file. These are the modem's own counts of line trouble, not a count of dropped connections.
+The monitor has logged no outages or modem restarts since October 29, but the modem's errors came back in November. Here is what the monitor recorded from the first poll on Wednesday, October 28 to the afternoon of Tuesday, November 3, counted from the raw polls file. These are the modem's own counts of line trouble, not a count of dropped connections.
 
 | Period | Polls | New uncorrectable errors | Signal-loss events |
 |---|---|---|---|
@@ -139,6 +140,8 @@ Here is what the monitor recorded from the first poll on Wednesday, October 28 t
 | Nov 1, 7:30 AM to Nov 3, 3:20 PM | 430 | 14,246 | 6 |
 | Whole week (the dashboard's total) | 1,195 | 88,228 | 21 |
 
+Two of the poll counts are off by one, and I don't know why: the four periods add up to 1,194, not the dashboard's 1,195, and the first three add up to 764, not the 763 I gave earlier. The errors and events add up.
+
 What happened when:
 
 - **Oct 29 morning:** the events stop after 10:36, which fits the tech finishing somewhere between 10 and 11, as best I remember. One last burst of 1,680 errors came at 11:53.
@@ -146,13 +149,13 @@ What happened when:
 - **Nov 1, 1:50 to 5:25 PM:** four signal-loss events, including an "RCS Partial Service" and a "T3 time-out," and one check at 1:51 PM that added about 5,400 errors.
 - **Nov 3:** a partial-service warning at 9:29 AM and a T3 time-out at 11:58 AM.
 
-That is far below the first evening, and it is not nothing: about 82 percent of the week's errors landed in the first six hours, and the monitor has logged no outages or modem restarts since October 29. Every one of the November events came after I muted the alerts that morning.
+That is not nothing, but it is far below the first evening: about 82 percent of the week's errors landed in the first six hours. Every one of the November events came after I muted the alerts that morning.
 
 The whole record is the timeline I wanted to hand a tech, with limits. My "before" is six hours and a morning, and I changed at least five things in a week (the connectors, the cables, a splitter, the power block in my wiring box and the modem), so I can't tell you which one mattered. And four quiet days couldn't promise a fifth, and didn't deliver one. Whether the timeline helps is still open: when I texted the last tech about the November 1 errors, he said it happens, and that he was looking for an outage longer than five minutes, which the monitor hasn't logged since October 29.
 
 The lesson I'd hand to anyone with a different project: zero is not the same as quiet. A sensor that fails silently looks exactly like a calm system, so before you trust a clean chart, find one row where the thing you care about has an actual number in it. One look at the CSV on day one would have saved four days. The better version is a monitor that shouts about its own blind spots; an alert for "this column has been empty for an hour" would take a few lines, and I haven't written it yet. The other lesson is about timing: get the logging running before the people with the wrenches arrive.
 
-A few days in, I turned the alerts off and went back to reading the dashboard. Nothing was reaching me, or anyone else in the house. The modem still logs the occasional complaint, counted in the table above, but the monitor hasn't logged a dropped connection since the morning of October 29. This is a home connection, not a server room, and a phone that buzzes about errors the internet absorbed on its own is a smoke alarm going off when I make toast. The monitor keeps recording, and the per-channel file trims itself at 60 days. What I still don't have is the thing I wanted at the start: as far as I can tell, no one will tell me when the line goes bad.
+A few days in, I turned off every alert (the phone pushes, the emails and the healthchecks.io heartbeat) and went back to reading the dashboard. Nothing was reaching me, or anyone else in the house. The modem still logs the occasional complaint, counted in the table above, but the monitor hasn't logged a dropped connection since the morning of October 29. This is a home connection, not a server room, and a phone that buzzes about errors the internet absorbed on its own is a smoke alarm going off when I make toast. The monitor keeps recording, and the per-channel file trims itself at 60 days. What I still don't have is the thing I wanted at the start: as far as I can tell, no one will tell me when the line goes bad.
 
 ## Try this yourself
 
