@@ -156,7 +156,18 @@ I finished 6–8, took the sixth and last playoff spot, and lost in the first ro
 
 **Some of the advice was just bad.** In October, Claude recommended dropping Rome Odunze for Denzel Boston, and I did it. Odunze scored 130 points from that week on. Boston scored 34 before I dropped him too. The notes were wrong in places as well. They said our waivers used bidding, and our league actually uses a priority order. I had to correct that one.
 
-So next year's rules are simpler. Check the news, the team and the schedule before picking a player. Settle on one quarterback early instead of re-deciding every week. Write down every recommendation and what happened, so that next December I'm grading the advice instead of remembering it.
+### How I'll pick players next year
+
+Next year I want a method I can explain, checked in the same order for every player:
+
+1. **News first.** Is he healthy, and did anything change this week? In week 2 I started Puka Nacua when he was projected for zero. He delivered exactly that.
+2. **Then his role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
+3. **Then the team.** Who is his quarterback, and does the offense score enough to matter?
+4. **Schedule last.** Bye weeks and matchups break ties. They don't get to overrule the first three, which is roughly the mistake I made at quarterback.
+
+Then I keep score. Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
+
+As for which players I'm targeting, my family reads this blog. Nice try.
 
 ## Lessons learned & what's next
 
