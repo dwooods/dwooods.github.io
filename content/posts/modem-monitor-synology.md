@@ -11,7 +11,7 @@ images: ["/images/modem-monitor-dashboard.jpeg"]
 ---
 
 {{< admonition type="note" title="Update, December 22" open=true >}}
-The monitor is off. At the end of November I switched to a different internet connection, and I'm not running it on the new one. Everything below is about the old line, as I wrote it in November.
+The monitor is off. At the end of November I switched to a different internet connection, and I'm not running it on the new one. Everything below is about the old line, as I wrote it in November. I'd still have built it.
 {{< /admonition >}}
 
 The modem's own log says my internet went down at 6:54 PM on Sunday, October 25, and again at 6:54 PM on Monday, the same minute. Nothing was watching, so the log was the only witness.
