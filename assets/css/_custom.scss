@@ -976,7 +976,8 @@ a.lightgallery[href$="mantel-pi-case-closed.jpg"] img,
 a.lightgallery[href$="mantel-hardware-assembled.jpg"] img { width: 100%; max-width: 680px; display: block; margin: 0 auto; }
 
 /* Homepage: Mantel product hero (sits above the profile, wider than the post column) */
-.home-mantel { padding: 5.5rem 1rem 0; }
+.home-intro { max-width: 1120px; margin: 0 auto; padding: 5.25rem 1rem 1.25rem; font-size: 1.35rem; line-height: 1.4; text-align: center; }
+.home-mantel { padding: 0 1rem; }
 .home-mantel-inner {
   max-width: 1120px; margin: 0 auto; padding: 2.5rem 2.5rem;
   display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.25rem; align-items: center;
@@ -989,9 +990,6 @@ a.lightgallery[href$="mantel-hardware-assembled.jpg"] img { width: 100%; max-wid
 .home-mantel-title { font-size: 1.7rem; line-height: 1.2; margin: 0 0 .9rem; font-weight: 700; color: #fff;
   span { background: linear-gradient(90deg, #6fd0f2, #b79cff); -webkit-background-clip: text; background-clip: text; color: transparent; } }
 .home-mantel-text { margin: 0 0 1.1rem; line-height: 1.6; color: #d4dde6; font-size: 1.05rem; }
-.home-mantel-chips { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .45rem;
-  li { font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #e8eef4; }
-  i { margin-right: .3rem; color: #8fd3ee; } }
 .home-mantel-ctas { display: flex; flex-wrap: wrap; gap: .6rem; }
 a.home-mantel-btn { display: inline-block; white-space: nowrap; padding: .55rem 1rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
   border: 2px solid rgba(255,255,255,.7); color: #fff !important; text-decoration: none;
@@ -1002,6 +1000,7 @@ a.home-mantel-btn { display: inline-block; white-space: nowrap; padding: .55rem 
 @media (max-width: 900px) {
   .home-mantel-inner { grid-template-columns: 1fr; padding: 1.6rem 1.25rem; gap: 1.5rem; }
   .home-mantel-img { order: -1; }
+  .home-intro { font-size: 1.15rem; }
   .home-mantel-name { font-size: 2.6rem; }
   .home-mantel-title { font-size: 1.35rem; }
 }

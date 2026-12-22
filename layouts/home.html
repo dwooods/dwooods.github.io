@@ -3,6 +3,9 @@
     {{- $profile := .Site.Params.home.profile -}}
     {{- $posts := .Site.Params.home.posts -}}
 
+    {{- /* One line saying what the site is, before the Mantel hero */ -}}
+    <p class="home-intro"><strong>The Woodshed:</strong> building real things with AI, and finding out what breaks.</p>
+
     {{- /* Mantel product hero: outside .page so it can run wider than the post column */ -}}
     {{- partial "home/mantel-banner.html" . -}}
 
