@@ -219,3 +219,7 @@ I added a Dinner ratings page, built by Claude in Duet. After each dinner I mark
 <p style="font-size:0.6em;opacity:0.7;margin-top:-0.75em;text-align:center;">Dinner ratings, week of Nov 8.</p>
 
 </div>
+
+{{< admonition type="note" title="Update, December 22" open=true >}}
+The Skylight code from this post now also runs Mantel, the digital calendar on our kitchen counter, so the dinners planned here show up there too. [The story of building it](/posts/mantel-digital-calendar/) is its own post.
+{{< /admonition >}}

@@ -29,11 +29,6 @@ enableGitInfo = false
     identifier = "posts"
     name = "Posts"
     url = "/posts/"
-  [[menu.main]]
-    weight = 4
-    identifier = "tags"
-    name = "Tags"
-    url = "/tags/"
 
 [params]
   defaultTheme = "auto"
