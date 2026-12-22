@@ -56,13 +56,13 @@ The calendar is the only copy of the plan, because it's what the family looks at
 
 Four tools matter for dinners: one lists the meals on the calendar for a range of dates, one reads calendar events for the same dates, one plans a whole week at once, and one edits a single meal.
 
-The other half is a standing instruction: a block of text attached to the chat that tells Duet how this family eats. It works the way you'd teach a new person how you like dinner. Each time something comes out wrong, or I correct a choice, we update the instructions, so next week it can make that call on its own. Duet doesn't learn by itself; the instructions are what it learns from, and every rule in them exists because something went wrong once.
+The other half is a standing instruction: a block of text attached to the chat that tells Duet how this family eats. It works the way you'd teach a new person how you like dinner. Each time something comes out wrong, or I correct a choice, we update the instructions, so next week it can make that call on its own. Duet doesn't learn by itself; the instructions are what it learns from.
 
 ### What took longer than the dinners
 
-I assumed the hard part would be the planning. The hard part was the server. With no official API, there was nothing to build against. I opened the web app, watched with my browser's developer tools what it sent when I added or edited a meal, and had Claude turn those requests into tools. I pasted the request and response data into Claude, but left out the headers that carry sign-in details.
+I assumed the hard part would be the planning. The hard part was the server, because there was no documentation to build against. I opened the web app, watched with my browser's developer tools what it sent when I added or edited a meal, and had Claude turn those requests into tools. I pasted the request and response data into Claude, but left out the headers that carry sign-in details.
 
-It was probably the longest and most boring part of the whole project. Most of my career as a product manager has involved APIs, including building a developer portal, so I know what good documentation saves you: you read what each call does and how the people who built it meant it to be used. Without it, every tool meant sending the call, reading the response and trying a variant, over and over, by trial and error. That's also why I built it for people who aren't me: more of the API than my family will use, a browser sign-in, local and hosted modes, Windows as well as Mac, and notes on what was and wasn't tested, so the next person doesn't have to repeat it. I took as few shortcuts as I could, for a side project nobody is paying me for. It took about two weeks of long days, weekends included. After more than 200 commits, Skylight could still change any of it tomorrow.
+It was probably the longest and most boring part of the whole project. Most of my career as a product manager has involved APIs, including building a developer portal, so I know what good documentation saves you: you read what each call does and how the people who built it meant it to be used. Without it, every tool meant sending the call, reading the response and trying a variant, over and over. That's also why I built it for people who aren't me: more of the API than my family will use, a browser sign-in, local and hosted modes, Windows as well as Mac, and notes on what was and wasn't tested, so the next person doesn't have to repeat it. I took as few shortcuts as I could, for a side project nobody is paying me for. It took about two weeks of long days, weekends included. After more than 200 commits, Skylight could still change any of it tomorrow.
 
 ### Tools & AI assist
 
@@ -72,7 +72,7 @@ Two AI tools did different jobs. Claude built the server: it extended the open-s
 
 ### The first run: learning to teach it
 
-The first run was me learning how to teach Duet, and my first time handing real work to an AI assistant. You can't just say "plan meals" and expect it to come out the way you pictured it. I started with a dry run: read the calendar and the meals, draft six dinners, show everything, write nothing. It took about eight messages to get one week onto the calendar, more than the chore it was supposed to replace.
+This was my first time handing real work to an AI assistant. You can't just say "plan meals" and expect it to come out the way you pictured it. I started with a dry run: read the calendar and the meals, draft six dinners, show everything, write nothing. It took about eight messages to get one week onto the calendar.
 
 Most of what makes a week work, I hadn't told it:
 
@@ -105,19 +105,19 @@ plan_week_meals: dryRun true first, then write ONE meal, read it
 back, show me, and wait for my yes before the rest.
 ```
 
-Each rule traces to a failure above. If I could keep only one, it's the last: half a week of dinners on a wall display is the worst way this can fail.
+If I could keep only one, it's the last: half a week of dinners on a wall display is the worst way this can fail.
 
 After the fixes, five dinners went in: one meal first, then the other four. I read the whole week back from Skylight in a separate call and compared it to what I'd approved. It matched.
 
-Even that first week bent. My wife cooked two of my planned nights, one of them my birthday dinner, so I asked Duet to move them to the following week. It picked days that were clear on both calendars, showed me the changes, waited for a yes, then wrote them and read each one back.
+Even that first week bent. My wife cooked two of my planned nights, one of them my birthday dinner, so I asked Duet to move them to the following week. It picked days that were clear on both calendars and waited for my yes before moving anything.
 
 ### The wall display I photographed and the phone I should have asked about
 
 Meal names turned out to be harder than recipes. The wall display's month view clips names at around eighteen characters, so "Herb butter baked salmon" showed up as "Herb butter baked s". I shortened three names to fit, then reversed it within minutes: my family mostly reads the calendar in the phone app, which shows names in full. I had optimized for the screen I'd photographed, not the one people use.
 
-"Keep names short" isn't an instruction a model reads the same way twice, so I gave it a target and a cap: aim for 25 characters, never more than 35 with a dessert. Then a second pass from the reader's side: the family already knows the dish, so the name should be the plain dish ("Baked salmon") and the descriptive version goes on the first line of the instructions. Identity goes in the field people scan, precision in the field they open.
+"Keep names short" isn't an instruction a model reads the same way twice, so I gave it a target and a cap: aim for 25 characters, never more than 35 with a dessert. Then a second pass from the reader's side: the family already knows the dish, so the name should be the plain dish ("Baked salmon") and the descriptive version goes on the first line of the instructions.
 
-On the wall display a recipe link is plain text you can't tap, so nothing the cook needs at the stove can live only behind it. The instructions carry the steps with times and temperatures, and the link is a convenience.
+On the wall display a recipe link is plain text you can't tap, so nothing the cook needs at the stove can live only behind it. The steps, times and temperatures go in the instructions.
 
 <div style="display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap;">
 <div style="flex:1 1 320px;min-width:0;text-align:center;">
@@ -140,7 +140,7 @@ On the wall display a recipe link is plain text you can't tap, so nothing the co
 
 I caught "(plan doc URL)" because I was reading the drafts like a reviewer. That's not a safety system; that's me having a careful day. So the server reads before it writes, too. A placeholder on a screen the whole family sees is never right, so the server refuses to save a meal with something like "(plan doc URL)", "[recipe link]" or "TBD" in it. [The full check is in the repo](https://github.com/dwooods/skylight-mcp/blob/main/src/utils/meal-text.ts).
 
-Everything else just gets a warning: a name over 25 characters, a dessert longer than two words, a cooking verb in the notes. Those have real exceptions, so they only warn. It isn't clever, either. It's keyword matching, so "(insert here)" would sail right through. I'm fine with that trade: a missed placeholder costs me a read, and a false alarm costs me the Friday run.
+Everything else has real exceptions, so it only gets a warning: a name over 25 characters, a dessert longer than two words, a cooking verb in the notes. It isn't clever, either. It's keyword matching, so "(insert here)" would sail right through. I'm fine with that trade: a missed placeholder costs me a read, and a false alarm blocks dinners I've already approved.
 
 Then I tried to break it. I deleted the "url" keyword from the check and waited for the tests to fail. They all passed. So the tests weren't testing what I thought, and three more cases went in until breaking the check actually broke something.
 
@@ -164,7 +164,7 @@ Then the scheduled part. The Friday run happens on a schedule, with nobody there
 
 <p style="font-size:0.6em;opacity:0.7;margin-top:-0.75em;">The Friday task: it's told to draft, post and stop.</p>
 
-Because Skylight's API is unofficial, a change in what it returns could break a tool without any error. The first place that would show is the unattended Friday run, so the day before there's a canary: every Thursday a scheduled Duet task runs five read-only checks, posts one line in its own channel, pass or fail, and emails me if one fails, so I know a day early that Friday's plan won't run and I need another way to plan that week. It uses the same read-only tools, so it needs no new credential. It shares fate with the server it checks, so a missing Thursday line is the signal.
+Because Skylight's API is unofficial, a change in what it returns could break a tool without any error. The first place that would show is the unattended Friday run, so the day before there's a canary: every Thursday a scheduled Duet task runs five read-only checks, posts one line in its own channel, pass or fail, and emails me if one fails, so I have a day to plan the week another way. It uses the same read-only tools, so it needs no new credential. It shares fate with the server it checks, so a missing Thursday line is the signal.
 
 <div style="max-width: 640px; margin: 0 auto;">
 
@@ -180,7 +180,7 @@ As of December 22, it hasn't caught a real failure, so the alarm half is still u
 
 After the first week, my notes said: not easier yet. Eight messages to plan six dinners is not the time savings I'd promised myself. The next Friday went better, though I still changed things no rule covers: a sick week, and a night of cooking whatever was already in the fridge.
 
-By my estimate (not a stopwatch), doing it properly by hand takes two to four hours a week. In practice I never did it properly. I made a store run most mornings for whatever I'd found online that day. Now the meals show up on Friday, I review them, change what I want, send one prompt, and the week is on the calendar in under 10 minutes. Most nights we cook. Every week also has a date night and a takeout night, for when nobody wants to cook. Takeout always has a good pitch.
+By my estimate (not a stopwatch), doing it properly by hand takes two to four hours a week. In practice I never did it properly. Now the meals show up on Friday, I review them, change what I want, send one prompt, and the week is on the calendar in under 10 minutes. Most nights we cook. Every week also has a date night and a takeout night, for when nobody wants to cook. Takeout always has a good pitch.
 
 Two weeks of long days won't pay back in hours any time soon. What I got back is the daily "what's for dinner?" search, which was the part I hated.
 
@@ -193,7 +193,7 @@ Two weeks of long days won't pay back in hours any time soon. What I got back is
 
 ## Try it yourself
 
-The server is open source (MIT) and unofficial: it talks to endpoints Skylight doesn't document, so it may break without notice, and the README says so plainly. Skylight's terms don't allow access outside its supported interfaces and let it suspend accounts, so using this puts the account you sign in with at risk, not just the integration. If you can run a few commands, setup is covered there.
+The server is open source (MIT) and unofficial: it talks to endpoints Skylight doesn't document, so it may break without notice. Skylight's terms don't allow access outside its supported interfaces and let it suspend accounts, so using this puts the account you sign in with at risk, not just the integration. If you can run a few commands, the README covers setup.
 
 - Code and README: [github.com/dwooods/skylight-mcp](https://github.com/dwooods/skylight-mcp)
 - Package: `@davidwoods/skylight-mcp` on npm
