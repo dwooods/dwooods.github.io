@@ -29,7 +29,7 @@ I've got a CS degree, and my first job out of school was writing code — but co
 - SK6812 or WS2812B-compatible addressable LED strip
 - External 5V/6A power supply (mine is a YS-0506 adapter)
 - Half-size breadboard
-- Adafruit T-Cobbler Plus (optional — that's what I used to break the GPIO header out to the breadboard; you can wire directly into the header instead)
+- Adafruit Pi Cobbler, the 26-pin version (optional — that's what I used to break the GPIO header out to the breadboard; you can wire directly into the header instead)
 - Ribbon cable (if using the cobbler)
 - Jumper wires
 
@@ -37,13 +37,15 @@ I've got a CS degree, and my first job out of school was writing code — but co
 
 Before I'd wired anything, I sent Claude photos of the strip and the power setup I was planning and described what I was trying to build. That's how I found out the blinking didn't mean a broken strip, before I second-guessed the wiring because of it.
 
-**Hardware:** Raspberry Pi 5, SK6812/WS2812B-compatible addressable strip, an external 5V power supply (rather than powering the strip off the Pi's own 5V rail — addressable strips can draw several amps at full brightness, more than the Pi's onboard supply is really there for), a shared ground between the Pi and the strip's power supply, and the data line on GPIO10 (MOSI). My strip is 60 LEDs. At roughly 60 mA per pixel at full white, that's an estimated 3.6 A worst case — an estimate, not a measurement — which is why the 6A supply, and why the code defaults brightness to 50% (`get_strip(brightness=0.5)`). That default is a software setting, not a current limit, so size the supply for the full draw. The GPIO header isn't wired point-to-point, though — it goes Pi → ribbon cable → an Adafruit T-Cobbler Plus mounted on a half-size breadboard, which breaks the 40 pins out to breadboard rows. The strip's data and ground leads land on those rows instead of jumping straight into the Pi's header, which made it a lot easier to move things around while I was still figuring out the wiring.
+**Hardware:** Raspberry Pi 5, SK6812/WS2812B-compatible addressable strip, an external 5V power supply (rather than powering the strip off the Pi's own 5V rail — addressable strips can draw several amps at full brightness, more than the Pi's onboard supply is really there for), a shared ground between the Pi and the strip's power supply, and the data line on GPIO10 (MOSI). My strip is 60 LEDs. At roughly 60 mA per pixel at full white, that's an estimated 3.6 A worst case — an estimate, not a measurement — which is why the 6A supply, and why the code defaults brightness to 50% (`get_strip(brightness=0.5)`). That default is a software setting, not a current limit, so size the supply for the full draw. The GPIO header isn't wired point-to-point, though — it goes Pi → ribbon cable → a 26-pin Adafruit Pi Cobbler mounted on a half-size breadboard, which breaks the first 26 pins out to breadboard rows. The strip's data and ground leads land on those rows instead of jumping straight into the Pi's header, which made it a lot easier to move things around while I was still figuring out the wiring.
 
 ![Wiring diagram: GPIO10 (MOSI, physical pin 19) goes to the strip's DIN, a Pi ground pin joins the strip's and the power supply's ground, and the external 5V supply powers the strip.](/images/led-strip-wiring.svg)
 
-![The T-Cobbler Plus seated on the breadboard, with the strip's data and ground jumpers landing on the breakout rows](/images/led-strip-breadboard-cobbler.jpg)
+![The Pi Cobbler seated on the breadboard, with the strip's data and ground jumpers landing on the breakout rows](/images/led-strip-breadboard-cobbler.jpg)
 
 ![The full setup: Pi 5 in its case, ribbon cable running to the breadboard-mounted cobbler](/images/led-strip-full-setup.jpg)
+
+*Correction, December 22, 2026: this post used to call the breakout board a 40-pin T-Cobbler Plus. Mine is the older 26-pin Pi Cobbler.*
 
 **Software:** Python 3, the [`rpi5-ws2812`](https://pypi.org/project/rpi5-ws2812/) package, a `bash` launcher script, and a vanilla JS/HTML/CSS browser simulator with no build step.
 
