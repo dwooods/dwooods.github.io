@@ -88,7 +88,7 @@ Videos come along, but Mantel doesn't show them. Steps in the [setup guide](http
 
 Photos, weather, timers, the house and the apps keep working through a Skylight outage. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back. If Skylight changes its API for good, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
 
-{{< q "What happens when the Wi-Fi drops?" >}}If the Pi has a second saved Wi-Fi network, the system switches to it by priority; Mantel has no setting for this. The first real switch, on 9 Dec, took about 20 seconds, and it doesn't switch back to the main network by itself. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help. {{< status unproven "the watchdog hasn't had to fire yet" >}}{{< /q >}}
+{{< q "What happens when the Wi-Fi drops?" >}}If the Pi has a second saved Wi-Fi network, the system switches to it by priority; Mantel has no setting for this. The first real switch, on 9 Dec, took about 20 seconds, and it doesn't switch back to the main network by itself. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help.{{< /q >}}
 
 {{< head id="what-it-wont-do" eyebrow="Limits" title="What it won't do" >}}
 
