@@ -69,19 +69,19 @@ I also said the old route fails without an error. That's not a safe assumption e
 
 ## Building the project with Claude
 
-To be explicit about it, since the rest of this post takes it for granted: I used **Claude** throughout the build — not just to help with a tricky function. I didn't write the code, make the commits, or manage the repo. Instead, I focused on describing what I wanted to build, making design decisions, testing the results, identifying problems, and deciding what to tackle next. Claude handled the implementation — all eleven effects, `led.py`, `led_common.py`, `off.py`, and every `git` operation end-to-end.
+To be explicit about it, since the rest of this post takes it for granted: I used **Claude** throughout the build — not just to help with a tricky function. I didn't write the code, make the commits, or manage the repo. Claude handled all of that — the eleven effects, `led.py`, `led_common.py`, `off.py`, and every `git` operation end-to-end.
 
-**Building without the hardware.** At one point, I wanted an easier way to see what a new LED program would look like without having to plug in the Raspberry Pi and LED strip every time. If I was going to keep building new effects, I wanted a way to experiment with them virtually. I suggested building a visual validation tool that would let me preview effects without the physical hardware, and Claude took that idea and built the [browser-based simulator](/led-strip/simulator/). That changed how I worked: build and test an effect in the browser, then check the real strip only when I wanted the final answer.
+**Building without the hardware.** At one point, I wanted an easier way to see what a new LED program would look like without having to plug in the Raspberry Pi and LED strip every time. I suggested building a visual validation tool, and Claude took that idea and built the [browser-based simulator](/led-strip/simulator/). That changed how I worked: build and test an effect in the browser, then check the real strip only when I wanted the final answer.
 
 **How fast it was.** The part that got me was the speed. I'd ask for something like a Pac-Man chase, and Claude had the code written in seconds. A few minutes later it was on GitHub and I was testing it on the strip.
 
 Pac-Man chasing four ghosts down sixty LEDs is a ridiculous thing to want. It was also a very easy thing to ask for.
 
-Eight years ago, when I first started messing with a Pi and an LED strip, I wrote everything myself. I had a couple of simple examples from the web, and not nearly the skills to build anything like it, pellets and the occasional cherry included. The first version took days to get working, and even after it worked, every change was hours of work.
+Eight years ago, when I first started messing with a Pi and an LED strip, I wrote everything myself. I had a couple of simple examples from the web, and not nearly the skills to build anything like it, pellets and the occasional cherry included. Even after the first version worked, every change was hours of work.
 
 Now a change was one prompt and a couple of seconds. That made the project more fun, not just faster. I got to spend my time watching the lights do different things and building on the idea.
 
-**Keeping a journal of the build.** I didn't want the project's history trapped in one chat session or tied to one AI, so I had Claude maintain a `JOURNEY.md` in the repo as we went — decisions, changes in direction, problems, and lessons. That way I can pick the project up from any app, CLI, or AI. The longer version of this story lives there.
+**Keeping a journal of the build.** I didn't want the project's history trapped in one chat session or tied to one AI, so I had Claude maintain a `JOURNEY.md` in the repo as we went — decisions, changes in direction, problems, and lessons. That way I can pick the project up from any app, CLI, or AI.
 
 **The barrier got pretty low.** My 13-year-old has never written a line of code. He sent Claude a few chat requests of his own and ended up with the Rocket Launch effect in the menu.
 
@@ -89,7 +89,7 @@ Worth saying plainly: Claude didn't hand me a wrong answer that I had to catch o
 
 ## Key technical insights & challenges
 
-The current structure — one file per effect, a persistent menu, `off`/`quit` as first-class options — is not how this started. Claude wrote all of it, but the design calls were still mine to make and push back on. It's what we turned it into after hitting real friction, in order:
+The current structure — one file per effect, a persistent menu, `off`/`quit` as first-class options — is not how this started. It's what we turned it into after hitting real friction, in order:
 
 **1. The monolith got painful fast.** Everything started in one file — my call, and a mistake. Every new effect meant reopening the same file, which is how a quick script turns into a place you dread visiting. Rather than live with it, I had Claude pull shared setup into its own module and give every effect its own standalone file:
 
@@ -125,8 +125,6 @@ If I started over, I'd probably go straight to the one-file-per-effect-plus-menu
 
 The bigger lesson is about where my attention went. Not having to write the Python myself meant I spent my time on the actual decisions — what should happen when the lights won't turn off, when do we need letters instead of digits, is a browser simulator worth building. The typing was never the hard part. It was just the part that took all the time. Whatever your version of the LED strip is, the split is the same: figure out which parts of your project are the decisions and which are the typing, and be deliberate about handing off the typing.
 
-This project was one experiment, and the `JOURNEY.md` approach has already evolved into something more structured in later projects.
-
 ## Try it yourself
 
 1. Clone the [repo](https://github.com/dwooods/led-strip).
@@ -146,7 +144,7 @@ I ran the data line straight from the Pi, with no level shifter and no resistor,
 
 ![The menu, running in a terminal over SSH](/images/led-strip-menu-cli.png)
 
-No hardware handy? [Run the simulator](/led-strip/simulator/) here, or open `simulator.html` from the repo. It's a port of the same eleven effects, no server or build step required.
+No hardware handy? [Run the simulator](/led-strip/simulator/) here, or open `simulator.html` from the repo.
 
 ![The browser simulator running the Rainbow effect on a virtual 60-pixel strip, with the same menu reference alongside it](/images/led-strip-simulator.png)
 
