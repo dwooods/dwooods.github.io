@@ -10,7 +10,7 @@ heroChips:
   - { label: "Thermostat", icon: "fa-solid fa-temperature-half", href: "/mantel/features/#house" }
   - { label: "Doorbell", icon: "fa-regular fa-bell", href: "/mantel/under-the-hood/#the-doorbell" }
 heroNote: "Works with your Skylight account. Open source; you build it on a Raspberry Pi 5."
-tagline: "The kitchen screen that runs your family: who's where, what's for dinner, your photos, your music and the thermostat, all on one screen."
+tagline: "A kitchen touchscreen that shows who's where and what's for dinner."
 description: "A family digital calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
 weight: 1
 type: mantel
@@ -23,8 +23,6 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 
 {{< head id="see-it-working" eyebrow="In action" title="Watch Mantel at work" >}}
 
-![Mantel on the kitchen counter, showing the week view with dinner on each day](/images/mantel/mantel-counter-week.jpg "Mantel on our kitchen counter, in demo mode with a made-up family.")
-
 {{< clips >}}
 {{< clip src="2-slideshow" caption="Photos take over when the calendar's quiet." >}}
 {{< clip src="3a-phone-add-event" caption="Anyone can add to it from their phone." >}}
@@ -35,7 +33,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< head id="what-it-does" eyebrow="Features" title="One screen, nine jobs" sub="Tap any tile for the details." >}}
 
 {{< tiles >}}
-{{< tile label="Calendar and meals" title="Seeing who's where" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Everyone's week and every dinner in one glance. Add something and see it before it saves.{{< /tile >}}
+{{< tile label="Calendar and meals" title="Seeing who's where" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Everyone's week and every dinner in one glance. Add a soccer practice or Friday's dinner, and check the details before it saves.{{< /tile >}}
 {{< tile label="Photos" title="Reliving your favorite moments" img="/images/mantel/tile-photos.jpg" href="/mantel/features/#photos-and-the-slideshow" >}}When the calendar goes quiet, the family photos take over the screen.{{< /tile >}}
 {{< tile label="Notes by text" title="Texting the kitchen" img="/images/mantel/tile-notes.jpg" href="/mantel/features/#notes-from-texts" >}}Send a text and it lands on today as a sticky note.{{< /tile >}}
 {{< tile label="Kitchen timers" title="Juggling three pots at once" img="/images/mantel/tile-timers.jpg" href="/mantel/features/#kitchen-timers" >}}Up to three at once, floating over everything. Start one right from dinner.{{< /tile >}}
