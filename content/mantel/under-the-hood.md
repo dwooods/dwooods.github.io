@@ -354,9 +354,11 @@ A build log, not a promise.
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 
-**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right. Chess is the exception to the frame rate: a 3D board drawn with Three.js, which draws only while something moves, with a Faster graphics setting for a slow GPU. The computer player runs in the background on the Pi, so the board stays smooth while it thinks.
+**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right. Chess is the exception to the frame rate: a 3D board drawn with Three.js, which draws only while something moves, with a Faster graphics setting for a slow GPU. The computer player runs in the background on the Pi, so the board stays smooth while it thinks. Every rule is in: castling, en passant, promotion, and draws by repetition or the fifty-move rule. Games can be exported as PGN or FEN.
 
 **Trivia and polls.** They work the other way round from each other. In trivia, the screen shows the question and everyone answers on their own phone; the game runs in the `FamilyRoom` Durable Object. A poll is asked on a phone but voted on the screen, by name, so the screen can stop double votes and knows when everyone is done. Nothing checks who taps a name. It's a family screen, and that was a choice.
+
+**Where the words and questions come from.** The day's word is picked on the Pi from a public-domain word list, with no internet needed. The answer reaches the page only once your game is over. Trivia questions come from the [Open Trivia Database](https://opentdb.com/) (CC BY-SA 4.0): 2,669 easy and medium questions, with politics, celebrities, dated questions and adult topics taken out.
 
 ### Recently shipped
 
@@ -368,7 +370,7 @@ A build log, not a promise.
 - {{< status live >}} [Today in history](/mantel/features/#today-in-history) now reads Wikipedia's On This Day feed, and real days now show on our screen.
 - {{< status live >}} [Family polls](/mantel/play/#family-polls), voted on the screen by name.
 - {{< status live >}} [Daily word](/mantel/play/#daily-word), one five-letter puzzle a day for each person, with streaks.
-- {{< status live >}} [Family trivia](/mantel/play/#family-trivia), answered on phones. Not yet played with real phones.
+- {{< status live >}} [Family trivia](/mantel/play/#family-trivia), answered on phones.
 - {{< status live >}} The monitor stays asleep at night instead of flashing back on.
 - {{< status live >}} Plex no longer stutters on its first play.
 - {{< status live >}} The screen now sits on our kitchen counter, on its printed stand with the Pi case on the back.

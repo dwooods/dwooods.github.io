@@ -121,7 +121,7 @@ Day to day|#day-to-day
 - In December, a tree always sits in the calendar's corner
 {{< /feature >}}
 
-{{< feature id="play-together" flip="true" label="Play together" title="Family games night, any night" img="/images/mantel/12-trivia-poster.jpg" alt="Family trivia on the screen: a question with four answers and the scores" how="Each game has its clip, its status and how it works on [Play](/mantel/play/)." >}}
+{{< feature id="play-together" flip="true" label="Play together" title="Family games night, any night" img="/images/mantel/12-trivia-poster.jpg" alt="Family trivia on the screen: a question with four answers and the scores" how="See every game in action on [Play](/mantel/play/)." >}}
 - Family polls, voted on the screen by name
 - Daily word, one five-letter puzzle a day for each person
 - Family trivia, answered on everyone's phone
