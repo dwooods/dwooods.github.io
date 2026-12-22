@@ -1,6 +1,7 @@
 ---
 title: "Pixel Art You Can Hold"
 date: 2026-10-20
+lastmod: 2026-12-22
 draft: false
 tags: ["esp32-c3", "esp32", "led", "ws2812", "pixel-art", "3d-printing", "hardware"]
 description: "Glow Grid: a browser pixel-art editor, an ESP32-C3 player, and a 3D-printed case for a 16x16 WS2812B LED panel, built by directing Claude through the implementation."
@@ -15,6 +16,15 @@ lightgallery: true
 Bare LEDs make bad pixels. A 16x16 WS2812B panel has 256 of them, each a hard little point of light, and a sprite (a small drawn image or animation) on that panel looks like one drawn with tiny flashlights. I wanted something that looked like a pixel: soft, square, and something I could draw on my phone and put on a desk.
 
 That turned into three things: a pixel editor that runs in a browser, an ESP32-C3 board that plays what you draw and needs no computer at all, and a 3D-printed case with a black grid and a white diffuser cover. All of it is open source, and the case files are on [Printables](https://www.printables.com/model/1884854-glow-grid-16x16-led-panel-case-frame-grid-diffuser).
+
+**[Try the editor](https://thewoodshed.dev/glow-grid/)** (no hardware needed), or **[build a panel](#what-youll-need)** (parts and the power warning first).
+
+Here's the real panel playing a missile-defense scene, filmed on my phone:
+
+<video autoplay loop muted playsinline controls preload="metadata" width="100%" poster="/images/glow-grid-missile-defense-real-panel-poster.jpg" style="max-width:480px;display:block;margin:1em auto;">
+  <source src="/images/glow-grid-missile-defense-real-panel.mp4" type="video/mp4">
+  <img src="/images/glow-grid-missile-defense-real-panel.gif" alt="The missile-defense sprite playing on the real panel">
+</video>
 
 ## Why I built this
 
@@ -32,6 +42,8 @@ The editor runs in any browser, so you can try it without building anything: [th
 
 {{< admonition type="info" title="The short version" open=true >}}
 A 16x16 WS2812B flexible panel, a 5 V supply rated for addressable LEDs (6 A, and I learned why the hard way, below), an ESP32-C3 SuperMini, a 3D printer and PLA, and a handful of small parts. Measure your panel before printing. The frame pocket is 162 mm square, and panels from different sellers vary.
+
+**Don't copy the power wiring on my unit.** Parts of it use Dupont-style jumpers (the thin push-on jumper wires), which are typically good for 1 to 3 A. At brightness 0.3, where I run the panel, a fully white frame draws about 4.7 A. Solder the 5 V and ground runs, or use terminals rated 10 A or more.
 {{< /admonition >}}
 
 ## Hardware, hardware, then software
@@ -52,7 +64,7 @@ With the power fixed, one cause was left, and it was software:
 
 That is why the same driver worked on my 60-LED strip: 60 LEDs is 1,482 bytes, which never crosses the limit.
 
-{{< admonition type="note" title="The fix" open=true >}}
+{{< admonition type="note" title="Fixing the Pi prototype" open=true >}}
 Append `spidev.bufsiz=65536` to the single line in `/boot/firmware/cmdline.txt` and reboot. Check it with `cat /sys/module/spidev/parameters/bufsiz`. Wire data to GPIO10 (pin 19), share a ground, and power the panel from its own supply, never from the Pi's 5 V. With the buffer fixed, no resistor, capacitor, or level shifter is needed on the Pi.
 {{< /admonition >}}
 
@@ -87,12 +99,7 @@ The sprites that ship with the repo are drawn as text, one character per pixel, 
   <img src="/images/glow-grid-sprite-missile-defense.gif" alt="Two incoming missiles caught by interceptors over a small skyline" style="flex:1 1 0;min-width:0;max-width:150px;height:auto;margin:0;">
 </div>
 
-The last one, a missile-defense scene, on the real panel, filmed on my phone:
-
-<video autoplay loop muted playsinline controls preload="metadata" width="100%" poster="/images/glow-grid-missile-defense-real-panel-poster.jpg" style="max-width:480px;display:block;margin:1em auto;">
-  <source src="/images/glow-grid-missile-defense-real-panel.mp4" type="video/mp4">
-  <img src="/images/glow-grid-missile-defense-real-panel.gif" alt="The missile-defense sprite playing on the real panel">
-</video>
+The last one, the missile-defense scene, is what's playing on the real panel in the video near the top.
 
 ## The ESP32-C3 board
 
@@ -100,7 +107,9 @@ The last one, a missile-defense scene, on the real panel, filmed on my phone:
 
 The ESP32-C3 is the one that lives inside the case. It holds up to 96 sprites in its own storage (flash memory), with 40 preloaded, drives the panel directly, and serves its own copy of the editor over your home Wi-Fi. I wanted it to work from Safari on an iPhone, and browsers won't let a secure web page like the one on GitHub talk to an unsecured device on your home network, so the board hands you its own copy. Bluetooth was the other route; I dropped it, and this was the next option. Two buttons change what's showing: Next, and On/off. Holding On/off for five seconds opens Wi-Fi setup.
 
-**Why 96?** Part arithmetic, part product decision. A frame is 768 bytes (16 × 16 pixels × 3 colors). I capped a sprite at 16 frames, which makes the biggest one about 12 KB. The flash I set aside for sprites is about 1.5 MB, which would fit roughly 400 of them, so flash isn't the limit. The limit is RAM, the board's working memory: it keeps the list of sprite names there, and I cap that list. I started at 64, then raised it to 96 once I'd made almost 40 example sprites and the estimates showed there was room. The 16-frame cap was a product call about what a 16×16 panel is for: short loops, not video. It also matches the editor, which lays frames out in two rows of 8. I could have shrunk sprites to fit more of them, or dropped Wi-Fi and the served editor to free room. I kept the features.
+**Why 96?** Part arithmetic, part product decision. A frame is 768 bytes (16 × 16 pixels × 3 colors). I capped a sprite at 16 frames, which makes the biggest one about 12 KB. The flash I set aside for sprites is about 1.4 MB. At the mix of sizes in my 40 example sprites, that's room for roughly 200, so flash isn't the usual limit, though it would fill up at about 87 if every sprite ran all 16 frames. The cap of 96 comes from RAM, the board's working memory: it keeps the list of sprite names there, and I cap that list. I started at 64, then raised it to 96 once I'd made almost 40 example sprites and the estimates showed there was room. The 16-frame cap was a product call about what a 16×16 panel is for: short loops, not video. It also matches the editor, which lays frames out in two rows of 8. I could have shrunk sprites to fit more of them, or dropped Wi-Fi and the served editor to free room. I kept the features.
+
+*Correction, December 22, 2026: this used to say the flash would fit roughly 400 sprites, which was wrong. The new numbers come from a simulation of the board's storage, not from filling a real one.*
 
 ### Getting a screenless board onto Wi-Fi
 
@@ -134,7 +143,7 @@ I made the frame and the cradle 3 mm deeper because the wires on the C3 were sti
 
 ![Side sections of frame v6, v7 and v8: the lip stays 11.6 mm from the front, the distance to the back goes from 21 to 24 mm, and the v8 spring fingers are thicker](/images/glow-grid-frame-lip-v6-v7-v8.png)
 
-Four spring fingers on the back plate press the stack forward against the cover. The extra depth made them 3 mm longer, and a longer arm is softer. On the v7 print there was a gap between the grid and the cover. I think the softer fingers let the panel sink onto the lip, but I haven't measured the finger force, so that's a hypothesis, not a finding. v8 makes the fingers 2.0 mm thick instead of 1.6, which by arithmetic is about 1.2 times stiffer. My v8 print doesn't sag, and that's the evidence I have.
+Four spring fingers on the back plate press the stack forward against the cover. The extra depth made them 3 mm longer, and a longer arm is softer. On the v7 print there was a gap between the grid and the cover. I think the softer fingers let the panel sink onto the lip, but I haven't measured the finger force, so that's a hypothesis, not a finding. v8 makes the fingers 2.0 mm thick instead of 1.6. My v8 print doesn't sag, and that's the evidence I have.
 
 The first fix Claude tried was wrong: it moved the lip toward the front, but the distance from the lip to the front had been right all along, and only the distance to the back needed to change. That mistake is why the diagram exists.
 
@@ -146,12 +155,12 @@ The desk cradle took 15 versions, more than the frame, for a part whose whole jo
 
 The Printables page has a longer list of what I haven't verified (spring-finger force, how the cover's friction fit behaves on other printers, the cradle's tape and screws over time). Two things I'd say even if you read nothing else:
 
-- **The power wiring needs better connectors than mine.** Parts of the power path on my unit use Dupont-style jumpers (the thin push-on jumper wires), which are typically good for 1 to 3 A, well below what a full-white panel draws. I run the panel at brightness 0.3, where a fully white frame draws about 4.7 A on the 6 A supply. For a unit you leave running, solder the 5 V and ground runs or use terminals rated 10 A or more.
+- **Don't copy my power wiring.** The jumpers on my unit are rated below what the panel can draw. What to use instead is in [the parts box](#what-youll-need).
 - **Load the firmware onto the ESP32-C3 on the bench before you close the case.** Its BOOT and RST buttons face the panel and can't be reached afterward.
 
 ## What's next
 
-Two things. I plan one board per kid, which is what the per-board names were for. I'm also getting a Mac, and when I do I'll see about an iOS app that runs the editor UI. That one is a plan, not a build.
+I plan one board per kid, which is what the per-board names were for.
 
 ## Try it yourself
 
@@ -162,6 +171,8 @@ Two things. I plan one board per kid, which is what the per-board names were for
 1. Download the [case files](https://www.printables.com/model/1884854-glow-grid-16x16-led-panel-case-frame-grid-diffuser) from Printables.
 2. Get the [code](https://github.com/dwooods/glow-grid) for the ESP32-C3 firmware (the Pi player is in there too).
 3. Wire it as in the diagram below, load the firmware, and print the holder first.
+
+The thick 5 V and ground lines carry the panel's current. Solder them or use terminals rated 10 A or more, not jumpers like mine.
 
 ![The ESP32-C3 wiring diagram and build checklist](/images/glow-grid-wiring-checklist.jpg)
 
