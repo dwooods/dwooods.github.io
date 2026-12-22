@@ -1,6 +1,6 @@
 {{- /* One feature row: media on one side, benefit headline, "what you can do" bullets and how it works on the other.
        Params: id, label, title, sub, clip (name under /video/mantel/) or img (path), alt, caption, how, howLabel (default "How it works."),
-       status (works|unproven|...), status2 (extra text for an unproven part), flip ("true" puts media on the right).
+       status (works|unproven|...), status2 (extra text for an unproven part), who (a "who plays" label), flip ("true" puts media on the right).
        Inner: a markdown bullet list. Output is built as one line so the page's markdown doesn't re-parse it. */ -}}
 {{- $media := "" -}}
 {{- with .Get "clip" -}}
@@ -15,6 +15,7 @@
     {{- $labels := dict "works" "Works on our screen" "unproven" "Built, not yet proven" "mysetup" "Tested only on my setup" "parts" "Tested in parts" "built" "Built, not yet on the screen" "live" "Live" -}}
     {{- $status = printf `<span class="mantel-status mantel-status-%s">%s</span>` . (index $labels .) -}}
 {{- end -}}
+{{- with .Get "who" -}}{{- $status = printf `%s<span class="mantel-status mantel-status-who">%s</span>` $status . -}}{{- end -}}
 {{- with .Get "status2" -}}{{- $status = printf `%s<span class="mantel-status mantel-status-unproven">Built, not yet proven: %s</span>` $status . -}}{{- end -}}
 {{- $sub := "" -}}{{- with .Get "sub" -}}{{- $sub = printf `<p class="mantel-feature-sub">%s</p>` (. | markdownify) -}}{{- end -}}
 {{- $how := "" -}}{{- with .Get "how" -}}{{- $how = printf `<p class="mantel-feature-how"><strong>%s</strong> %s</p>` ($.Get "howLabel" | default "How it works.") (. | markdownify) -}}{{- end -}}
