@@ -183,3 +183,9 @@ The thick 5 V and ground lines carry the panel's current. Solder them or use ter
 ![The ESP32-C3 wiring diagram and build checklist](/images/glow-grid-wiring-checklist.jpg)
 
 If something doesn't work, [open an issue](https://github.com/dwooods/glow-grid/issues). The example sprites are all original, and I'd ask that remixes keep it that way.
+
+## Where it ended up
+
+I wanted something that could sit anywhere in the house, not just on a bench. It sits in my office, where I turn it on. I haven't drawn anything new for it lately, because I've been working on other projects.
+
+The editor is the part that moved on. It has an experimental card that sends a drawing to a 32x32 Bluetooth panel, and I've used it on one. I set out to make pixel art you can hold, and the piece I've reused so far is a web page.
