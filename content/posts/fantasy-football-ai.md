@@ -156,7 +156,7 @@ This is the method I'd hand to anyone starting a league like ours: eight teams, 
 
 **First, know which positions are scarce.** A player is only worth what he scores above the one you could pick up for free. I had Claude score the 2022 through 2025 seasons under our rules and compare the sixth-best player at each position with a typical free pickup:
 
-| Position | Extra points over a season |
+| Position | Extra points, weeks 1–17 |
 |---|---|
 | Running back | 112 |
 | Wide receiver | 90 |
