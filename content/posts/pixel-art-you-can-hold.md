@@ -32,13 +32,13 @@ This is another hardware project where I've directed Claude through the implemen
 
 The strip was easy: 60 LEDs, wires everywhere, and it lived on my workbench. This time I wanted a real product, something with no wires showing that could sit anywhere in the house, not just on a bench.
 
-I also wanted a better way to make things for it. I didn't want people asking an AI to write code and uploading that. You draw in the editor, or upload an image and let it turn that into a sprite, and that's the whole job. I wanted to build something with the person using it in mind. I also kept picturing someone else printing the case and building on it.
+I also wanted a better way to make things for it. I didn't want people asking an AI to write code and uploading that. You draw in the editor, or upload an image and let it turn that into a sprite, and that's the whole job. I also kept picturing someone else printing the case and building on it.
 
 I started on a Raspberry Pi 5 and moved to an ESP32-C3, a small board that sits inside the case. The Pi was how I found out the idea worked at all. A 256-pixel panel was supposed to be the strip with more LEDs: same Pi, same driver. It wasn't, and the way it failed taught me more than anything else in this build.
 
 ## What you'll need
 
-The editor runs in any browser, so you can try it without building anything: [thewoodshed.dev/glow-grid](https://thewoodshed.dev/glow-grid/). For the hardware, the [Printables page](https://www.printables.com/model/1884854-glow-grid-16x16-led-panel-case-frame-grid-diffuser) has the parts list, wiring, assembly order and my slicer profile, so I won't copy them here.
+The [Printables page](https://www.printables.com/model/1884854-glow-grid-16x16-led-panel-case-frame-grid-diffuser) has the parts list, wiring, assembly order and my slicer profile, so I won't copy them here.
 
 {{< admonition type="info" title="The short version" open=true >}}
 A 16x16 WS2812B flexible panel, a 5 V supply rated for addressable LEDs (6 A, and I learned why the hard way, below), an ESP32-C3 SuperMini, a 3D printer and PLA, and a handful of small parts. Measure your panel before printing. The frame pocket is 162 mm square, and panels from different sellers vary.
@@ -48,7 +48,7 @@ A 16x16 WS2812B flexible panel, a 5 V supply rated for addressable LEDs (6 A, an
 
 ## Hardware, hardware, then software
 
-This happened on the Raspberry Pi prototype, with my first 256-pixel panel, an 8x32. It worked at first, then random pixels lit up in the wrong colors, more of them the more patterns I ran. I tried what you'd try. A series resistor on the data line helped a little. A 74AHCT125 level shifter (a chip that converts the Pi's 3.3 V data signal to 5 V) made things worse, so I took it out. A big capacitor moved around the board fixed nothing, though it did show the noise was at the input end of the panel. Too little power was next: the supply I had ran the 60-LED strip fine, which proved nothing about the 8x32.
+This happened on the Raspberry Pi prototype, with my first 256-pixel panel, an 8x32. It worked at first, then random pixels lit up in the wrong colors, more of them the more patterns I ran. I tried what you'd try. A series resistor on the data line helped a little. A 74AHCT125 level shifter (a chip that converts the Pi's 3.3 V data signal to 5 V) made things worse, so I took it out. A big capacitor fixed nothing. Too little power was next: the supply I had ran the 60-LED strip fine, which proved nothing about the 8x32.
 
 Then I overcorrected. I knew nothing about volts and amps (volts are how hard the power pushes, amps are how much of it flows), and I wasn't paying attention to either. The next supply had the wrong voltage and fried the panel: the wires melted and I came close to a fire. I retired it and got a 6 A supply made for LEDs, which later ran the 16x16 too. **Hard lesson: match the supply to the panel before you plug anything in, or you can break the board and start a fire. It cost me money and time, and the panel paid for my education.**
 
@@ -74,15 +74,15 @@ What found it was a 40-line test script: solid red, 256 LEDs hard-coded, none of
 Before you buy a part to fix flaky hardware, write the smallest control you can and read the driver. If the fault survives with none of your application in it, the application isn't the cause. I spent two evenings on contacts, ground and capacitors before doing either. It works on any project where a library sits between your code and the pins.
 {{< /admonition >}}
 
-One caveat: the 8x32 shared the same driver and almost certainly the same 4,096-byte limit, but the power problem damaged it before I found the buffer bug. I never retested it, so I can't say how much each one caused.
+One caveat: the 8x32 almost certainly hit the same 4,096-byte limit, but the power problem damaged it before I found the buffer bug, so I can't say how much each one caused.
 
 That was the Pi. The idea held up, and the rest of this post is what replaced it: the editor, the board and the case.
 
 ## The editor
 
-The editor is a web page that runs from GitHub Pages, installs as an app on a phone, and works offline. You draw on a 16x16 grid, add frames to animate, and export a small PNG that carries its own settings (frame count, frame rate, brightness, gamma) inside the file. I'd originally put those in the file name, `knight_4fps_bright0.35_gamma2.2.png`, but the name was ugly and long, and nobody names files that way. If the editor can read the settings from the file's metadata, I couldn't see a reason to put them in the name too.
+The editor is a web page that runs from GitHub Pages, installs as an app on a phone, and works offline. You draw on a 16x16 grid, add frames to animate, and export a small PNG that carries its own settings (frame count, frame rate, brightness, and gamma, the curve that makes brightness steps look even) inside the file. I'd originally put those in the file name, but `knight_4fps_bright0.35_gamma2.2.png` is ugly and long, and nobody names files that way.
 
-**Photos and flat art need different imports.** A photo shrunk to 16x16 with the browser's default smoothing doesn't match what the player will do, so the editor does its own resize, checked against [Pillow](https://python-pillow.org/), a standard Python image library, on test images Claude ran, to within one level out of 255. At brightness 0.3, gamma (the curve that makes brightness steps look even) leaves only about 77 distinct LED levels, so dark gradients band unless the editor dithers, mixing neighboring levels to fake the in-between. Flat art needs the opposite: averaging muddies outlines, so that mode picks a few main colors first.
+**Photos and flat art need different imports.** At brightness 0.3 the panel has only about 77 distinct LED levels, so a photo's dark gradients band unless the editor dithers, mixing neighboring levels to fake the in-between. Flat art needs the opposite: averaging muddies outlines, so that mode picks a few main colors first.
 
 **Test it where people actually use it.** My first phone layout still failed on a real iPhone. It was a locked, no-scroll layout with the tools in a bottom dock, and it looked right at three simulated phone sizes. On the real phone, a finger on the grid painted instead of scrolling, and there was no other place to swipe. The fix removed code instead of adding it: the settings sheet became normal cards below the strip, and the page scrolls. I'd rated that layout 7.5 out of 10 while its settings couldn't be reached on a phone. A screenshot can't show you that.
 
@@ -105,9 +105,9 @@ The last one, the missile-defense scene, is what's playing on the real panel in 
 
 ![The editor talks to the ESP32-C3 over Wi-Fi, and the ESP32-C3 drives the 16x16 panel from GPIO6. The Raspberry Pi 5 drove the panel over SPI in the prototype.](/images/glow-grid-architecture.svg)
 
-The ESP32-C3 is the one that lives inside the case. It holds up to 96 sprites in its own storage (flash memory), with 40 preloaded, drives the panel directly, and serves its own copy of the editor over your home Wi-Fi. I wanted it to work from Safari on an iPhone, and browsers won't let a secure web page like the one on GitHub talk to an unsecured device on your home network, so the board hands you its own copy. Bluetooth was the other route; I dropped it, and this was the next option. Two buttons change what's showing: Next, and On/off. Holding On/off for five seconds opens Wi-Fi setup.
+The ESP32-C3 is the one that lives inside the case. It holds up to 96 sprites in its own storage (flash memory), with 40 preloaded, drives the panel directly, and serves its own copy of the editor over your home Wi-Fi. I wanted it to work from Safari on an iPhone, and browsers won't let a secure web page like the one on GitHub talk to an unsecured device on your home network, so the board hands you its own copy. Two buttons change what's showing: Next, and On/off. Holding On/off for five seconds opens Wi-Fi setup.
 
-**Why 96?** Part arithmetic, part product decision. A frame is 768 bytes (16 × 16 pixels × 3 colors). I capped a sprite at 16 frames, which makes the biggest one about 12 KB. The flash I set aside for sprites is about 1.4 MB. At the mix of sizes in my 40 example sprites, that's room for roughly 200, so flash isn't the usual limit, though it would fill up at about 87 if every sprite ran all 16 frames. The cap of 96 comes from RAM, the board's working memory: it keeps the list of sprite names there, and I cap that list. I started at 64, then raised it to 96 once I'd made almost 40 example sprites and the estimates showed there was room. The 16-frame cap was a product call about what a 16×16 panel is for: short loops, not video. It also matches the editor, which lays frames out in two rows of 8. I could have shrunk sprites to fit more of them, or dropped Wi-Fi and the served editor to free room. I kept the features.
+**Why 96?** Part arithmetic, part product decision. A frame is 768 bytes (16 × 16 pixels × 3 colors), and I capped a sprite at 16 frames because a 16×16 panel is for short loops, not video. The flash I set aside holds roughly 200 sprites at the mix of sizes in my 40 examples, or about 87 if every one ran all 16 frames. The cap of 96 comes from RAM, the board's working memory, where it keeps the list of sprite names. I could have dropped Wi-Fi and the served editor to free room. I kept the features.
 
 *Correction, December 22, 2026: this used to say the flash would fit roughly 400 sprites, which was wrong. The new numbers come from a simulation of the board's storage, not from filling a real one.*
 
@@ -115,7 +115,7 @@ The ESP32-C3 is the one that lives inside the case. It holds up to 96 sprites in
 
 Two problems came with putting a board with no screen on a home network: joining it safely, and telling two of them apart.
 
-**Part 1: joining without leaving a door open.** The 8-digit code started as a security question. A password printed on a label is the same on every unit, so anyone who owns one knows the password for all of them, and I didn't want to hand users a code anyway. But the board has a panel, so it can show the code itself.
+**Part 1: joining without leaving a door open.** A password printed on a label is the same on every unit, so anyone who owns one knows the password for all of them. But this board has a panel, so it can show a new password itself.
 
 Hold On/off for five seconds and the board starts its own WPA3 network (the current Wi-Fi security standard) with a random name and a random 8-digit password, drawn on the LED panel and kept in memory only, for five minutes at most. If you can read the code, you're standing in front of the device. That window was the part worth protecting, because the board is broadcasting a network anyone nearby could try to join. Once the board is on your home Wi-Fi, I left it open: anyone on that network can add or delete sprites. A sprite isn't sensitive or harmful, and you should keep your drawings on your computer or phone anyway, so a deleted one can be added back.
 
@@ -131,7 +131,7 @@ I tested setup on a Windows 11 PC and an iPhone. The iPhone opens the setup page
 
 ![The printed case from the side, back and front: the 12-degree cradle, the two buttons and barrel jack on the back, and the white diffuser cover, with the panel off](/images/glow-grid-case-real-photos.jpg "The real thing, panel off. The background is AI-replaced; the device is untouched.")
 
-The glow comes from the case, and the case was a list of things I wanted. I wanted the light to look like individual bright squares, a 2D pixel effect, not a smear, so a black grid sits on the panel and gives each LED its own square, and a thin white cover over the grid diffuses each LED into a soft pixel. The cover snaps on, so it's easy to hold in place. I wanted it to sit on a counter with the wires out of sight in the back, so a cradle tips the whole thing back 12 degrees. The ESP32-C3 gets its own tray in the back, so it stays put and is easy to replace, and the back has two buttons: on/off, and next sprite for when the board runs without the editor. None of the designs I started from had a place for the C3 or buttons.
+The case was a list of things I wanted. I wanted the light to look like individual bright squares, a 2D pixel effect, not a smear, so a black grid sits on the panel and gives each LED its own square, and a thin white cover over the grid diffuses each LED into a soft pixel. I wanted it to sit on a counter with the wires out of sight in the back, so a cradle tips the whole thing back 12 degrees. The ESP32-C3 gets its own tray in the back, so it stays put and is easy to replace. None of the designs I started from had a place for the C3 or buttons.
 
 The parts are generated by a Python script (`enclosure/build.py` in the repo), so once the geometry was right, which took the fifteen versions below, changing a hole or a clearance is a one-line edit; the photos are the parts as printed, in the silk PLA (a shiny filament) I had on hand. The design descends from three CC BY designs on Thingiverse: ["16x16 RGB Matrix"](https://www.thingiverse.com/thing:4127683) by The_Wrench_DIY, its [remix by chummer](https://www.thingiverse.com/thing:4459985), and the [one-part-frame remix by makeitworktech / Make It Work](https://www.thingiverse.com/thing:5737371). I used only the 10 mm LED spacing and 1 mm grid walls from those designs and built the rest from scratch. The Printables page is CC BY 4.0, and the code, editor, and example sprites are MIT.
 
@@ -139,7 +139,7 @@ The parts are generated by a Python script (`enclosure/build.py` in the repo), s
 
 The frame went through several versions. The change worth explaining is v7, because it taught me how a small geometry change shows up somewhere you aren't looking.
 
-I made the frame and the cradle 3 mm deeper because the wires on the C3 were sticking up into the back of the LED panel. I hadn't soldered them: I'd pushed each wire into its hole, so they stood up instead of lying flat. Soldering them flat would probably have fixed it, but I'd never soldered before and didn't want to ruin the board, so I fixed a problem I could undo. The lip that holds the grid was fine, so I left it and just made room for the wires. The lesson: a design fits the model of your parts, not your actual wiring, so print it, put everything in it, and expect to change the design after you see how you really wired it. The lip kept the same distance from the front (11.6 mm), which put it 24 mm from the back instead of 21.
+I made the frame and the cradle 3 mm deeper because the wires on the C3 were sticking up into the back of the LED panel. I hadn't soldered them: I'd pushed each wire into its hole, so they stood up instead of lying flat. Soldering them flat would probably have fixed it, but I'd never soldered before and didn't want to ruin the board, so I fixed a problem I could undo. The lesson: a design fits the model of your parts, not your actual wiring, so print it, put everything in it, and expect to change the design after you see how you really wired it. The lip that holds the grid kept the same distance from the front (11.6 mm), which put it 24 mm from the back instead of 21.
 
 ![Side sections of frame v6, v7 and v8: the lip stays 11.6 mm from the front, the distance to the back goes from 21 to 24 mm, and the v8 spring fingers are thicker](/images/glow-grid-frame-lip-v6-v7-v8.png)
 
@@ -151,9 +151,15 @@ The first fix Claude tried was wrong: it moved the lip toward the front, but the
 
 The desk cradle took 15 versions, more than the frame, for a part whose whole job is to sit there. Most of them were me designing something that looks good, not just something that works. Claude's first cradle was bulky, and its front lip covered the bottom row of LEDs; I had it lower the lip and raise the back to compensate. Then I wanted curves, then wording, then a snake, which Claude couldn't get right, or I couldn't explain. What I pictured, what I said, and what came out were three different things, and the only way to close the gap was to look at the print. Seven of my decisions were later reversed.
 
+## Tools & AI assist
+
+Same arrangement as the strip project, with more rules, because the project is bigger. I describe what I want and test the result on the real device. Claude writes the code, the build script, and the commits. We keep a journal and a feature tracker in a project folder, so a new session can pick up where the last one stopped.
+
+That covers the volume: the editor, the board firmware, the case generator. It did not cover being right. Claude made mistakes along the way, like moving the frame lip the wrong way in v7. So I had it build a test suite and add cases as we went. That caught some of the mistakes; the real phone and the real print caught the rest. The decisions were mine: keeping a sprite's settings inside the file instead of its name, having the board draw its own Wi-Fi password on the panel, and checking the layout on a real iPhone. I could only judge any of it by looking at the real thing.
+
 ## What I'd tell you before you build one
 
-The Printables page has a longer list of what I haven't verified (spring-finger force, how the cover's friction fit behaves on other printers, the cradle's tape and screws over time). Two things I'd say even if you read nothing else:
+The Printables page lists what I haven't verified. Two things I'd say even if you read nothing else:
 
 - **Don't copy my power wiring.** The jumpers on my unit are rated below what the panel can draw. What to use instead is in [the parts box](#what-youll-need).
 - **Load the firmware onto the ESP32-C3 on the bench before you close the case.** Its BOOT and RST buttons face the panel and can't be reached afterward.
@@ -177,9 +183,3 @@ The thick 5 V and ground lines carry the panel's current. Solder them or use ter
 ![The ESP32-C3 wiring diagram and build checklist](/images/glow-grid-wiring-checklist.jpg)
 
 If something doesn't work, [open an issue](https://github.com/dwooods/glow-grid/issues). The example sprites are all original, and I'd ask that remixes keep it that way.
-
-## Tools & AI assist
-
-Same arrangement as the strip project, with more rules, because the project is bigger. I describe what I want and test the result on the real device. Claude writes the code, the build script, and the commits. We keep a journal and a feature tracker in a project folder, so a new session can pick up where the last one stopped.
-
-That covers the volume: the editor, the board firmware, the case generator. It did not cover being right. Claude made mistakes along the way, like moving the frame lip the wrong way in v7. So I had it build a test suite and add cases as we went. That caught some of the mistakes; the real phone and the real print caught the rest. The decisions were mine: keeping a sprite's settings inside the file instead of its name, having the board draw its own Wi-Fi password on the panel, and checking the layout on a real iPhone. I could only judge any of it by looking at the real thing.
