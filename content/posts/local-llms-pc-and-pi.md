@@ -1,17 +1,25 @@
 ---
 title: "The Obvious Answer Was Wrong (Local LLMs on a PC and a Pi)"
 date: 2026-09-21
+lastmod: 2026-12-22
 draft: false
 tags: ["ai", "llm", "ollama", "raspberry-pi", "self-hosted", "benchmarking"]
 description: "Open-weight LLMs on a 12GB AMD PC and a Raspberry Pi 5: a silent GPU fallback, a VRAM cliff, a judge that graded a right answer wrong, six Pi crashes, and the verdict."
-summary: "I benchmarked open-weight LLMs on a Windows PC and a Raspberry Pi 5, and nearly every obvious answer turned out wrong, including a 'bigger' model that ran slower than no GPU at all."
+summary: "I benchmarked open-weight LLMs on a Windows PC and a Raspberry Pi 5, and nearly every obvious answer turned out wrong, including a 31B model that ran slower with the GPU's help than a 14B model did on the CPU alone."
 featuredImage: "/images/hero-pc-vs-pi.jpeg"
 featuredImagePreview: "/images/hero-pc-vs-pi.jpeg"
 ---
 
 I got laid off this month, and my closed-model subscription suddenly looked less like a convenience and more like a bill. So I tried running open-weight models on my own hardware, a Windows desktop with a 12GB AMD GPU and a Raspberry Pi 5 with no GPU at all, to see whether that's more than a curiosity.
 
-Almost every obvious answer turned out to be wrong. The model I thought was on the GPU was quietly running on the CPU. A bigger model ran slower than no GPU at all. The judge model grading the answers failed one that was right.
+Almost every obvious answer turned out to be wrong. The model I thought was on the GPU was quietly running on the CPU. A 31B model with the GPU's help ran slower than a 14B model on the CPU alone.
+
+The one that changed how I read every other number was the grading. I had one model judge the others' answers, and it scored the coding suite 15 out of 16. Claude and I checked the "failed" function by hand against the test's own three examples, and it was right on all three. The real score was 16 out of 16, and nothing about the 15 had looked wrong. [The full story is below](#testing-it-properly-what-an-automated-eval-harness-found).
+
+If you only came for the picks:
+
+- **PC (12GB AMD card):** `qwen3.5:9b` with `think: false`. It was one of the top scorers in [the quality suites](#testing-it-properly-what-an-automated-eval-harness-found), and [that one flag](#the-real-answer-to-whats-local-ttft-is-a-flag-not-a-gpu) cut the wait for a first word from as much as 84 seconds to about 2.4.
+- **Raspberry Pi 5 (8GB, overclocked to 3 GHz):** `llama3.2:3b` or `qwen2.5:3b`. Both ran at about 5.5 tokens per second and [didn't drop a case on the judge-free tests](#cpu-only-and-it-shows).
 
 The short version: the PC can do real work if you tune it right, the Pi can handle narrow, patient tasks, and the honest answer to "more than a curiosity?" is: only for the lightweight stuff.
 
@@ -25,14 +33,12 @@ The two machines weren't answering the same question. The PC was a test of wheth
 
 | | Windows PC ("DavidPC") | Raspberry Pi 5 |
 |---|---|---|
-| CPU | Intel Core i7-13700K | Broadcom BCM2712, 4× Cortex-A76 |
+| CPU | Intel Core i7-13700K | Broadcom BCM2712, 4× Cortex-A76, overclocked to 3 GHz (stock is 2.4) |
 | RAM | 128GB DDR | 8GB (7.87GB usable) |
 | GPU | AMD Radeon RX 6700 XT, 12GB VRAM | None — CPU-only |
 | Storage | NVMe SSD | NVMe |
 | OS | Windows 11 Home | Raspberry Pi OS (Debian 13 "trixie"), 64-bit |
 | Runtime | Ollama 0.34.1, exposed on `localhost:11434` | Ollama 0.34.1 |
-
-If you only read one section, read the one about the judge grading a right answer wrong, because that's the one that changed how I read every other number in this post.
 
 ## The PC
 
@@ -42,26 +48,28 @@ Everything in this section runs on the Windows desktop, the i7-13700K and the RX
 
 Ollama's default behavior on my machine was to quietly fall back to the CPU. That's easy to miss (it still generates text, just slowly), and it took a real benchmark run to notice: **6.88 tokens/sec** on `phi4:14b`, which is CPU-bound and painfully slow for anything interactive.
 
-The fix, since Ollama's GPU detection on AMD cards can be finicky, was three environment variables, set together:
+Here's what I changed, which is not the same as knowing what fixed it. I set three environment variables at once and restarted, and afterward the GPU was in use. I never tested them one at a time, so I can't tell you which one mattered, or whether it was just the restart. Two of them relate to the GPU or its memory:
 
 ```powershell
 [System.Environment]::SetEnvironmentVariable("HSA_OVERRIDE_GFX_VERSION", "10.3.0", "User")
 [System.Environment]::SetEnvironmentVariable("OLLAMA_NUM_PARALLEL", "1", "User")
-[System.Environment]::SetEnvironmentVariable("OLLAMA_ORIGINS", "*", "User")
 ```
 
-`OLLAMA_NUM_PARALLEL=1` stops Ollama from fragmenting VRAM across parallel request slots you don't need for single-user use; `OLLAMA_ORIGINS=*` opens CORS so local tools can talk to the server. Both are User-scope variables that survive a reboot with no startup script needed. One caveat: a Windows or AMD driver update can silently knock GPU acceleration back to CPU-only, so after any driver update it's worth a quick `ollama run qwen2.5:3b --verbose "hi"` to confirm `library=Vulkan` still shows up in the output.
-
-**Correction, caught in review.** My first draft said `HSA_OVERRIDE_GFX_VERSION` tells ROCm to target the RX 6700 XT, then told you to verify the fix by looking for `library=Vulkan`. Those can't both be right: that variable is ROCm-only, and Vulkan never reads it. Claude flagged the contradiction, so I checked the actual server log:
+Neither is a convincing explanation. `HSA_OVERRIDE_GFX_VERSION` is only read by ROCm, AMD's GPU computing software, and my server log shows Ollama using Vulkan instead:
 
 ```
-msg="dropping integrated GPU; to enable, set OLLAMA_IGPU_ENABLE=1" library=Vulkan compute=0.0 name=Vulkan1 description="Intel(R) UHD Graphics 770"
 msg="inference compute" library=Vulkan compute=0.0 name=Vulkan0 description="AMD Radeon RX 6700 XT" type=discrete total="12.0 GiB" available="11.2 GiB"
 ```
 
-Vulkan, not ROCm. (That `available="11.2 GiB"` is exactly where the next section's VRAM cliff sits.) The wrong explanation came from the Gemini session where I first fixed the GPU, and I carried it into this draft without checking. A small lesson about where confident-sounding paragraphs come from.
+(That `available="11.2 GiB"` is exactly where the next section's VRAM cliff sits.)
 
-So which variable actually fixed it? I don't know. I set all three at once, plus a restart, and never isolated one. My bet is `OLLAMA_NUM_PARALLEL=1`, because Ollama decides GPU vs. CPU from predicted memory need and fewer parallel slots shrink that estimate; `OLLAMA_ORIGINS` is pure CORS and can't be it. That's a hypothesis, so check `library=` in your own server log before crediting any of them.
+`OLLAMA_NUM_PARALLEL=1` keeps Ollama from reserving memory for parallel requests, but [1 is already the default](https://docs.ollama.com/faq), so setting it probably changed nothing.
+
+The third variable was `OLLAMA_ORIGINS=*`, and I've left it out of the commands on purpose. It has nothing to do with the GPU. It controls [which web origins can call Ollama](https://docs.ollama.com/faq) from a browser, and `*` allows all of them, so any website you visit could try. I don't remember why I set it. If a tool of yours needs it, list that tool's address instead of `*`.
+
+To check your own machine, look for `library=` in Ollama's server log (on Windows, `%LOCALAPPDATA%\Ollama\server.log`), or run `ollama ps` with a model loaded and see whether it says `100% GPU`. Do it again after any Windows or AMD driver update, which can silently knock you back to the CPU.
+
+*Correction, December 22, 2026: this section used to call all three variables "the fix" and bet on `OLLAMA_NUM_PARALLEL=1`. An earlier mistake, caught before publishing, was crediting `HSA_OVERRIDE_GFX_VERSION`. That came from the Gemini session where I first got the GPU working, and I believed it until Claude pointed out that the log says Vulkan. A small lesson about where confident-sounding paragraphs come from.*
 
 {{< admonition type="warning" title="FYI: two settings that made it worse" open=true >}}
 Claude later suggested two more "optimizations," `OLLAMA_FLASH_ATTENTION=1` and `OLLAMA_KV_CACHE_TYPE=q8_0`, to save VRAM. Neither had been tested on AMD/Vulkan, and together they dropped generation from 150 to 52 tok/s until I unset them, so test any optimization on your own hardware, even when the AI is the one suggesting it.
@@ -69,25 +77,29 @@ Claude later suggested two more "optimizations," `OLLAMA_FLASH_ATTENTION=1` and 
 
 ### The 12GB VRAM cliff
 
-Once the GPU was engaged, the difference was dramatic, but only up to a point, and the point matters more than I expected. (The last column compares every model to `phi4:14b`'s CPU-only number, the one CPU baseline I measured; read it for the ordering, not the decimals.)
+Once the GPU was engaged, the difference was dramatic, but only up to a point, and the point matters more than I expected. (The last column compares every model to `phi4:14b` on the CPU, the only CPU number I measured. It isn't a test of the same model with and without the GPU, so read it for the ordering, not the decimals.)
 
-| Model | Mode | VRAM | Tokens/sec | vs. CPU baseline |
+| Model | Mode | VRAM | Tokens/sec | vs. `phi4:14b` on CPU |
 |---|---|---|---|---|
 | `phi4:14b` | CPU only | 0GB | 6.88 | 1.0x (baseline) |
 | `qwen2.5:3b` | 100% GPU | ~2.0GB | **138.94** | ~20x |
 | `qwen3.5:9b` | 100% GPU | ~4.7GB | **17.98** | ~2.6x |
 | `deepseek-r1:14b` | 100% GPU | ~8.9GB | **8.32** | ~1.2x |
 | `gpt-oss:20b` | split (GPU+RAM) | >12GB | 11.28 | ~1.6x |
-| `gemma4:31b` | split (GPU+RAM) | >12GB | **~5.5** | **0.8x — slower than CPU-only** |
-| `qwen2.5-coder:32b` | split (GPU+RAM) | ~19GB | **4.25** | **0.6x — the new worst** |
+| `gemma4:31b` | split (GPU+RAM) | >12GB | **~5.5** | **0.8x** |
+| `qwen2.5-coder:32b` | split (GPU+RAM) | ~19GB | **4.25** | **0.6x, the new worst** |
 
-![Horizontal bar chart of generation speed for five models on the RX 6700 XT, colored by whether the model fits in 12GB VRAM or splits into system RAM, with a dashed CPU-only baseline at 6.88 tok/s; gemma4:31b and qwen2.5-coder:32b fall below the baseline](/images/chart-vram-cliff.png)
+![Horizontal bar chart of generation speed for five models on the RX 6700 XT, colored by whether the model fits in 12GB VRAM or splits into system RAM, with a dashed line at 6.88 tok/s for phi4:14b on the CPU; gemma4:31b and qwen2.5-coder:32b fall below that line](/images/chart-vram-cliff.png)
 
-*The same numbers as a picture. `qwen2.5:3b` (138.94 tok/s) is left off so the split-mode bars stay readable; the point is the two 31B+ models landing to the left of the no-GPU line.*
+*The same numbers as a picture. `qwen2.5:3b` (138.94 tok/s) is left off so the split-mode bars stay readable; the point is the two 31B+ models landing to the left of the line for a 14B model with no GPU.*
 
-Everything that fits in the 12GB of VRAM is fast. Past roughly 11.2GB, Ollama starts splitting layers into system RAM over the PCIe bus, and the slowdown isn't gentle: `gpt-oss:20b` still beat the CPU baseline in split mode, but `gemma4:31b` ran slower than a smaller model on CPU alone.
+Fitting in VRAM helps, but it doesn't guarantee speed. `deepseek-r1:14b` fits and managed only 8.32 tok/s, while `gpt-oss:20b` spills over and got 11.28. Past roughly 11.2GB, Ollama starts splitting layers into system RAM over the PCIe bus, and the biggest models paid for it: `gemma4:31b` ran slower than the smaller `phi4:14b` did on the CPU alone.
 
-`qwen2.5-coder:32b` settled an argument with someone else's AI. Gemini had called a 32B model on this rig a reasonable "CPU/RAM hybrid," since 128GB of RAM would "easily handle" the overflow, just "slightly slower." One quick run said otherwise: 4.25 tok/s, worse than CPU-only and the worst split-mode number in the whole project.
+One number here doesn't match a later one. `qwen3.5:9b` shows about 18 tok/s in this table and about 62 at small context sizes in [the haystack test](#how-far-can-you-actually-push-context-a-needle-in-a-32000-token-haystack) further down. Both runs were fully on the GPU, and I don't know why they differ. Speed fell as the context grew in that later test, so the context setting is one suspect, but the repo doesn't record what it was for this table.
+
+*Correction, December 22, 2026: this section used to say that everything that fits in VRAM is fast, and that the 31B model was slower than using no GPU at all. My own table contradicts the first, and I never ran the 31B model without the GPU, so I can't claim the second.*
+
+`qwen2.5-coder:32b` settled an argument with someone else's AI. Gemini had called a 32B model on this rig a reasonable "CPU/RAM hybrid," since 128GB of RAM would "easily handle" the overflow, just "slightly slower." One quick run said otherwise: 4.25 tok/s, slower than `phi4:14b` on the CPU and the worst split-mode number in the whole project.
 
 What I took from it:
 
@@ -167,7 +179,9 @@ With the voice assistant finally working, time to first word was awful: 14 to 84
 | | `qwen3.5:9b`, reasoning on (default) | `qwen3.5:9b` + `think: false` | `qwen2.5:3b` (no reasoning) |
 |---|---|---|---|
 | Time to first word | 14.4s – 83.6s | 2.39s – 2.47s | **2.13s – 2.16s** |
-| Answers materially wrong | 0 of 5 (one fabricated detail, see above) | 0 of 5 | **2 of 5** |
+| Answers materially wrong | 0 of 5 | 0 of 5 | **2 of 5** |
+
+"Materially wrong" means the main answer was wrong. It doesn't count the invented "Plus" RAM tier from the last section, where `qwen3.5:9b` with reasoning on got the year right and made up the detail next to it. Count invented details as errors and that first column is 1 of 5.
 
 A second, easier batch of questions shows where the time goes:
 
@@ -177,7 +191,7 @@ A second, easier batch of questions shows where the time goes:
 
 What to take from this:
 
-- **Most of the wait is invisible thinking.** With reasoning on, 81–99% of every turn happened before the first word. The model itself generates at a normal ~18 tok/s.
+- **Most of the wait is invisible thinking.** With reasoning on, 81–99% of every turn happened before the first word. The model itself generated at ~18 tok/s in these runs.
 - **One field fixes it.** `"think": false` cut time to first word 6–30x, with no quality drop I could see on the questions I tried.
 - **Speed benchmarks won't catch this.** Reasoning and non-reasoning modes generate at the same tok/s, so every tok/s number earlier in this post misses it. The difference is how much gets generated before you see anything.
 - **Going smaller isn't the fix.** `qwen2.5:3b` had the fastest time to first word in the whole project, but only by a quarter second, and it got two of the five answers wrong, arithmetic included. The flag was the right lever, not the model size.
@@ -212,7 +226,16 @@ One loose thread: my two runs at 8K disagree (~400 vs. ~470 tok/s prefill, ~40 v
 
 ## The Raspberry Pi 5
 
-Everything in this section runs on the Pi 5: 8GB RAM, no discrete GPU, CPU-only inference.
+Everything in this section runs on the Pi 5: 8GB RAM, no discrete GPU, CPU-only inference, overclocked to 3 GHz.
+
+{{< admonition type="warning" title="Correction, December 22, 2026: my Pi was overclocked" open=true >}}
+I ran every Pi test in this post with the CPU overclocked to 3 GHz, and the original version never said so. A stock Pi 5 [runs at 2.4 GHz](https://www.tomshardware.com/news/overclocking-raspberry-pi-5). That matters in two places:
+
+- **Speeds.** The Pi numbers below are overclocked numbers. Don't expect a stock board to beat them.
+- **Crashes.** The overclock may have caused the resets, or helped cause them. So may the heat. The data below can't separate the two.
+
+I also claimed too much from one logged crash. I wrote that active cooling isn't enough on a Pi 5, that this cooler holds 7 W "indefinitely," and that the crash was "closer to deterministic" than random. What I have is a minute and a half at about 7 W, one reset at about 12 W, and one overclocked board. The text below is fixed to match.
+{{< /admonition >}}
 
 ### CPU-only, and it shows
 
@@ -228,7 +251,7 @@ No GPU means every model lives or dies by the Pi's ~17GB/s memory bandwidth, so 
 
 What I'd want someone to know before testing their own Pi:
 
-- **Don't trust the published speeds.** Every vendor estimate was optimistic; real speeds landed at 37–81% of the number on the box.
+- **Don't trust the published speeds.** Every vendor estimate was optimistic; real speeds landed at 37–81% of the published number, and that's with the overclock.
 - **File size predicts speed, not parameter count.** Tokens per second times file size in GB came out at roughly 11 for all six models, so the smallest file (`qwen2.5:1.5b`, 0.99GB) was the fastest, ahead of a "1B" model.
 - **The fastest model was the weakest.** `qwen2.5:1.5b` came last or tied for last on every quality suite. `llama3.2:3b` and `qwen2.5:3b`, at about half its speed (~5.5 tok/s), were the only two that didn't drop a case on the judge-free tests, so they're my picks.
 - **One model at a time.** Six models through 8GB of RAM forced constant load/evict cycles, and under that pressure a model can return completely empty output even though it works fine alone. `OLLAMA_MAX_LOADED_MODELS=1`, the setting I said would come back to bite me, had never been set on the freshly reinstalled Pi, and without it the first run stalled with two models loaded at once. If you set it with `systemctl edit`, include the `[Service]` header, or systemd silently ignores the line.
@@ -237,17 +260,17 @@ The full speed tables, the per-suite results and the memory-pressure details are
 
 ### Six crashes and a watchdog: closing out the Pi's vision suite
 
-The Pi's vision suite, the same receipt-extraction workload from the PC showdown above, was supposed to be a quick coda to the speed and quality tables. It turned into the most disruptive week of the whole project, because the assumption I walked in with was backwards: an active cooler is not a fix for sustained CPU-bound inference on a Pi 5. It's a mitigation, and there's a real difference.
+The Pi's vision suite, the same receipt-extraction workload from the PC showdown above, was supposed to be a quick coda to the speed and quality tables. It turned into the most disruptive week of the whole project, because I walked in assuming an active cooler meant I could stop thinking about heat. On my overclocked Pi, it didn't.
 
 The Pi has had Raspberry Pi's own Active Cooler (heatsink plus fan) installed since before any benchmarking began, confirmed present and spinning every time I checked.
 
 ![Raspberry Pi 5 with the official Active Cooler (heatsink and fan) mounted](/images/pi5-active-cooler.jpeg)
 
-*The Pi 5 with its Active Cooler on, present and spinning through all six crashes below. Necessary, it turned out, but not sufficient.*
+*The Pi 5 with its Active Cooler on, present and spinning through all six crashes below. It wasn't enough on this board at 3 GHz.*
 
 Running the six-case, two-model matrix anyway produced six hard, silent reboots: some fast and with no warning, some after cycles of visible throttling. My first guess was power, so I logged per-rail voltage with `vcgencmd pmic_read_adc` through several crashes; every rail held steady. My second guess, that the cooler had this covered, I'd half-written into a draft before retracting it: the fan was spinning through all six crashes, single-model runs included. And since the board survived an 80.7°C peak while other runs died in the same 79–86°C band, there was no clean trip point. My best read at the time: crashes were probabilistic near that range, and I didn't know what separated a crash from a clean run.
 
-After the fourth crash, Claude asked me directly whether we were done; the honest answer was no, the vision suite still had no trustworthy result. I pushed back before it went further: *"This keeps crashing, so not sure we are going to get the results we want. We might want to summarize as not possible to complete unless you have other ideas."* Rather than agreeing to close it out, Claude came back with three options: split the two-model matrix into single-model runs with checkpointing (cheapest, try first), build a software watchdog that kills the process and lets the board cool before the danger zone, or swap in a more aggressive third-party cooler. That third one I killed myself, and not on technical grounds: I wasn't going to spend money on a different cooler for a hobby project. The postscript below says that was probably the right lever. It was still not happening. Plan: single-model split first since it's basically free, watchdog only if that wasn't enough.
+After the fourth crash, Claude asked me directly whether we were done; the honest answer was no, the vision suite still had no trustworthy result. I pushed back before it went further: *"This keeps crashing, so not sure we are going to get the results we want. We might want to summarize as not possible to complete unless you have other ideas."* Rather than agreeing to close it out, Claude came back with three options: split the two-model matrix into single-model runs with checkpointing (cheapest, try first), build a software watchdog that kills the process and lets the board cool before the danger zone, or swap in a more aggressive third-party cooler. That third one I killed myself, and not on technical grounds: I wasn't going to spend money on a different cooler for a hobby project. The postscript below suggests it might have helped. It was still not happening. Plan: single-model split first since it's basically free, watchdog only if that wasn't enough.
 
 It wasn't enough, so: the watchdog. Monitor temperature, kill the inference process before the danger zone, let the board cool, resume. Claude's first version shipped with two bugs worth knowing about if you're scripting anything similar around `promptfoo`: a naive PID kill that missed the child processes `npx` actually spawns, and a success/failure check that misclassified a clean kill-and-resume cycle as a failure (both are written up in the repo's `FINDINGS.md`). With both fixed, the watchdog worked exactly as designed; I could prove it killed and resumed correctly.
 
@@ -261,17 +284,17 @@ It still wasn't usable for `qwen3-vl:2b`: that model's normal time per case was 
 
 The story the one-second data tells is not the one I'd been telling. `minicpm-v4.6` ran first, and the board didn't care: the main chip (the SoC) drew about 6.8 amps at 67°C, with the fan at 6,400 RPM, for a minute and a half. Then the suite swapped to `qwen3-vl:2b`, and the chip went from 60°C to 80°C in six seconds (twenty degrees in the time it takes to read this sentence), then settled at 11.5 amps, roughly 12 W, with the fan pinned at its maximum of 8,774 RPM and the firmware's temperature limit switching on and off for 11 of the last 24 seconds. Twenty-nine seconds after the swap, the last row. Peak 84.5°C.
 
-The power was steady. The 5 V input stayed between 4.97 and 5.32 V the whole run (the low-voltage warning trips at 4.63), and the chip's core supply held 1.0 V while delivering 12 amps. Memory wasn't the problem either: 3.5 GB free, nothing pushed out to disk. Not the power supply, not memory — the same conclusion as before, now with numbers attached. And the finding that reframed this section for me: the highest current of the entire run, 15.2 amps, was `minicpm-v4.6`'s load spike at the one-minute mark, and the board shrugged it off. What killed it was `qwen3-vl:2b` holding 12 W for half a minute. Not a spike — a sustained load about 70% higher than the other model in the same suite, on a cooler whose ceiling sits somewhere between the two.
+The power was steady. The 5 V input stayed between 4.97 and 5.32 V the whole run (the low-voltage warning trips at 4.63), and the chip's core supply held 1.0 V while delivering 12 amps. Memory wasn't the problem either: 3.5 GB free, nothing pushed out to disk. Nothing in the log points to the power supply or to memory, the same conclusion as before, now with numbers attached. And the finding that reframed this section for me: the highest current of the entire run, 15.2 amps, was `minicpm-v4.6`'s load spike at the one-minute mark, and the board shrugged it off. What came right before the reset was `qwen3-vl:2b` drawing roughly 12 W for most of its last 25 seconds: not one spike, but a sustained load about 70% higher than the other model in the same suite.
 
 ![htop on the Raspberry Pi at 00:51:36 uptime: all four CPU cores at 100%, four llama-server processes at the top of the process list, the thermal logger script a few rows below them.](/images/pi-htop-at-reset.png)
 
 *`htop` at 00:51:36 uptime, which works out to the last second in the CSV. The board reset before the next refresh.*
 
-So "probabilistic near that range" was me not having enough data. It's closer to deterministic than that: this cooler holds about 7 W indefinitely and does not hold about 12 W, and which of your models is the 12-watt one is not something the model card tells you.
+So "probabilistic near that range" was me not having enough data, and I still don't have much. In the one run I logged, about 7 W for a minute and a half was fine, and about 12 W ended in throttling and then a reset in under half a minute. That's better evidence than temperature alone. It doesn't give me the cooler's exact limit, and it doesn't prove what triggered the reset: the heat, the 3 GHz overclock, or the two together. What I can say is that two models in the same suite put very different loads on the board, and which one is the 12-watt one is not something the model card tells you.
 
-Two things I'm leaving open, because they are. First, Linux reported the CPU still at full speed, 3000 MHz, in every second the temperature limit was on, when it should have been slowing down. Either the firmware hadn't reacted yet, or Linux's speed reading lags behind what the firmware actually did. I don't know which; asking the firmware directly (`vcgencmd measure_clock arm`) is the next test. Second, the system log has no trace of the reset at all: Raspberry Pi OS keeps that log in memory by default, so a hard reset wipes it. The only record of those 29 seconds exists because the logger forced every line onto the disk as it went. If you're going to crash a Pi on purpose, do that, and make the system log permanent first (`sudo mkdir -p /var/log/journal`).
+Two things I'm leaving open, because they are. First, Linux reported the CPU still at its full overclocked speed, 3000 MHz, in every second the temperature limit was on, when it should have been slowing down. Either the firmware hadn't reacted yet, or Linux's speed reading lags behind what the firmware actually did. I don't know which; asking the firmware directly (`vcgencmd measure_clock arm`) is the next test. Second, the system log has no trace of the reset at all: Raspberry Pi OS keeps that log in memory by default, so a hard reset wipes it. The only record of those 29 seconds exists because the logger forced every line onto the disk as it went. If you're going to crash a Pi on purpose, do that, and make the system log permanent first (`sudo mkdir -p /var/log/journal`).
 
-The practical upshot for anything I build on this board: active cooling is necessary, but treating it as sufficient was the mistake that cost the week. Any real product running sustained inference on a Pi 5 needs an application-level watchdog and auto-restart designed in from the start, tuned per-workload, not borrowed from this one, and with the per-model power draw measured first, since the postscript says the difference between "fine indefinitely" and "dead in 29 seconds" was which model was loaded. The kill-window mismatch that sidelined the watchdog for `qwen3-vl:2b` is the reminder: "the watchdog works" and "the watchdog works for this model's timing" are two different claims, and only one matters in production.
+The practical upshot for anything I build on this board: treating active cooling as sufficient was the mistake that cost the week. The clock speed is the first thing to rule out. After that, anything running sustained inference on it needs each model's power draw measured first, plus an application-level watchdog and auto-restart designed in from the start and tuned per workload, not borrowed from this one. The kill-window mismatch that sidelined the watchdog for `qwen3-vl:2b` is the reminder: "the watchdog works" and "the watchdog works for this model's timing" are two different claims, and only one matters in production.
 
 There's no Pi project waiting on any of this, for what it's worth — I wanted to know what the board could do, and now I do.
 
@@ -289,20 +312,20 @@ If you want one pick per machine: `qwen3.5:9b` with `think: false` on the PC, an
 
 | What I assumed | What the test found |
 |---|---|
-| The GPU just needs the right env var | Three vars and a restart fixed it; which one did the work is still unknown |
-| Bigger model, better answers | Past 12GB, a 31B model ran slower than no GPU at all |
+| The GPU just needs the right env var | I changed three and restarted, and the GPU came on; I still don't know what did it |
+| Bigger model, better answers | Past 12GB, a 31B model ran slower than a 14B model on the CPU alone |
 | The coding model is the agent model | It never populates `tool_calls`; the "chat" models went 4 for 4 |
 | An automated judge is objective | It failed a correct function, and nothing about the score gave it away |
 | The OCR model wins at OCR | It can't stop talking; the generalist won |
 | Smaller model, faster and good enough | Fastest TTFT in the project, two wrong answers out of five |
 | 256K context means 256K usable | 40x worse TTFT and 5x worse throughput at an eighth of that, with VRAM flat |
 | The fastest Pi model is the pick | It was the weakest on every quality suite |
-| Active cooler, problem solved | It holds 7 W indefinitely and not 12 W, and which model draws 12 W isn't on the model card |
+| Active cooler, problem solved | My overclocked Pi ran fine at about 7 W, then reset within half a minute of loading a model that drew about 12 W |
 | The watchdog works, so it's fixed | It works; it kills this model's normal cases before they finish |
 
 If you want to run any of this yourself rather than take my numbers on faith, the repo has everything: the promptfoo suites for both machines, the receipt images and encoder script behind the vision tests, the voice assistant script, and a `FINDINGS.md` with the full data behind every table above; the README covers PC and Pi setup separately since the env vars and model lists differ. The one-second thermal/power logger and the actual crash data behind the postscript above live in `benchmarks/pi-crash-capture/`. [github.com/dwooods/local-llm-benchmark](https://github.com/dwooods/local-llm-benchmark)
 
-**So — more than a curiosity?** Not really. Not as a replacement for the closed models I started this post living inside of, and not on the hardware most people have. A 12GB card is a perfectly respectable GPU by any non-AI standard, and it caps you at roughly 13B parameters; a 13B model is a long way from ChatGPT or Claude on anything open-ended (that's two years of daily use talking, not a suite I ran), and the price of "free" is a tuning tax (env vars, `num_ctx`, `think: false`, a driver update that can silently undo all of it) plus a model that, asked a simple factual question, invented a Raspberry Pi product tier that doesn't exist.
+**So — more than a curiosity?** Not for me, not on this hardware. I didn't replace my subscription. A 12GB card is a perfectly respectable GPU by any non-AI standard, and it caps you at roughly 13B parameters; a 13B model is a long way from ChatGPT or Claude on anything open-ended (that's two years of daily use talking, not a suite I ran), and the price of "free" is a tuning tax (env vars, `num_ctx`, `think: false`, a driver update that can silently undo all of it) plus a model that, asked a simple factual question, invented a Raspberry Pi product tier that doesn't exist.
 
 Where local does earn its place is the lightweight, narrow stuff: the receipt-extraction pipeline from this post, pointed at a folder of scanned invoices instead of six test photos, running on a Pi with no API bill and no data leaving the house, or a voice assistant that only has to answer short questions, or a small fixed set of actions on a Pi. Work where "good enough, and no data leaves the building" beats "best possible answer."
 
