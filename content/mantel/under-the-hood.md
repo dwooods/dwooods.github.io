@@ -96,7 +96,7 @@ on 127.0.0.1 except the photo upload page, which is the only port open to the ho
 {.wide}
 
 One more Durable Object, `FamilyRoom`, holds no credential at all: it's the shared room for polls and trivia, and
-it keeps the Today in history lines. Daily word games and the arcade best scores stay on the Pi.
+it keeps the Today in history lines. Daily word games, chess games and the arcade best scores stay on the Pi.
 
 A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Revoke its service token in
 Cloudflare.
@@ -204,10 +204,11 @@ the home Wi-Fi only) and USB sticks, and an add-only copy goes to R2.
 The slideshow plays from the Pi's own copy, so it keeps working when the NAS is asleep or the internet is down. The
 backup can add photos but never delete them.
 
-**Why not Skylight's photos:** Skylight's photo screensaver is a Plus feature, and there is no integration Mantel can
-use for it: skylight-mcp can list photo albums, but nothing reads or adds the photos themselves. We already keep the
-family's photos in [Synology Photos](https://www.synology.com/en-us/dsm/feature/photos) on our NAS, so Mantel mirrors
-a folder from there instead, and phone uploads and USB sticks fill the gap for a home without a NAS.
+**Why not Skylight's photos:** Skylight's photo screensaver is a Plus feature, and skylight-mcp can't show Skylight's
+photos live (each link is signed and expires within about a week). Its `photos export` command copies them into a folder
+instead, once or on a schedule. We point it at our
+[Synology Photos](https://www.synology.com/en-us/dsm/feature/photos) album, which Mantel already mirrors, so they join
+the slideshow like any other photos. Phone uploads and USB sticks fill the gap for a home without a NAS.
 
 **The NAS side.** The NAS copies the family's photo folder hourly to a read-only mirror the Pi mounts. Photos
 deleted on the screen go back as requests, and only a root-only script on the NAS acts on them. The Pi's photo job
@@ -245,6 +246,14 @@ The same service resizes the recipe and app viewer's window on each turn. One li
 
 **Is there a tilt sensor?** Not yet, and adding one isn't only hardware. The picture, the touch and the layout would already follow a turn, but a sensor needs a small code change: a reader on the Pi that waits for the screen to stop moving before turning it, the calendar page following that turn (today the Settings switch would show the old value), and an "Automatic" choice so the switch and the sensor don't fight.
 
+### Volume
+
+{{< status works "since 20 Dec" >}} The level is a screen setting saved on the Pi, so it survives a reboot. The page asks a small service on the Pi to set the Pi's main sound output (`wpctl`), and that service checks the level every 10 seconds and puts it back if it moved: a monitor that reconnects comes back at full.
+
+{{< flow steps="person:Tap − or + on the phone's House page|cloud:The Worker keeps the request|home:The Pi picks it up, checking every 10 seconds|home:The sound output changes" >}}
+
+Pause and Play reach only the music app's own browser window, never the doorbell's.
+
 ### Sleep and wake
 
 {{< status works >}} {{< status unproven "the browser watchdog" >}} Off means off: the monitor really goes to standby.
@@ -263,7 +272,7 @@ The same service resizes the recipe and app viewer's window on each turn. One li
 
 ### Slow Wi-Fi fixes itself
 
-{{< status unproven >}} Installed since 13 Dec, and in four days the Wi-Fi hasn't stalled once, so it hasn't had to act yet. The Pi asks the router as well as the internet. A silent router means the Pi's own link is stuck, so it acts. A router that answers while the internet is dead means an outage, so it waits. The story is in [the blog post](/posts/mantel-digital-calendar/).
+{{< status unproven >}} Installed on 13 Dec, and the Wi-Fi hasn't stalled since (as of 21 Dec), so it hasn't had to act yet. The Pi asks the router as well as the internet. A silent router means the Pi's own link is stuck, so it acts. A router that answers while the internet is dead means an outage, so it waits. The story is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< flow steps="home:Test download every 15 minutes, and ping the router every minute in between|home:Router silent for about 3 minutes|home:Reload the Wi-Fi driver|home:Reboot only if that didn't help (at most once a day)" >}}
 
@@ -277,8 +286,8 @@ The rule everywhere is fail closed: show a clear stale or signed-out state, neve
 never say "Nothing planned" when the truth is "couldn't read".
 
 **With no internet at all:** the calendar shows the last good week for up to 6 hours, and the slideshow keeps playing
-from the Pi's own copy. Weather hides after 3 hours. Daily word, Lightkeeper and Duck Dash run entirely on the Pi,
-scores included, so they carry on as normal. The dad jokes are a hand-picked list stored on the Pi, so they keep their
+from the Pi's own copy. Weather hides after 3 hours. Daily word, Lightkeeper, Duck Dash and Chess run entirely on the Pi,
+scores and saved games included, so they carry on as normal. The dad jokes are a hand-picked list stored on the Pi, so they keep their
 turn on the corner card. Quotes stay on the last set that arrived. Today in history falls back to a hand-read snapshot
 that ships with Mantel. Countdowns keep the last list the screen read and keep counting down on the screen's own clock.
 Polls stay on screen, but a vote is refused. Trivia stops, because the game lives in Cloudflare. Texts, House, the
@@ -326,13 +335,13 @@ Pi's files change, but waits while someone is using it.
 | One skylight-mcp package, used as an MCP server and as a library | Mantel's own Skylight client | One reverse-engineered client to keep working, not two |
 | All sign-ins in a Cloudflare Worker's Durable Objects | Keys on the Pi | A stolen Pi holds no calendar or smart-home keys; one place refreshes each token |
 | Cloudflare Access in front of everything | Mantel's own logins | Family email sign-in and a revocable service token, with no passwords to store |
-| `workers.dev`, no custom domain | The Worker on a custom domain | Nothing to gain, and Access, bookmarks and redirects would all move |
+| `workers.dev` first, then our own address for the phones | Only the `workers.dev` address | Easier to type and remember on a phone; same Access application, so nothing else moved |
 | Preview, then commit, with a read-back | Write and hope | Writes reach other people's phones; never a duplicate, never a blind retry |
 | Google Voice, Gmail, Email Routing for texts | A rented SMS number | Free, and needs no phone left on |
 | Nest and Tuya direct from the Worker | Home Assistant | No extra box to run; the keys sit beside the others |
 | A Personal-type Google project | A Testing app or Google's review | No 7-day sign-out and no review |
 | ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route we found that still delivers in real time |
-| Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photos have no integration to use; a local copy works with the NAS off or the internet down |
+| Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photo links expire within about a week; a local copy works with the NAS off or the internet down |
 {.wide}
 
 ## Coming next, under the hood
@@ -345,15 +354,16 @@ A build log, not a promise.
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 
-**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right.
+**Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right. Chess is the exception to the frame rate: a 3D board drawn with Three.js, which draws only while something moves, with a Faster graphics setting for a slow GPU. The computer player runs in the background on the Pi, so the board stays smooth while it thinks.
 
 **Trivia and polls.** They work the other way round from each other. In trivia, the screen shows the question and everyone answers on their own phone; the game runs in the `FamilyRoom` Durable Object. A poll is asked on a phone but voted on the screen, by name, so the screen can stop double votes and knows when everyone is done. Nothing checks who taps a name. It's a family screen, and that was a choice.
 
 ### Recently shipped
 
+- {{< status live >}} [Chess](/mantel/play/#chess) in 3D, for two at the screen or against the computer, with saved games.
 - {{< status live >}} [Portrait](/mantel/features/#portrait): turn the screen on its mount and pick Top left or Top right in Settings. Every screen has a portrait layout. On our screen since 18 Dec.
 - {{< status live >}} [Family countdowns](/mantel/features/#countdowns): anyone adds one from their phone ("8 sleeps to Christmas"), a chip sits beside today's date on the screen, tapping it opens a ticking clock, and the big day gets a morning celebration. On our screen since 17 Dec.
-- {{< status live >}} Dad jokes and quotes take turns with Today in history on the screensaver's corner card, from a hand-picked list of 419 jokes.
+- {{< status live >}} Dad jokes and quotes take turns with Today in history on the screensaver's corner card, from a hand-picked list of 890 jokes.
 - {{< status live >}} [Lightkeeper](/mantel/play/#lightkeeper) and [Duck Dash](/mantel/play/#duck-dash), our first two touch games.
 - {{< status live >}} [Today in history](/mantel/features/#today-in-history) now reads Wikipedia's On This Day feed, and real days now show on our screen.
 - {{< status live >}} [Family polls](/mantel/play/#family-polls), voted on the screen by name.
@@ -363,7 +373,7 @@ A build log, not a promise.
 - {{< status live >}} Plex no longer stutters on its first play.
 - {{< status live >}} The screen now sits on our kitchen counter, on its printed stand with the Pi case on the back.
 - {{< status live >}} A CPU and temperature log that records every 30 seconds, so "why was it slow last night?" has an answer.
-- {{< status live >}} Volume that stays at full when the monitor reconnects.
+- {{< status live >}} Volume on the screen and the phone, and the level holds even when the monitor reconnects.
 - {{< status live >}} Add a calendar by link from any phone.
 - {{< status live >}} Security hardening on the Pi itself, following the checklist in [Build your own](/mantel/setup/).
 

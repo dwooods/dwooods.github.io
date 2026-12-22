@@ -148,13 +148,15 @@ Never copy a Skylight token from another app. Refresh tokens work once, so the f
 Every host name, address and id below is a placeholder: `mantel-worker.your-subdomain.workers.dev`, `example.com`,
 `your_team.cloudflareaccess.com`.
 
-The Worker does not have a custom domain. It runs on its `workers.dev` address with Cloudflare Access switched on
-for that route. Mantel needs a domain for one reason: texts to Mantel need Cloudflare Email Routing, and Email Routing
-needs a domain on Cloudflare.
+The Worker runs on its `workers.dev` address with Cloudflare Access switched on for that route, and that's all Mantel
+needs. A domain on Cloudflare is optional and adds two things: texts to Mantel, which need Cloudflare Email Routing, and
+an easier address for the phone app.
 
 ![Cloudflare setup: the Worker on workers.dev behind an Access application with Family and Pi display policies, and a domain used only for Email Routing](/images/mantel/mantel-domain-dns-access.svg)
 
-What had to be set up, in order:
+The diagram shows `workers.dev` only. An address of your own (step 6) is a second host name on the same Access application.
+
+What to set up, in order (steps 4 to 6 are optional):
 
 1. **Deploy the Worker** to `mantel-worker.your-subdomain.workers.dev`. With Access not yet configured, it refuses
    everything, which is the point.
@@ -163,10 +165,15 @@ What had to be set up, in order:
    and deploy again.
 3. **Make a service token for the Pi** and add a **Service Auth** policy to the same Access application, not a second
    application. Cloudflare recommends strict service token mode, so a bad token gets a 401 instead of a login page.
-4. **Buy a domain on Cloudflare Registrar** and turn on **Email Routing**,
+4. **For texts, buy a domain on Cloudflare Registrar** and turn on **Email Routing**,
    which adds the MX and SPF records. A `mantel@example.com` address first forwards to Gmail to catch Gmail's
    confirmation code, then is switched to **Send to a Worker**.
 5. **Add the Worker's address as the Google OAuth redirect** for Nest (`/app/setup/home/nest/done`).
+6. **Give the phone app its own address (optional)**, such as `mantel.example.com`, on a domain whose DNS is on
+   Cloudflare. Add it to the existing Access application as a second public hostname first, then add it to the Worker as
+   a custom domain, so the address is never up without a sign-in in front of it. Don't make a second application: the
+   Worker would refuse its sign-ins. The `workers.dev` address keeps working, and each phone signs in once on the new
+   one. [Guide, your own address](https://github.com/dwooods/mantel/blob/main/docs/deploy.md#7-your-own-address-for-the-phone-app-optional).
 
 Where the values go: your own copy of the config, `wrangler.local.jsonc`, which git ignores. An excerpt of the template, placeholders and all:
 
