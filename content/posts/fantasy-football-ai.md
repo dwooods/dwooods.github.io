@@ -1,6 +1,7 @@
 ---
 title: "Building a Fantasy Football Co-Manager with Claude"
 date: 2026-09-14
+lastmod: 2026-12-22
 draft: false
 tags: ["fantasy-football", "sleeper", "mcp", "cloudflare-workers", "claude", "typescript"]
 description: "How I connected our family Sleeper league, a custom FantasyPros MCP server on Cloudflare Workers, and a Claude Project into a fantasy football co-manager — and learned that AI is pretty good at making dad life easier."
@@ -19,13 +20,7 @@ The actual appeal was never the competition — it's the trash talk and the excu
 
 So instead of learning to actually manage a fantasy team properly, I decided to get better at building AI tools and see if one could manage it for me.
 
-Jury's still out on whether that actually worked.
-
-{{< admonition type="note" title="Update, November 13" open=true >}}
-The jury is back. After nine games I'm 4–5, fourth in the eight-team league, and I expect to lose this week.
-{{< /admonition >}}
-
-Through week 3, I'm 1–2 and sitting fifth in an eight-team league.
+I finished 6–8 and lost in the first playoff round. [What the numbers say is below](#lessons-learned-the-final-score).
 
 But I did end up with a pretty fun experiment: I connected our family Sleeper league to Claude, gave Claude a persistent memory of our league, and built an MCP server so it could pull real FantasyPros rankings, projections, player news, and injury information. The goal wasn't to build some superhuman fantasy football optimizer. It was much simpler: **could I use AI to make managing our league easier — and maybe have a little more fun doing it?** It turns out the answer is yes.
 
@@ -101,7 +96,7 @@ The API is not the product.
 
 The product is getting the job done.
 
-Since then, Claude has been reading Sleeper's API through a fetch tool, so the screenshots are mostly retired.
+Since then, Claude has been reading Sleeper's API directly, so the screenshots are retired. While updating this post in December, it downloaded that full player database in one piece, all 14.7 MB of it. The API won eventually. It just took three months.
 
 ## The plumbing: the MCP server
 
@@ -127,9 +122,9 @@ The only question left was whether any of this actually made managing my team ea
 
 ### Trading from a position of knowledge, not vibes
 
-My starting tight end, Harold Fannin, had zero insurance behind him — a real problem in our league because we have two FLEX spots, which makes roster depth more important. The Project notes already had a picture of the other seven rosters: my nephew Gavin was sitting on two good tight ends, and I had surplus WR depth. So we traded Jaylen Waddle for Kyle Pitts. Both teams needed exactly what the other team had.
+My starting tight end, Harold Fannin, had zero insurance behind him — a real problem in our league because we have two FLEX spots, which makes roster depth more important. The Project notes already had a picture of the other seven rosters: my nephew was sitting on two good tight ends, and I had surplus WR depth. So we traded Jaylen Waddle for Kyle Pitts. Both teams needed exactly what the other team had.
 
-Was this some revolutionary AI-generated trade? No. It was a trade I probably could have figured out myself. The difference was that Claude had the whole league in its head at the same time — I didn't have to remember who was deep at tight end, who needed a receiver, and what I'd already traded away. That's where the AI started feeling less like a chatbot and more like a co-manager. Pitts never did much for me, and I no longer have him, which is a good reminder that a trade making sense on paper and a trade working out are two different things.
+Was this some revolutionary AI-generated trade? No. It was a trade I probably could have figured out myself. The difference was that Claude had the whole league in its head at the same time — I didn't have to remember who was deep at tight end, who needed a receiver, and what I'd already traded away. That's where the AI started feeling less like a chatbot and more like a co-manager. I started Pitts once and he scored 1.5 points. I dropped him, picked him up again in December, never started him, and dropped him again. A trade making sense on paper and a trade working out are two different things.
 
 ### Catching an injury before it cost me a roster spot
 
@@ -137,7 +132,36 @@ FantasyPros' injury news flagged my WR5, De'Zhaun Stribling, as out for at least
 
 ![Sleeper's "Trending up" panel, unfiltered — Demarcus Robinson still visible mid-list](/images/fantasy-football-trending-all.png)
 
-I still had to make the add and drop myself in the Sleeper app. Claude didn't click the button. But the part that used to mean opening three tabs, scrolling through waiver articles, checking injury news, and trying to figure out who was actually relevant took one message.
+I still had to make the add and drop myself in the Sleeper app. Claude didn't click the button. But the part that used to mean opening three tabs, scrolling through waiver articles, checking injury news, and trying to figure out who was actually relevant took one message. The pickup itself was less impressive: Robinson never made my starting lineup, and I dropped him a week later.
+
+## Lessons learned: the final score
+
+I finished 6–8, took the sixth and last playoff spot, and lost in the first round, 147.98 to 162.44. When I updated this post, I had Claude pull every matchup from Sleeper and check where the season went.
+
+**It wasn't bad luck.** More points were scored against me than anyone else in the league, and our notes had been calling the record unlucky. Then we compared my score every week against all seven other teams. That worked out to about 6.6 wins. I got 6.
+
+**Quarterback calls were a coin flip.** My quarterbacks averaged 15.8 points a week, the lowest in the league. In the nine weeks when both Jayden Daniels and Patrick Mahomes played, I started the right one five times. Starting Mahomes every time would have scored about 28 more points. In week 8 I left Mahomes on the bench, where he outscored Daniels by 10.5. I lost by 3.5.
+
+**The matchup-and-Vegas checklist failed its first test.** In week 6 we added a checklist to the notes: before any lineup swap, look at the matchup and the betting lines, not just the rankings. The call it was written for was Mahomes over Daniels. Daniels outscored him by 9.5. I won that week anyway, which is a great way to learn nothing.
+
+**A confident number is still a guess.** In week 7 the projection gave me an 83% chance to win, and I lost by 33.
+
+**"Verified" notes were still wrong.** They said our waivers used bidding, and our league actually uses a priority order.
+
+**More moves didn't help.** I made about 35 transactions. The first-place team made 14.
+
+### How I'll pick players next year
+
+Next year I want a method I can explain, checked in the same order for every player:
+
+1. **News first.** Is he healthy, and did anything change this week?
+2. **Then his role.** Is he the one getting the ball, or is someone behind him about to? Kyren Williams was one of my starting running backs until his own teammate, Blake Corum, took over the job.
+3. **Then the team.** Who is his quarterback, and does the offense score enough to matter?
+4. **Schedule last.** Bye weeks and matchups break ties. They don't get to overrule the first three.
+
+Then I keep score. Every recommendation gets written down with the projection, the result, and what the player on my bench did instead. This year I had to reconstruct all of that in December.
+
+As for which players I'm targeting, my family reads this blog. Nice try.
 
 ## Lessons learned & what's next
 
@@ -145,7 +169,7 @@ The lesson I'd generalize has almost nothing to do with fantasy football. It's a
 
 I could have spent the offseason writing scripts against the Sleeper API, figuring out every endpoint, maintaining them, and then forgetting all the quirks by next August. Instead, I spent more of my time thinking about which trades make sense and which parts of managing the team I actually wanted help with, and about what Claude needed to know to answer either one.
 
-FantasyPros has an official, hosted MCP server that does more than mine does, and it was already live when I started: their MCP docs are dated September 1st, and I began the Worker on September 5th. If I'd found it first, I probably would have just used theirs, and I'll likely switch my own workflow over at some point. The wrapper itself is probably redundant now, but what I built it with transfers: the Worker, the MCP mechanics, the auth header, and the caching layer.
+FantasyPros has an official, hosted MCP server that does more than mine does, and it was already live when I started: their MCP docs are dated September 1st, and I began the Worker on September 5th. If I'd found it first, I probably would have just used theirs, and I've since switched to it for rosters, rankings and injury news. The wrapper itself is redundant now, but what I built it with transfers: the Worker, the MCP mechanics, the auth header, and the caching layer.
 
 If I did this again, I'd assume the low-tech fallback much earlier. What hasn't changed is who makes the calls.
 
@@ -159,7 +183,7 @@ I still get blamed when the lineup sucks.
 
 But I don't have to spend as much time collecting all the information required to make those decisions. That's a pretty good deal.
 
-What's next? The injury and lineup check-ins are still one-off scheduled tasks rather than a standing weekly routine, and I'd like to make those more proactive before the fantasy playoffs. I'd also like trade-opportunity scanning to happen automatically instead of waiting for me to ask, "Hey Claude, should I trade somebody?" And the Sleeper side is still read-only from Claude's end, so every actual roster move is still a manual click. Honestly, I'm okay with that. I probably shouldn't give the AI the ability to make roster moves anyway; that's the one decision I actually want to stay mine.
+What's next? Not the weekly injury and lineup check. I had one running during the season and stopped it, because the Sleeper app was already sending me notices and that was good enough. I'd still like trade-opportunity scanning to happen automatically instead of waiting for me to ask, "Hey Claude, should I trade somebody?" And the Sleeper side is still read-only from Claude's end, so every actual roster move is still a manual click. Honestly, I'm okay with that. I probably shouldn't give the AI the ability to make roster moves anyway; that's the one decision I actually want to stay mine.
 
 ## Want to try it?
 
@@ -200,4 +224,4 @@ npx wrangler login
 
 If you're in a family league fighting the same "generic rankings don't fit our scoring" problem, or you hit a wall with Sleeper's API, [open an issue on the repo](https://github.com/dwooods/fantasypros-mcp/issues) — I'd genuinely like to compare notes.
 
-Sunday night, the scheduled check I'd set up looked at one of my players before kickoff and came back: active. There was nothing left for me to do. The lineup was set, the group chat was still talking trash, my son was in it, and I didn't have to remember a thing.
+One Sunday night, the scheduled check I'd set up looked at one of my players before kickoff and came back: active. There was nothing left for me to do. The lineup was set, the group chat was still talking trash, my son was in it, and I didn't have to remember a thing. None of that got me past the first round of the playoffs. But I didn't join for the competition. I joined for the trash talk and an excuse to stay connected with my son, and I got both.
