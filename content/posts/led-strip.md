@@ -1,17 +1,23 @@
 ---
 title: "Random Colors Are Not a Bug"
 date: 2026-09-10
+lastmod: 2026-12-22
 draft: false
 tags: ["raspberry-pi", "led", "ws2812", "sk6812", "python", "hardware"]
 description: "A menu-driven controller for an addressable SK6812/WS2812B LED strip on a Raspberry Pi 5, driven over hardware SPI, with eleven animated effects and a browser-based simulator — built by directing Claude through the implementation."
-summary: "I powered up an LED strip with no data connected and it blinked random colors at me. That turned out to be normal, and it's how I ended up building a Pi 5 LED controller with Claude."
+summary: "I powered up an LED strip with no data connected and it blinked random colors at me. It wasn't broken, and that's how I ended up building a Pi 5 LED controller with Claude."
 featuredImage: "/images/hero-led-strip.jpeg"
 featuredImagePreview: "/images/hero-led-strip.jpeg"
 ---
 
-I plugged in a strip of addressable LEDs and applied power without connecting the data signal. It immediately started blinking random colors at me. My first thought was "great, it's broken already." Turns out it wasn't broken — that's exactly what an addressable strip (WS2812B/SK6812-family) does when it has power but no data telling it what to display. A plain non-addressable strip would've just lit up one steady color. That random blinking was actually good news, and it's how this project started: not knowing that, and finding out before wiring anything wrong.
+I plugged in a strip of addressable LEDs and applied power without connecting the data signal. It immediately started blinking random colors at me. My first thought was "great, it's broken already." Turns out it wasn't. My strip (WS2812B/SK6812-family) had power but no data telling it what to display, and the blinking alone didn't mean anything was wrong with it. A plain non-addressable strip would've just lit up one steady color. That random blinking was actually good news, and it's how this project started: not knowing that, and finding out before wiring anything wrong.
 
 The result is eleven effects, a terminal-based menu, and a browser-based simulator. But the LED strip is really just the vehicle for a bigger experiment: what happens when I use AI to handle most of the implementation and spend my time deciding what to build, testing it, and figuring out what to do next?
+
+There are two ways in:
+
+- **[Try the simulator](/led-strip/simulator/#pacman).** It opens on the Pac-Man chase and runs right in your browser, with no hardware and nothing to install. The other ten effects are in the dropdown.
+- **[Build the strip](#try-it-yourself).** The wiring steps, and the one command that runs it.
 
 ## Why I built this
 
@@ -29,9 +35,9 @@ I've got a CS degree, and my first job out of school was writing code — but co
 
 ## Architecture & tech stack
 
-Before I'd wired anything, I sent Claude photos of the strip and the power setup I was planning and described what I was trying to build. That's how the blinking-on-power behavior got diagnosed as normal, before I second-guessed the wiring because of it.
+Before I'd wired anything, I sent Claude photos of the strip and the power setup I was planning and described what I was trying to build. That's how I found out the blinking didn't mean a broken strip, before I second-guessed the wiring because of it.
 
-**Hardware:** Raspberry Pi 5, SK6812/WS2812B-compatible addressable strip, an external 5V power supply (rather than powering the strip off the Pi's own 5V rail — addressable strips can draw several amps at full brightness, more than the Pi's onboard supply is really there for), a shared ground between the Pi and the strip's power supply, and the data line on GPIO10/MOSI. My strip is 60 LEDs. At roughly 60 mA per pixel at full white, that's an estimated 3.6 A worst case — an estimate, not a measurement — which is why the 6A supply, and why the code defaults brightness to 50% (`get_strip(brightness=0.5)`). The GPIO header isn't wired point-to-point, though — it goes Pi → ribbon cable → an Adafruit T-Cobbler Plus mounted on a half-size breadboard, which breaks the 40 pins out to breadboard rows. The strip's data and ground leads land on those rows instead of jumping straight into the Pi's header, which made it a lot easier to move things around while I was still figuring out the wiring.
+**Hardware:** Raspberry Pi 5, SK6812/WS2812B-compatible addressable strip, an external 5V power supply (rather than powering the strip off the Pi's own 5V rail — addressable strips can draw several amps at full brightness, more than the Pi's onboard supply is really there for), a shared ground between the Pi and the strip's power supply, and the data line on GPIO10 (MOSI). My strip is 60 LEDs. At roughly 60 mA per pixel at full white, that's an estimated 3.6 A worst case — an estimate, not a measurement — which is why the 6A supply, and why the code defaults brightness to 50% (`get_strip(brightness=0.5)`). That default is a software setting, not a current limit, so size the supply for the full draw. The GPIO header isn't wired point-to-point, though — it goes Pi → ribbon cable → an Adafruit T-Cobbler Plus mounted on a half-size breadboard, which breaks the 40 pins out to breadboard rows. The strip's data and ground leads land on those rows instead of jumping straight into the Pi's header, which made it a lot easier to move things around while I was still figuring out the wiring.
 
 ![Wiring diagram: Pi 5 GPIO header → ribbon cable → Adafruit T-Cobbler Plus → breadboard](/images/led-strip-wiring-diagram.png)
 
@@ -41,25 +47,29 @@ Before I'd wired anything, I sent Claude photos of the strip and the power setup
 
 **Software:** Python 3, the [`rpi5-ws2812`](https://pypi.org/project/rpi5-ws2812/) package, a `bash` launcher script, and a vanilla JS/HTML/CSS browser simulator with no build step.
 
-The Pi 5 is the reason this couldn't just follow any of the existing LED-strip tutorials. If you've found an older Raspberry Pi LED-strip tutorial, there's an important catch: many of them point you at `rpi_ws281x` or Adafruit's `neopixel` library, and neither works on a Pi 5. Previous Pi boards let those libraries talk straight to GPIO memory to hit the strip's tight timing requirements; the Pi 5 moved GPIO handling to a separate chip called RP1, and that direct-register trick just doesn't reach the pins anymore. It doesn't error loudly — it just doesn't work, which is worse.
-
-I didn't know any of that going in. Instead of hunting for the one tutorial written for a Pi 5, I described what I was trying to build and what I was actually seeing, and Claude researched the RP1/GPIO change and worked out the SPI-based fix.
-
-{{< admonition type="note" title="The Pi 5 GPIO gotcha" open=true >}}
-If a Pi 5 GPIO tutorial predates the Pi 5 (most do), assume it needs a translation step. For this project, the fix was routing the LED data line over **hardware SPI** instead of PWM/DMA, using `rpi5-ws2812` — the RP1 chip handles SPI natively.
-{{< /admonition >}}
-
-Here's how the pieces talk to each other:
+The menu and the effects are separate programs. One script starts the menu, and the menu starts whichever effect you pick:
 
 ![run.sh starts led.py, which launches an effect script or off.py; both use led_common.py, which drives the LED strip over SPI.](/images/led-strip-architecture.svg)
 
 `run.sh` (symlinked as `ledstrip` on `PATH`) just erases the "was it `source venv/bin/activate` first or `cd` first?" friction — it creates the venv if one doesn't exist yet and launches the menu.
 
+### The Pi 5 GPIO gotcha
+
+The Pi 5 is the reason this couldn't just follow any of the existing LED-strip tutorials. Many of them point you at `rpi_ws281x` or Adafruit's `neopixel` library. On earlier Pi boards, those talk straight to GPIO memory to hit the strip's tight timing requirements. The Pi 5 moved GPIO handling to a separate chip called RP1, and that direct-register trick doesn't reach the pins anymore. If a tutorial predates the Pi 5, assume it needs a translation step.
+
+I didn't know any of that going in. Instead of hunting for the one tutorial written for a Pi 5, I described what I was trying to build and what I was actually seeing, and Claude researched the RP1/GPIO change and worked out what fixed it on my setup: sending the LED data over **hardware SPI** with `rpi5-ws2812`.
+
+{{< admonition type="warning" title="Correction, December 22, 2026" open=true >}}
+This section used to say that neither `rpi_ws281x` nor Adafruit's `neopixel` works on a Pi 5. That was too broad, even on the day I published it. Both projects had put out Pi 5 support by the end of 2024: `rpi_ws281x` has an [experimental version](https://github.com/jgarff/rpi_ws281x/wiki/Raspberry-Pi-5-Support) that needs a kernel module you build yourself, and Adafruit has a [separate Pi 5 package](https://pypi.org/project/Adafruit-Blinka-Raspberry-Pi5-Neopixel/) for `neopixel`, still marked as a pre-release. This build only uses SPI, so I can't tell you how well either one works.
+
+I also said the old route fails without an error. That's not a safe assumption either: `rpi_ws281x` has a "Hardware revision is not supported" error for boards it doesn't recognize.
+{{< /admonition >}}
+
 ## Building the project with Claude
 
 To be explicit about it, since the rest of this post takes it for granted: I used **Claude** throughout the build — not just to help with a tricky function. I didn't write the code, make the commits, or manage the repo. Instead, I focused on describing what I wanted to build, making design decisions, testing the results, identifying problems, and deciding what to tackle next. Claude handled the implementation — all eleven effects, `led.py`, `led_common.py`, `off.py`, and every `git` operation end-to-end.
 
-**Building without the hardware.** At one point, I wanted an easier way to see what a new LED program would look like without having to plug in the Raspberry Pi and LED strip every time. If I was going to keep building new effects, I wanted a way to experiment with them virtually. I suggested building a visual validation tool that would let me preview effects without the physical hardware, and Claude took that idea and built the browser-based simulator. That changed how I worked: build and test an effect in the browser, then check the real strip only when I wanted the final answer.
+**Building without the hardware.** At one point, I wanted an easier way to see what a new LED program would look like without having to plug in the Raspberry Pi and LED strip every time. If I was going to keep building new effects, I wanted a way to experiment with them virtually. I suggested building a visual validation tool that would let me preview effects without the physical hardware, and Claude took that idea and built the [browser-based simulator](/led-strip/simulator/). That changed how I worked: build and test an effect in the browser, then check the real strip only when I wanted the final answer.
 
 **How fast it was.** The part that got me was the speed. I'd ask for something like a Pac-Man chase, and Claude had the code written in seconds. A few minutes later it was on GitHub and I was testing it on the strip.
 
@@ -73,7 +83,7 @@ Now a change was one prompt and a couple of seconds. That made the project more 
 
 **The barrier got pretty low.** My 13-year-old has never written a line of code. He sent Claude a few chat requests of his own and ended up with the Rocket Launch effect in the menu.
 
-Worth saying plainly: Claude didn't hand me a wrong answer that I had to catch on this project. The Pi 5 diagnosis was right the first time, and the friction was architectural growing pains as the design evolved (more on that below). The real misses came later, on the LED-panel follow-up, which is [a story for another post](/posts/pixel-art-you-can-hold/).
+Worth saying plainly: Claude didn't hand me a wrong answer that I had to catch on this project. The SPI fix was right the first time (this post oversold the reason for it, see [the correction](#the-pi-5-gpio-gotcha)), and the friction was architectural growing pains as the design evolved (more on that below). The real misses came later, on the LED-panel follow-up, which is [a story for another post](/posts/pixel-art-you-can-hold/).
 
 ## Key technical insights & challenges
 
@@ -118,10 +128,10 @@ This project was one experiment, and the `JOURNEY.md` approach has already evolv
 ## Try it yourself
 
 1. Clone the [repo](https://github.com/dwooods/led-strip).
-2. Connect the strip's data line to GPIO10/MOSI.
-3. Connect the strip's ground to the Pi's ground.
-4. Power the strip from an external 5V supply.
-5. Enable SPI with `sudo raspi-config` (Interface Options → SPI).
+2. Connect GPIO10 (MOSI) to the end of the strip marked DIN, the data input. GPIO10 is physical pin 19 on the header, not pin 10.
+3. Connect the strip's ground to both the Pi's ground and the power supply's ground.
+4. Power the strip from an external 5V supply, never from the Pi's own 5V pin.
+5. Enable SPI with `sudo raspi-config` (Interface Options → SPI), then reboot.
 6. Run `./run.sh` — it sets up the Python virtual environment the first time, then launches the menu.
 
 ```bash
@@ -130,9 +140,11 @@ cd led-strip
 ./run.sh
 ```
 
+I ran the data line straight from the Pi, with no level shifter and no resistor, and it worked on my short cable. The [README](https://github.com/dwooods/led-strip#hardware) covers both if yours needs the help.
+
 ![The menu, running in a terminal over SSH](/images/led-strip-menu-cli.png)
 
-No hardware handy? Open `simulator.html` in a browser — it's a self-contained port of the same eleven effects, no server or build step required.
+No hardware handy? [Run the simulator](/led-strip/simulator/) here, or open `simulator.html` from the repo. It's a port of the same eleven effects, no server or build step required.
 
 ![The browser simulator running the Rainbow effect on a virtual 60-pixel strip, with the same menu reference alongside it](/images/led-strip-simulator.png)
 
