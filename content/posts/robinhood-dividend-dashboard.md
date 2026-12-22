@@ -156,6 +156,10 @@ Before trusting the method I ran it on September, where I had real records. For 
 
 What I don't know yet is why Robinhood's tracker skipped October. Several holdings pay monthly, so my numbers say there should be payments in it. A display gap, a posting lag and a classification quirk are all possible, and the answer is in October's export, which I haven't loaded. What I do know is that a second source turned a silent blank into a question I could ask.
 
+{{< admonition type="info" title="Added December 22, 2026: October, explained" open=true >}}
+I've since loaded October's export, and the real payments matched the purple estimate. Robinhood's tracker wasn't missing anything either. October's dividends were in a different account from the one I was looking at, and I had to switch accounts to see them. That's the same one-account-at-a-time view I described earlier in this post, and it still fooled me.
+{{< /admonition >}}
+
 ## Lessons learned & what's next
 
 **The data lesson: know your source of truth.** Three times the page looked right and wasn't. I never asked which account the export covered, the first numbers went stale without looking stale, and the account chart looked like Robinhood's while meaning something else. The fix was always the same: decide what's real, treat everything else as an approximation, and say so on the page. Stale data that looks live is worse than an empty box. A blank month, in Robinhood's app and in mine, added the corollary: an empty box is only honest if it says what's missing.
