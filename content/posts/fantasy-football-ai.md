@@ -148,7 +148,7 @@ I finished 6–8, took the sixth and last playoff spot, and lost in the first ro
 
 **"Verified" notes were still wrong.** They said our waivers used bidding, and our league actually uses a priority order.
 
-**More moves didn't help.** I made about 35 transactions. The first-place team made 14.
+**More moves didn't help.** I added 25 players. The first-place team added 12.
 
 ### How I'll pick players next year
 
