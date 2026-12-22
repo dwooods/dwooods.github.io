@@ -1,10 +1,11 @@
 ---
 title: "Claude, Duct Tape, One Family Calendar, and Optimism"
 date: 2026-12-12
+lastmod: 2026-12-22
 draft: false
 aliases: ["/posts/mantel-family-wall/"]
 featuredImagePreview: "/images/mantel/story-card-dinners.jpg"
-images: ["/images/mantel/mantel-counter-week.jpg"]
+images: ["/images/mantel/home-week.jpg"]
 tags: ["ai", "claude", "raspberry-pi", "skylight", "cloudflare-workers", "family", "home-automation", "mantel"]
 description: "How Claude and I built Mantel, a family digital calendar on a Raspberry Pi, in about five weeks: what it does, what testing and iterating turned up, the calls I made, and why being the customer mattered more than the code."
 summary: "\"What's for dinner?\" and \"wait, that's today?\" now have an answer on the kitchen counter. Claude wrote the code. I made the calls."
@@ -14,9 +15,11 @@ summary: "\"What's for dinner?\" and \"wait, that's today?\" now have an answer 
 
 Our family calendar lived on a screen in the living room. In the kitchen, where we actually needed it, we were still reaching for our phones: for the recipe, the timer, the thermostat, who's at the door.
 
-So I took the Skylight connection I'd built for planning our dinners and kept going. Five weeks later, Mantel sits on our kitchen counter and does those phone jobs itself. It shows the family's week with dinner on every night, today's plans up front, and the weather, which our Skylight screen didn't show. Tap a meal and the recipe site opens, cooking video and all. Start a timer and it floats over everything. Text the screen and a sticky note drops onto today. Ring the doorbell and it pops up in the kitchen. The thermostat and the lights are a tap away, no phone needed. When nobody's touching it, our own photos take over, kept on our own storage and added without Skylight's app.
+So I took the Skylight connection I'd built for planning our dinners and kept going. Five weeks later, Mantel sits on our kitchen counter and does those phone jobs itself. It shows the family's week with dinner on every night and today's plans up front. Tap a meal and the recipe site opens, cooking video and all. Start a timer and it floats over everything. Ring the doorbell and it pops up in the kitchen.
 
-It's the screen my wife and I wanted for the whole family, and it needed no new subscription. Claude wrote nearly all of the code. I made the calls, starting with the first event Mantel ever wrote. It was set for 10:01 instead of 10:00, and the preview I'd insisted on caught it before it reached our calendar.
+It's the screen my wife and I wanted for the whole family. Mantel didn't add a subscription. We still pay for Skylight Plus, which we already had.
+
+Claude wrote nearly all of the code. I made the calls, starting with the first event Mantel ever wrote. It was set for 10:01 instead of 10:00, and the preview I'd insisted on caught it before it reached our calendar.
 
 The product pages show [what Mantel does](/mantel/). This post is the story of building it.
 
@@ -24,7 +27,7 @@ The product pages show [what Mantel does](/mantel/). This post is the story of b
 
 Mantel was my chance to build a product end to end, front end and all, around something we use every day. It's also my second project around Skylight. The first was [an AI assistant that plans our dinners](/posts/ai-assistant-plans-our-dinners/), and it left me with skylight-mcp, a reverse-engineered client for Skylight's private API, because Skylight doesn't offer an official one. That made Mantel possible without starting over. The same package runs two ways: as an MCP server (a small program that gives an AI assistant a menu of things it can do) for Duet, Claude's AI assistant, which plans the dinners, and as a library inside Mantel. When Skylight changes something and the client breaks, I fix it once.
 
-So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We still pay for Skylight Plus. We signed up for it to show photos, and meals are what I use it for now. It's a different screen on the same data, built the way our kitchen uses it.
+So Mantel replaces the Skylight screen, not Skylight. Events and meals still live there. We signed up for Skylight Plus to show photos, and meals are what I use it for now. It's a different screen on the same data, built the way our kitchen uses it.
 
 The first plan was the opposite. On 11 November Mantel's first real events went to Google Calendar. Four days later, after the first run on the Pi, I reversed it: Mantel writes to Skylight, and Skylight's own sync carries events to Google. The first real Skylight write went in on 17 November. I didn't know yet how it would all work out, and I'd already built the Skylight integration for the dinner project. I wanted Mantel to use it rather than start a second path.
 
@@ -49,7 +52,7 @@ Skylight stays where our events live, and Mantel writes to it only through the l
 
 The screen stands on a cradle I printed: a one-piece, Y-shaped VESA stand (VESA is the standard screw pattern on the back of a monitor) in PLA+, a common 3D-printing plastic, holding the screen since 25 November. Its first holes sat 10 mm too low for the monitor, so the 10 December version moved them up and added a dovetail rail for the Pi's case to slide onto. The case is PLA+ too, with a lid that slides down side grooves and needs no screws.
 
-**Print files.** Download the STLs: [stand](/files/mantel/mantel-stand.stl), [Pi case](/files/mantel/mantel-pi-case.stl) and [lid](/files/mantel/mantel-pi-case-lid.stl), all printed in PLA+ with no supports. Any VESA 75 mount works instead of the stand.
+The print files are on [Build your own](/mantel/setup/#print-and-assemble).
 
 ![Exploded view of Mantel's hardware: the printed stand on the monitor's VESA mount, the Pi 5 and its power converter in the case, and the lid, with four assembly steps](/images/mantel/mantel-hardware-exploded.jpg "How the printed parts go together: stand, case, Pi and converter, lid.")
 
@@ -83,7 +86,7 @@ All that makes it sound tidy. It wasn't.
 
 ### Testing without the real screen
 
-For the first couple of weeks on the Pi, the touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it was wrong in four ways, each of which looked like a bug in Mantel. It scaled the Pi's picture to fit my window, so resizing proved nothing about layout. While it was watching, the Pi read its lit screen as off and wouldn't switch it, so the screen stayed lit at night. Its frame rate skipped a whole 0.7-second animation, so the sticky-note drop looked broken when it wasn't. And it caused the network collapse further down.
+For the first couple of weeks on the Pi, the touchscreen hadn't arrived, so I tested over a screen-sharing tool that shows the Pi's screen in a browser on my Mac. It got me surprisingly far, and it was wrong in four ways, each of which looked like a bug in Mantel. It scaled the Pi's picture to fit my window, so resizing proved nothing about layout. While it was watching, the Pi read its lit screen as off and wouldn't switch it, so the screen stayed lit at night. Its frame rate skipped a whole 0.7-second animation, so the sticky note that drops onto today when someone texts the screen looked broken when it wasn't. And it caused the network collapse further down.
 
 Passing tests didn't mean the screen worked. On 21 November a form passed every unit test with its Preview button below the bottom of the screen. That's why there's now a fit check that tries every form at every text size.
 
@@ -141,6 +144,25 @@ The stutter that kept coming back had nothing to do with the screen, the NAS or 
 This paragraph first said the last round of choppy video came from the NAS (our network storage drive), which was still busy converting a movie. That was our guess on the morning of December 12, and it was wrong: the stutter came back, and the cause was Plex's own player. The 480p setting still stands.
 {{< /admonition >}}
 
+## Lessons
+
+**I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests, and check everything it could measure. What it couldn't do was stand across the room and try to use it.
+
+**Nothing counted as fixed until it worked on the real screen.** Not in the simulator, not over screen sharing, not after one good afternoon.
+
+A few smaller ones, each learned the hard way:
+
+- **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the screen's page died.
+- **Read the fine print on test modes.** The thermostats kept dropping off, because Google signs out apps left in Testing mode after seven days. Switching the thermostat project to Personal fixed it.
+
+**The one you can steal for your own project.** The builder can only grade what it can measure, and an AI builder will grade it confidently. If you're the person who has to live with the thing, the calls that need someone standing in the room are yours. Make them, and check the rest on the real thing, not on the tool you used to build it.
+
+## Since launch
+
+*Added December 22, 2026.*
+
+Our sons stopped asking what's for dinner. They check Mantel now. On December 21 we played family trivia, each of us on our own phone, and had fun doing it.
+
 ### Getting our photos off Skylight
 
 *Added December 18, 2026.*
@@ -160,19 +182,6 @@ I wanted a command I run myself in a terminal, not something an AI assistant can
 Mantel now has family countdowns: anyone adds one from a phone, and the nearest one sits beside today's date. Claude's first version of the countdown screen was just numbers. No color, nothing exciting. It was so mechanical.
 
 A countdown is something people are excited to look at, so I wanted the screen to be exciting too. Before any more building, I asked Claude for design directions. It came back with three, and I picked "The path": stepping stones from the day the countdown was added. The screen went through three versions that evening. You can see where it ended up on [Features](/mantel/features/#countdowns).
-
-## Lessons
-
-**I was the customer.** That's the lesson I'd keep if I could keep only one. Claude could build anything I described, quickly, with tests, and check everything it could measure. What it couldn't do was stand across the room and try to use it.
-
-**Nothing counted as fixed until it worked on the real screen.** Not in the simulator, not over screen sharing, not after one good afternoon.
-
-A few smaller ones, each learned the hard way:
-
-- **A retry with no limit is a load test.** The screen service retried about 1,000 times in 83 minutes before the screen's page died.
-- **Read the fine print on test modes.** The thermostats kept dropping off, because Google signs out apps left in Testing mode after seven days. Switching the thermostat project to Personal fixed it.
-
-**The one you can steal for your own project.** The builder can only grade what it can measure, and an AI builder will grade it confidently. If you're the person who has to live with the thing, the calls that need someone standing in the room are yours. Make them, and check the rest on the real thing, not on the tool you used to build it.
 
 ## What's next
 
