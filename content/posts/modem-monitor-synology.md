@@ -10,6 +10,10 @@ featuredImagePreview: "/images/hero-modem-monitor-framed.jpeg"
 images: ["/images/modem-monitor-dashboard.jpeg"]
 ---
 
+{{< admonition type="note" title="Update, December 22" open=true >}}
+The monitor is off. At the end of November I switched to a different internet connection, and I'm not running it on the new one. Everything below is about the old line, as I wrote it in November.
+{{< /admonition >}}
+
 The modem's own log says my internet went down at 6:54 PM on Sunday, October 25, and again at 6:54 PM on Monday, the same minute. Nothing was watching, so the log was the only witness.
 
 I've had Astound for over a year, and the connection has always dropped now and then, rarely enough that I shrugged and rebooted something. Over the last couple of months it got worse, with longer outages. I'm also job hunting, which means video interviews from home, and an outage in the middle of one is the kind of thing you rehearse at 3 a.m.
