@@ -35,7 +35,7 @@ Tap a question to open it.
 - **For photos from the phone app and their off-site copy:** free up to 10 GB; Mantel stops adding at 8.5 GB.
 {{< /q >}}
 
-{{< q "How much upkeep is there?" >}}Not much. Beyond Nest's one-time fee, we haven't had to pay for a plan yet. Address search is capped so it stays inside Google's free allowance. Tuya's IoT Core plan is free, but it's a trial: you extend it by hand every six months on Tuya's site, and Tuya reviews each request before it applies, so apply weeks before the end date rather than waiting for Mantel's two-week warning. The rest is yours: keeping the Skylight sign-in working, updating the Pi's operating system, and deploying Mantel updates when you want them.{{< /q >}}
+{{< q "How much upkeep is there?" >}}Not much. Beyond Nest's one-time fee, we haven't had to pay for a plan yet. Address search is capped so it stays inside Google's free allowance. Tuya's IoT Core plan is free, but it's a trial: you extend it by hand every six months on Tuya's site, and Tuya reviews each request before it applies (ours took up to 4 days), so apply weeks before the end date. Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead. The lights keep working until the end date. The rest is yours: keeping the Skylight sign-in working, updating the Pi's operating system, and deploying Mantel updates when you want them.{{< /q >}}
 
 {{< q "What if you stop working on it?" >}}The code is MIT-licensed, so anyone can fork it and carry on. [skylight-mcp](https://github.com/dwooods/skylight-mcp) is open source too, and it's kept up by whoever contributes to it. Neither comes with a promise of updates.{{< /q >}}
 

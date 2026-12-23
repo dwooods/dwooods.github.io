@@ -243,7 +243,7 @@ Use a Personal-type Google client, because a Testing one signs you out every 7 d
 
 A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. Paste its keys on the same setup page, `/app/setup/home`. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
 
-Tuya's free IoT Core plan is a trial you extend by hand every six months. Tuya reviews each extension, so apply weeks before it ends; Mantel's two-week warning may not leave enough time.
+Tuya's free IoT Core plan is a trial you extend by hand every six months. Tuya reviews each extension (ours took up to 4 days), so apply weeks before it ends. Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead.
 
 {{< admonition type="tip" title="Extend Tuya's trial early" open=true >}}
 The free IoT Core plan ends on its date unless you extend it. On platform.tuya.com go to Cloud > Cloud Services > IoT Core > My Subscriptions > Extend Trial Period, and choose 6 Months, Individual Developer and Less than 50 devices, with a short overview saying it's for personal home use. The request sits at "being reviewed" until Tuya approves it, so do it weeks before the end date, then save the new date on Manage > Home. [Full steps](https://github.com/dwooods/mantel/blob/main/docs/runbook.md#home-control-set-up-thermostats-and-lights).

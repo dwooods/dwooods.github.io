@@ -212,7 +212,7 @@ app.
 
 ![Smart Life: one-time Tuya cloud setup, then each tap goes through the Worker to Tuya, capped at 800 calls a day](/images/mantel/mantel-smart-life.svg)
 
-**Limits:** Mantel stops at 800 Tuya calls a day. The free IoT Core plan is a trial that you extend by hand every six months, and Tuya reviews each request, so apply weeks before it ends; the screen warns two weeks ahead. The data
+**Limits:** Mantel stops at 800 Tuya calls a day. The free IoT Core plan is a trial that you extend by hand every six months, and Tuya reviews each request (ours took up to 4 days), so apply weeks before it ends. Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead. The lights keep working until the end date. The data
 centre's host is fixed in code, so a Tuya project in another region needs a code change.
 
 **Why not Home Assistant:** we don't run one, and it would be one more always-on box to keep alive. The Worker already
@@ -351,13 +351,14 @@ doorbell and the apps stop, and the viewer says "No internet". Changes are refus
 | Wikipedia's On This Day feed is down | The last good lines for that date (kept 7 days), or a list checked before it shipped | Retries on its own |
 | The screen's browser page dies | White screen for about 2 minutes, until the watchdog restarts the browser | A watchdog restarts the browser, then waits 10 minutes before trying again, doubling to an hour |
 | Cloudflare or the Worker is down | "Can't reach the calendar", last good week kept | Retries on its own |
+| Only Skylight's events can't be read | Google's events stay current, and Skylight's last good ones stay beside them with their time (inferred, not yet seen) | Retries within a minute; kept up to six hours |
 | Service token expired or policy wrong | "Access refused" at once | Make a new token in Zero Trust, put it on the Pi |
 | Skylight sign-in lost (a refresh token spent) | "Signed out" at once | Sign in again on the Manage page |
 | Skylight changes its private API | Meals say they could not be read, or the calendar says it can't be reached, depending on what changed | A skylight-mcp fix and release, then a Mantel version bump |
 | A change may or may not have landed | "Check the calendar before trying again" | Look, then retry by hand |
 | Nest refuses a token refresh | House shows signed out | Connect Nest again on the Manage page |
 | 800 Tuya calls used today | Lights shown as busy | The cap resets at midnight UTC |
-| Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Extend the trial on Tuya's site weeks before it ends (Tuya reviews each request); the screen warns two weeks ahead |
+| Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Extend the trial on Tuya's site weeks before it ends (Tuya reviews each request; ours took up to 4 days). Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead |
 | Weather service down | Last reading, hidden after 3 hours | Reads again every 15 minutes |
 | Google changes the Voice email format | Texts stop, silently | Fix by hand: the Worker log gives a reason code for each dropped text, then the email reader needs a code change |
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |
@@ -410,6 +411,7 @@ Plans, not promises.
 
 - {{< status live >}} [Photos from anywhere](/mantel/features/#photos-and-the-slideshow): add them in the phone app, and the full-size original is filed on the NAS. On our screen since 23 Dec.
 - {{< status live >}} A redesigned [phone app](/mantel/features/#the-phone-app) that goes on the Home Screen, with Photos as one of its five tabs. Since 23 Dec.
+- {{< status live >}} Pandora keeps playing past the first song.
 - {{< status live >}} [Chess](/mantel/play/#chess) in 3D, for two at the screen or against the computer, with saved games.
 - {{< status live >}} [Portrait](/mantel/features/#portrait): turn the screen on its mount and pick Top left or Top right in Settings. Every screen has a portrait layout. On our screen since 18 Dec.
 - {{< status live >}} [Family countdowns](/mantel/features/#countdowns): anyone adds one from their phone ("8 sleeps to Christmas"), a chip sits beside today's date on the screen, tapping it opens a ticking clock, and the big day gets a morning celebration. On our screen since 17 Dec.
