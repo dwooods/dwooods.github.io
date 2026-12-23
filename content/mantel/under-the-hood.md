@@ -221,13 +221,29 @@ house.
 
 ### Photos
 
-Photos never pass through Cloudflare to reach the screen. The NAS is optional; without one, photos come from phones (on
-the home Wi-Fi only) and USB sticks, and an add-only copy goes to R2.
+There are five ways in, and the route depends on how you add a photo, not on where you are. The phone app sends it
+through a private bucket in your own Cloudflare account. The screen's QR code sends it straight to the Pi over the home
+Wi-Fi. A USB stick is read by the Pi. The Synology Photos app and the weekly Skylight export put photos on the NAS, and
+those never touch Cloudflare. The NAS and the bucket are both optional.
 
-![Photos reach the Pi's own folder from the NAS, a phone on home Wi-Fi or a USB stick, with add-only backups to the NAS and R2](/images/mantel/mantel-photos.svg)
+![Five ways a photo reaches the Pi: the phone app through Cloudflare R2, a QR code on home Wi-Fi, a USB stick, and Synology Photos or a Skylight export through the NAS](/images/mantel/mantel-photos.svg)
 
 The slideshow plays from the Pi's own copy, so it keeps working when the NAS is asleep or the internet is down. The
-backup can add photos but never delete them.
+small copies in the bucket are add-only. A full-size photo is the one thing Mantel ever deletes there.
+
+#### Getting the original home {#getting-the-original-home}
+
+{{< status parts "one iPhone photo went the whole way on 23 Dec, with the jobs started by hand" >}} The screen needs only a 1920-pixel copy, so that goes first and shows within a minute or two. The full-size photo
+follows and waits in the bucket. Once an hour the Pi moves it to a drop folder on the NAS, and a script there files it in
+the family's photo folder. The waiting copy is deleted only after the Pi has read the same bytes back from the NAS. A file
+missing from the drop folder isn't proof: it could have been refused, lost or half copied. It takes one to two hours, or
+until morning if the NAS is off for the night.
+
+![Sequence: the phone sends a small copy and the full size to Cloudflare; the Pi hands the full size to the NAS, reads it back, and only then deletes it from Cloudflare](/images/mantel/mantel-photo-full-size.svg)
+
+The Pi still can't write to the photo library. And it stays inside Cloudflare's free 10 GB: full-size photos stop at 6 GB
+and everything stops at 8.5 GB, with a message on the phone. Mantel refuses new photos rather than delete old ones to
+make room.
 
 **Why not Skylight's photos:** Skylight's photo screensaver is a Plus feature, and skylight-mcp can't show Skylight's
 photos live (each link is signed and expires within about a week). Its `photos export` command copies them into a folder
@@ -345,7 +361,7 @@ doorbell and the apps stop, and the viewer says "No internet". Changes are refus
 | Weather service down | Last reading, hidden after 3 hours | Reads again every 15 minutes |
 | Google changes the Voice email format | Texts stop, silently | Fix by hand: the Worker log gives a reason code for each dropped text, then the email reader needs a code change |
 | ring.com changes its alert wording | Rings stop; Status may still say Working | Code change to the listener |
-| NAS off or unreachable | Slideshow keeps the Pi's copies; nothing is deleted | Next hourly run |
+| NAS off or unreachable | Slideshow keeps the Pi's copies; nothing is deleted. New full-size photos wait and go over when it's back | Next hourly run |
 | Address search over its daily cap | Find address is refused | Resets the next day |
 | A micro-HDMI port loses the screen's details (EDID) | A stretched picture: the Pi falls back to 1024x768 | Use the other HDMI port, then check the screen size the Pi reports |
 | Screen won't wake | Stays dark after a touch (seen once, with an overclock and a graphics driver update) | Stock clock speeds; update the OS deliberately |
@@ -376,6 +392,7 @@ Pi's files change, but waits while someone is using it.
 | A Personal-type Google project | A Testing app or Google's review | No 7-day sign-out and no review |
 | ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route we found that still delivers in real time |
 | Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photo links expire within about a week; a local copy works with the NAS off or the internet down |
+| Delete the waiting photo after reading it back from the NAS | Delete it once it's handed over | Handed over isn't the same as arrived |
 {.wide}
 
 ## Coming next, under the hood
@@ -390,6 +407,7 @@ Plans, not promises.
 
 ## Recently shipped
 
+- {{< status live >}} [Photos from anywhere](/mantel/features/#photos-and-the-slideshow): add them in the phone app, and the full-size original is filed on the NAS. On our screen since 23 Dec.
 - {{< status live >}} [Chess](/mantel/play/#chess) in 3D, for two at the screen or against the computer, with saved games.
 - {{< status live >}} [Portrait](/mantel/features/#portrait): turn the screen on its mount and pick Top left or Top right in Settings. Every screen has a portrait layout. On our screen since 18 Dec.
 - {{< status live >}} [Family countdowns](/mantel/features/#countdowns): anyone adds one from their phone ("8 sleeps to Christmas"), a chip sits beside today's date on the screen, tapping it opens a ticking clock, and the big day gets a morning celebration. On our screen since 17 Dec.
@@ -429,7 +447,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | Cloudflare Durable Objects | One home per secret, so a sign-in never leaves its box. |
 | Cloudflare Access | Family sign-in and the Pi's service token. |
 | Cloudflare Email Routing | Receives forwarded texts on the domain. |
-| Cloudflare R2 | Off-site copy of uploaded photos. |
+| Cloudflare R2 | Photos added in the phone app, and an off-site copy of the small versions. |
 | Skylight + skylight-mcp | Events and meals; the library is the only way in. |
 | Google Calendar | Gets events through Skylight's own sync. Optionally, one calendar Mantel reads beside Skylight, or writes to instead of Skylight if you [set it that way](#when-things-fail-and-what-the-screen-shows). |
 | Google Voice + Gmail | The number family text, and the forward to email. |

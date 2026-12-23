@@ -27,7 +27,7 @@ Build your own →|/mantel/setup/
 
 {{< tiles values >}}
 {{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel itself adds no monthly fee. You need a Skylight account, and meals need Skylight Plus. Texting needs your own domain, about $10 a year.{{< /tile >}}
-{{< tile title="Your photos, your storage" icon="fa-solid fa-house-lock" >}}On the Pi and your NAS, backed up to your own Cloudflare storage. Never through Skylight or Google.{{< /tile >}}
+{{< tile title="Your photos, your storage" icon="fa-solid fa-house-lock" >}}On the Pi, your NAS and your own Cloudflare storage. Never through Google, and never uploaded to Skylight.{{< /tile >}}
 {{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one screen.{{< /tile >}}
 {{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
 {{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
@@ -89,12 +89,16 @@ Build your own →|/mantel/setup/
 
 {{< head id="enjoy-it" eyebrow="Enjoy it" title="Making the kitchen the fun room" >}}
 
-{{< feature id="photos-and-the-slideshow" label="Photos" title="Reliving your favorite moments" clip="2-slideshow" status="works" flip="true" how="Photos arrive from a phone or USB stick, or from a Synology NAS folder every hour. The Pi resizes them and strips location data, and they keep showing even offline." >}}
+{{< feature id="photos-and-the-slideshow" label="Photos" title="Reliving your favorite moments" clip="2-slideshow" status="works" flip="true" how="Photos arrive from the phone app, a QR code, a USB stick, or a Synology NAS folder every hour. The Pi shows a resized copy with the location removed, and they keep showing even offline." >}}
 - A slideshow when nobody is looking at the calendar
 - The clock, weather, next events and dinner stay in the corner
-- Add photos from a phone by QR code, or from a USB stick
+- Add photos from your phone, wherever you are
+- Or scan the screen's QR code on the home Wi-Fi, or plug in a USB stick
+- With a Synology NAS, the full-size photo is filed there too
 - The screen sleeps at night and wakes on touch
 {{< /feature >}}
+
+{{< clip src="19-phone-add-photos" shape="phone" caption="Adding six photos from a phone. The wait for the screen to fetch them is cut." >}}
 
 {{< feature id="today-in-history" label="Today in history" title="Learning something while the kettle boils" img="/images/mantel/still-history-card.jpg" alt="The screensaver with an \"On this day in 1925\" card at the top right, a poll note and a text note at the top left" status="works" how="Mantel's cloud worker reads Wikipedia's On This Day feed and keeps each date for 7 days. If Wikipedia can't be reached, the screen shows a list that was checked line by line before it shipped." >}}
 - An "On this day in ..." card at the top right of the screensaver, changing every 10 minutes
@@ -160,7 +164,7 @@ Build your own →|/mantel/setup/
 
 {{< tiles steps >}}
 {{< tile title="Putting the week on Mantel" >}}Tap + Add on the calendar or the meals, fill it in, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
-{{< tile title="Planning from the couch" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the screen. For photos, scan the screen's QR code, choose photos and Upload; they appear within about a minute on home Wi-Fi.{{< /tile >}}
+{{< tile title="Planning from the couch" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the screen. For photos, tap Photos, then Add Photos; they appear on the screen within a minute or two.{{< /tile >}}
 {{< tile title="Leaving each other notes" >}}Send a text to Mantel's number. Within a minute or two it drops onto today.{{< /tile >}}
 {{< tile title="Rescuing the garlic bread" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
 {{< /tiles >}}
