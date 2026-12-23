@@ -29,7 +29,7 @@ Build your own →|/mantel/setup/
 {{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel itself adds no monthly fee. You need a Skylight account, and meals need Skylight Plus. Texting needs your own domain, about $10 a year.{{< /tile >}}
 {{< tile title="Your photos, your storage" icon="fa-solid fa-house-lock" >}}On the Pi, your NAS and your own Cloudflare storage. Never through Google, and never uploaded to Skylight.{{< /tile >}}
 {{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one screen.{{< /tile >}}
-{{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
+{{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Add it to the Home Screen and it opens like an app. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
 {{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
 {{< /tiles >}}
 
@@ -77,15 +77,19 @@ Build your own →|/mantel/setup/
 - Tap the x to dismiss it
 {{< /feature >}}
 
-{{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" how="A family website behind Cloudflare Access, so there's nothing to install and only the family can sign in." >}}
-- Calendar, Meals, House and Countdowns on any phone, no app store
+{{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" how="A family website behind Cloudflare Access. Add it to the Home Screen and it opens full screen, like an app." >}}
+- Home shows today, tonight's dinner and what's coming up
+- Five tabs: Home, Calendar, Meals, Photos and Family
+- Calendar as a list, a week or a month, for everyone or one person
 - Add an event or a meal, with the same preview as the screen
-- Choose who can text Mantel
-- Turn the screen's volume up or down from the House page; it changes within about 15 seconds
+- House, notes, polls and countdowns are under Family
+- Light and dark, and it follows the phone's text size
 - A Manage page shows whether the screen itself is healthy
 {{< /feature >}}
 
-<div class="mantel-phones"><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure></div>
+<div class="mantel-phones"><figure><img src="/images/mantel/phone-home.jpg" alt="The phone Home page: today, tonight's dinner and what's coming up" loading="lazy"></figure><figure><img src="/images/mantel/phone-home-dark.jpg" alt="The phone Home page in dark mode" loading="lazy"></figure><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure><figure><img src="/images/mantel/phone-photos.jpg" alt="The phone Photos page: Add Photos, and the photos added today" loading="lazy"></figure><figure><img src="/images/mantel/phone-family.jpg" alt="The phone Family page: House, Notes, Polls and Countdowns" loading="lazy"></figure></div>
+
+{{< clip src="20-phone-tour" shape="phone" caption="A quick tour: Home, Calendar, Meals and Family." >}}
 
 {{< head id="enjoy-it" eyebrow="Enjoy it" title="Making the kitchen the fun room" >}}
 

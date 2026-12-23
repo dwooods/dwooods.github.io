@@ -393,6 +393,7 @@ Pi's files change, but waits while someone is using it.
 | ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route we found that still delivers in real time |
 | Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photo links expire within about a week; a local copy works with the NAS off or the internet down |
 | Delete the waiting photo after reading it back from the NAS | Delete it once it's handed over | Handed over isn't the same as arrived |
+| A website on the Home Screen | An App Store app, TestFlight | No store account, no review, and every phone has the new version at once |
 {.wide}
 
 ## Coming next, under the hood
@@ -408,6 +409,7 @@ Plans, not promises.
 ## Recently shipped
 
 - {{< status live >}} [Photos from anywhere](/mantel/features/#photos-and-the-slideshow): add them in the phone app, and the full-size original is filed on the NAS. On our screen since 23 Dec.
+- {{< status live >}} A redesigned [phone app](/mantel/features/#the-phone-app) that goes on the Home Screen, with Photos as one of its five tabs. Since 23 Dec.
 - {{< status live >}} [Chess](/mantel/play/#chess) in 3D, for two at the screen or against the computer, with saved games.
 - {{< status live >}} [Portrait](/mantel/features/#portrait): turn the screen on its mount and pick Top left or Top right in Settings. Every screen has a portrait layout. On our screen since 18 Dec.
 - {{< status live >}} [Family countdowns](/mantel/features/#countdowns): anyone adds one from their phone ("8 sleeps to Christmas"), a chip sits beside today's date on the screen, tapping it opens a ticking clock, and the big day gets a morning celebration. On our screen since 17 Dec.

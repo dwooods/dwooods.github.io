@@ -61,6 +61,8 @@ Tap a question to open it.
 
 {{< q "How does the rest of the family get in?" >}}Add their email to the Cloudflare Zero Trust list "Family" with one command (`npm run family -- add`); Mantel keeps no list of its own. They sign in on their phone with a PIN sent by email, then can save a passkey, so there are no passwords to manage. Who can text Mantel is a separate list you choose from the phone.{{< /q >}}
 
+{{< q "Is there an iPhone app?" >}}Not in the App Store. Open the family's Mantel address in Safari, sign in, then Share and Add to Home Screen. It gets an icon and opens full screen. On Android, use Chrome's menu and Add to Home screen.{{< /q >}}
+
 {{< q "Who can change the calendar?" >}}Anyone at the screen (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
 {{< q "Where do my photos go?" >}}They stay on things you own: the Pi, your NAS if you have one, and a private bucket in your own Cloudflare account if you set one up. A photo added in the phone app goes through that bucket. The small copy stays there with its location removed. The full-size photo keeps its date and location, because it's your original, and it's deleted from the bucket once your NAS has it. Photos you add through Synology Photos never go to Cloudflare.{{< /q >}}
