@@ -46,6 +46,7 @@ Build your own →|/mantel/setup/
 - Two weeks of meals, by kind
 - Dinner always shows on the calendar, every day
 - A recipe link opens the real recipe page right on the screen
+- Add a recipe link from your phone, or move a dinner to another day
 - Follow a cooking video from the meal while you prep
 - Start a kitchen timer straight from a meal
 {{< /feature >}}
@@ -83,6 +84,7 @@ Build your own →|/mantel/setup/
 - Calendar as a list, a week or a month, for everyone or one person
 - Add an event or a meal, with the same preview as the screen
 - House, notes, polls and countdowns are under Family
+- Get a notification 30 minutes before an event, when someone leaves a note, or when someone votes
 - Light and dark, and it follows the phone's text size
 - A Manage page shows whether the screen itself is healthy
 {{< /feature >}}
@@ -129,7 +131,7 @@ Build your own →|/mantel/setup/
 {{< /feature >}}
 
 {{< feature id="play-together" flip="true" label="Play together" title="Family games night, any night" img="/images/mantel/12-trivia-poster.jpg" alt="Family trivia on the screen: a question with four answers and the scores" how="See every game in action on [Play](/mantel/play/)." >}}
-- Family polls, voted on the screen by name
+- Family polls, voted on a phone or the screen, by name
 - Daily word, one five-letter puzzle a day for each person
 - Family trivia, answered on everyone's phone
 - Lightkeeper and Duck Dash, touch games of our own

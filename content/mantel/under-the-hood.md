@@ -175,9 +175,19 @@ trivia. The screen reads them every 5 minutes and keeps counting on its own cloc
 
 **Games on a Pi.** Mantel runs on a Raspberry Pi 5 with no hardware video decode, so the touch games are drawn lightly: about 30 frames a second, only while someone is playing and the game is on screen. They pause whenever the screen sleeps or a doorbell or timer pops up. Every game and app closes the same way, with Close at the top right. Chess is the exception to the frame rate: a 3D board drawn with Three.js, which draws only while something moves, with a Faster graphics setting for a slow GPU. The computer player runs in the background on the Pi, so the board stays smooth while it thinks. The game handles castling, en passant, promotion, and draws by repetition or the fifty-move rule. Games can be exported as PGN or FEN.
 
-**Trivia and polls.** They work the other way round from each other. In trivia, the screen shows the question and everyone answers on their own phone; the game runs in the `FamilyRoom` Durable Object. A poll is asked on a phone but voted on the screen, by name, so the screen can stop double votes and knows when everyone is done. Nothing checks who taps a name. It's a family screen, and that was a choice.
+**Trivia and polls.** In trivia, the screen shows the question and everyone answers on their own phone; the game runs in the `FamilyRoom` Durable Object. A poll is asked on a phone and voted on a phone or the screen, by name, with one set of rules for both. Nothing checks who taps a name. That was a choice.
 
 **Where the words and questions come from.** The day's word is picked on the Pi from a public-domain word list, with no internet needed. The answer reaches the page only once your game is over. Trivia questions come from the [Open Trivia Database](https://opentdb.com/) (CC BY-SA 4.0): 2,669 easy and medium questions, with politics, celebrities, dated questions and adult topics taken out.
+
+### Phone notifications
+
+Each phone turns them on for itself, and picks what it wants: an event in 30 minutes, a new note, a poll vote, or the
+Smart Life plan ending. An iPhone needs the Home Screen app and iOS 16.4 or later. The Worker sends them itself with
+standard Web Push, with no push company in between. One more Durable Object, `PushBox`, holds the key and the phones'
+push addresses.
+
+**One limit:** taking someone off the family list ends their sign-in, not their notifications, so remove their device on
+the Notifications page too.
 
 ### Texts to Mantel
 
@@ -418,7 +428,7 @@ Plans, not promises.
 - {{< status live >}} Dad jokes and quotes take turns with Today in history on the screensaver's corner card, from a hand-picked list of 890 jokes.
 - {{< status live >}} [Lightkeeper](/mantel/play/#lightkeeper) and [Duck Dash](/mantel/play/#duck-dash), our first two touch games.
 - {{< status live >}} [Today in history](/mantel/features/#today-in-history) now reads Wikipedia's On This Day feed, and real days now show on our screen.
-- {{< status live >}} [Family polls](/mantel/play/#family-polls), voted on the screen by name.
+- {{< status live >}} [Family polls](/mantel/play/#family-polls), voted on a phone or the screen, by name.
 - {{< status live >}} [Daily word](/mantel/play/#daily-word), one five-letter puzzle a day for each person, with streaks.
 - {{< status live >}} [Family trivia](/mantel/play/#family-trivia), answered on phones.
 - {{< status live >}} The monitor stays asleep at night instead of flashing back on.
