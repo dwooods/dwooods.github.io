@@ -319,7 +319,7 @@ Pause and Play reach only the music app's own browser window, never the doorbell
 
 {{< flow steps="home:The Pi times every call to the last byte|home:Reports every minute|cloud:Worker|person:Manage tiles on the phone: green, amber “Having trouble”, or red" >}}
 
-![The phone's "Wall" tile in its three states: green, amber "Having trouble" and red](/images/mantel/phone-manage-three-states.jpg "From demo mode. Amber and red were faked with made-up health reports.")
+![The phone's "Mantel" tile in its three states: green, amber "Having trouble" and red](/images/mantel/phone-manage-three-states.jpg "From demo mode. Amber and red were faked with made-up health reports.")
 
 ### Automatic Wi-Fi recovery
 
