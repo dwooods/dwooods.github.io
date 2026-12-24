@@ -116,7 +116,8 @@ Build your own →|/mantel/setup/
 {{< feature id="apps-and-music" flip="true" label="Apps and music" title="Turning up the kitchen" clip="8-music-behind-calendar" status="works" how="Each app opens in its own window, limited to that app. Music keeps playing when you go back to the screen; video closes when you leave it." >}}
 - Plex, Prime Video, YouTube, YouTube TV, Spotify and Pandora as big tiles
 - Music keeps playing behind the calendar and the slideshow
-- Turn it up or down with − and + in the music player's bar, from 10% to 100%
+- Turn any app up or down with − and + in the bar at the top, from 10% to 100%
+- Plex, Prime Video, YouTube and YouTube TV can fill the screen. Touch the picture to bring back the volume, Exit full screen and Close
 - Back on the calendar, the side rail reads Playing: tap it for the volume, Pause or Play, and the way back to the app
 - The volume sets all of the screen's sound, timers and the doorbell included, and never goes to zero, so the doorbell can't be muted by accident
 - Plex plays at 480p

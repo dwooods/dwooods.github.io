@@ -305,6 +305,8 @@ The same service resizes the recipe and app viewer's window on each turn. One li
 
 Pause and Play reach only the music app's own browser window, never the doorbell's.
 
+**Full screen without an Esc key.** A full-screen video covers Mantel's own bar, and a touch screen has no Esc key to get back. So a small browser extension draws the same bar over the video for 4 seconds after each touch. If a finger can't reach it, full screen ends at once.
+
 ### Sleep and wake
 
 {{< status works >}} Off means off: the monitor really goes to standby.
@@ -419,6 +421,7 @@ Plans, not promises.
 
 ## Recently shipped
 
+- {{< status live >}} [Volume in every app, and full screen for video](/mantel/features/#apps-and-music). On our screen since 24 Dec.
 - {{< status live >}} [Photos from anywhere](/mantel/features/#photos-and-the-slideshow): add them in the phone app, and the full-size original is filed on the NAS. On our screen since 23 Dec.
 - {{< status live >}} A redesigned [phone app](/mantel/features/#the-phone-app) that goes on the Home Screen, with Photos as one of its five tabs. Since 23 Dec.
 - {{< status live >}} Pandora keeps playing past the first song.
