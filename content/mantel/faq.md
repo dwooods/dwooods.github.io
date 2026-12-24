@@ -24,7 +24,7 @@ Tap a question to open it.
 
 {{< q "Is it allowed? Will Skylight break it?" >}}Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours. The same client also powers Duet, Claude's AI assistant: see [one Skylight integration, used two ways](/mantel/under-the-hood/#one-skylight-integration-used-two-ways).{{< /q >}}
 
-{{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (Access for sign-in, Workers and Durable Objects, small locked cloud stores for sign-ins). Only for the features you want: a domain on Cloudflare with Email Routing, plus Google Voice and Gmail, for texts to Mantel; Google Cloud with the Places API for address search; Cloudflare R2 for an off-site photo copy; Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts).{{< /q >}}
+{{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (Access for sign-in, Workers and Durable Objects, small locked cloud stores for sign-ins). Only for the features you want: a domain on Cloudflare with Email Routing, plus Google Voice and Gmail, for texts to Mantel; Google Cloud with the Places API for address search; Cloudflare R2 to add photos from the phone app and keep an off-site copy; Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts).{{< /q >}}
 
 {{< q "What does it cost to run?" >}}Mantel itself has no subscription, and running it costs close to $0 a month on free tiers. What you may pay for:
 
@@ -32,10 +32,10 @@ Tap a question to open it.
 - **For meals:** Skylight Plus. We pay for it, and a free account hasn't been tried.
 - **For texts:** your own domain, about $10 a year.
 - **For Nest:** a one-time $5 Google fee.
-- **For off-site photo copies:** free up to 10 GB, billed past that.
+- **For photos from the phone app and their off-site copy:** free up to 10 GB; Mantel stops adding at 8.5 GB.
 {{< /q >}}
 
-{{< q "How much upkeep is there?" >}}Not much. Beyond Nest's one-time fee, we haven't had to pay for a plan yet. Address search is capped so it stays inside Google's free allowance. Tuya's IoT Core plan is free, but it's a trial: you extend it by hand every six months on Tuya's site, and Tuya reviews each request before it applies, so apply weeks before the end date rather than waiting for Mantel's two-week warning. The rest is yours: keeping the Skylight sign-in working, updating the Pi's operating system, and deploying Mantel updates when you want them.{{< /q >}}
+{{< q "How much upkeep is there?" >}}Not much. Beyond Nest's one-time fee, we haven't had to pay for a plan yet. Address search is capped so it stays inside Google's free allowance. Tuya's IoT Core plan is free, but it's a trial: you extend it by hand every six months on Tuya's site, and Tuya reviews each request before it applies (ours took up to 4 days), so apply weeks before the end date. Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead. The lights keep working until the end date. The rest is yours: keeping the Skylight sign-in working, updating the Pi's operating system, and deploying Mantel updates when you want them.{{< /q >}}
 
 {{< q "What if you stop working on it?" >}}The code is MIT-licensed, so anyone can fork it and carry on. [skylight-mcp](https://github.com/dwooods/skylight-mcp) is open source too, and it's kept up by whoever contributes to it. Neither comes with a promise of updates.{{< /q >}}
 
@@ -55,15 +55,19 @@ Tap a question to open it.
 
 {{< q "Is the screen on all night?" >}}No. Set sleep hours in Settings > Display, under Sleep. The screen sleeps at night, and a touch wakes it for a while.{{< /q >}}
 
-{{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. The calendar works on its own; we checked it with nothing optional set up. Settings > Display turns Meals, Weather, Photos, House or Apps off (with all four of the last off, the screen is just Calendar, Meals, Settings and Sleep), and the NAS, Ring doorbell, Nest, Smart Life and music are all optional. Without a NAS, photos live on the Pi, with an optional off-site copy in your own Cloudflare storage.{{< /q >}}
+{{< q "Can it run without a NAS, smart home or streaming?" >}}Yes. The calendar works on its own; we checked it with nothing optional set up. Settings > Display turns Meals, Weather, Photos, House or Apps off (with all four of the last off, the screen is just Calendar, Meals, Settings and Sleep), and the NAS, Ring doorbell, Nest, Smart Life and music are all optional. Without a NAS, photos live on the Pi as 1920-pixel copies, with an optional off-site copy in your own Cloudflare storage.{{< /q >}}
 
 {{< head id="family-and-privacy" eyebrow="Your household" title="Family and privacy" >}}
 
 {{< q "How does the rest of the family get in?" >}}Add their email to the Cloudflare Zero Trust list "Family" with one command (`npm run family -- add`); Mantel keeps no list of its own. They sign in on their phone with a PIN sent by email, then can save a passkey, so there are no passwords to manage. Who can text Mantel is a separate list you choose from the phone.{{< /q >}}
 
+{{< q "Is there an iPhone app?" >}}Not in the App Store. Open the family's Mantel address in Safari, sign in, then Share and Add to Home Screen. It gets an icon and opens full screen. On Android, use Chrome's menu and Add to Home screen.{{< /q >}}
+
 {{< q "Who can change the calendar?" >}}Anyone at the screen (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
-{{< q "Where do my photos go?" >}}Your photos stay on the Pi (and your NAS, if you have one). If you set up the optional off-site copy, uploads are also copied to your own Cloudflare storage. Never through Skylight or Google.{{< /q >}}
+{{< q "Where do my photos go?" >}}They stay on things you own: the Pi, your NAS if you have one, and a private bucket in your own Cloudflare account if you set one up. A photo added in the phone app goes through that bucket. The small copy stays there with its location removed. The full-size photo keeps its date and location, because it's your original, and it's deleted from the bucket once your NAS has it. Photos you add through Synology Photos never go to Cloudflare.{{< /q >}}
+
+{{< q "Do I lose quality?" >}}Not from a phone, if you have a Synology NAS set up for it. The screen shows a 1920-pixel copy, and the original goes to the NAS. Three cases keep only the small copy: photos from a USB stick (the originals stay on the stick), PNG images such as screenshots, and photos over 30 MB.{{< /q >}}
 
 {{< q "Can I bring my Skylight photos?" >}}Yes. The `skylight-mcp photos export` command (version 1.34.0 and later) downloads every photo and video in your Skylight feed into a folder; point it at your NAS album and Mantel shows them like any other photos. A few things we learned building it:
 

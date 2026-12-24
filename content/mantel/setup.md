@@ -42,7 +42,7 @@ The required rows are the core build. Each optional feature brings its own accou
 | Your computer, for deploying | Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same; Windows is untested (it needs WSL, the Linux layer built into Windows, or Git Bash). The Pi gets its own Node.js, 24 LTS, in [Step 8](#deploy) | Yes |
 | Meals | Skylight Plus | Optional |
 | [Photos from a NAS](#photos-and-texts) | A Synology NAS | Optional |
-| [Off-site photo copy](#photos-and-texts) | Cloudflare R2; ours runs on the free tier | Optional |
+| [Photos from the phone app, and an off-site copy](#photos-and-texts) | Cloudflare R2; ours runs on the free tier | Optional |
 | [Texts to Mantel](#texts) | A domain on Cloudflare (a yearly registration), Google Voice and Gmail (US only). Voice, Gmail and Email Routing are free | Optional |
 | [Address search](#address-search) | A Google Cloud project with the Places API and billing turned on; cap its quotas first | Optional |
 | [Nest thermostats](#nest) | A Google Cloud project and Google Device Access (one-time $5 fee) | Optional |
@@ -189,7 +189,7 @@ Add these in any order, whenever you like. Turn off what you skip in Settings > 
 
 ### Photos {#photos-and-texts}
 
-Photos come from phones on the home Wi-Fi, USB sticks or a NAS. An hourly photo job on the Pi gets them ready for the screen, and an R2 bucket can hold an off-site copy. [Guide, photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#75-photos).
+Photos come from the phone app, a QR code on the home Wi-Fi, USB sticks or a NAS. The phone app needs an R2 bucket, which also holds an off-site copy. An hourly job on the Pi brings in the NAS photos and sends the backup copies. [Guide, photos](https://github.com/dwooods/mantel/blob/main/docs/setup.md#75-photos).
 
 **With a Synology NAS.** A Mantel folder in Synology Photos, an hourly mirror, a backup share and a share for delete requests. Without a NAS, you lose the hourly feed from the family's photo library and the backup copy on the NAS. How ours is set up:
 
@@ -203,6 +203,10 @@ Photos come from phones on the home Wi-Fi, USB sticks or a NAS. An hourly photo 
   never deletes anything when the share looks empty or unmounted.
 - **Delete from the screen:** the Pi writes a list of photos deleted on the screen to a requests share; a root-only script
   on the NAS deletes those originals at the next copy. The Pi never gets write access to the photo library itself.
+- **Full-size photos (optional):** a second root-only script in the same hourly task files photos added on phones into
+  `Mantel/Added on phones`. It uses the requests share, so the Pi still has no write access to the library. It switches on
+  by itself once the script has run, and off again if the script hasn't run for three days. Check it after a DSM update,
+  which may remove scripts outside the shared folders. [Guide, full-size photos](https://github.com/dwooods/mantel/blob/main/docs/photo-job.md#full-size-photos-2026-12-23).
 - **Backup:** photos added on the screen from phones or USB are copied, add-only, to a backup share with the Recycle Bin
   on.
 
@@ -239,7 +243,7 @@ Use a Personal-type Google client, because a Testing one signs you out every 7 d
 
 A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. Paste its keys on the same setup page, `/app/setup/home`. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
 
-Tuya's free IoT Core plan is a trial you extend by hand every six months. Tuya reviews each extension, so apply weeks before it ends; Mantel's two-week warning may not leave enough time.
+Tuya's free IoT Core plan is a trial you extend by hand every six months. Tuya reviews each extension (ours took up to 4 days), so apply weeks before it ends. Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead.
 
 {{< admonition type="tip" title="Extend Tuya's trial early" open=true >}}
 The free IoT Core plan ends on its date unless you extend it. On platform.tuya.com go to Cloud > Cloud Services > IoT Core > My Subscriptions > Extend Trial Period, and choose 6 Months, Individual Developer and Less than 50 devices, with a short overview saying it's for personal home use. The request sits at "being reviewed" until Tuya approves it, so do it weeks before the end date, then save the new date on Manage > Home. [Full steps](https://github.com/dwooods/mantel/blob/main/docs/runbook.md#home-control-set-up-thermostats-and-lights).

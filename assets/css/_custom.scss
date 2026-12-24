@@ -290,14 +290,16 @@ a.mantel-tile:hover { border-color: currentColor; }
 
 a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
 
-// Two phone screenshots side by side.
+// Six phone screenshots: one row on a wide screen, then three across, then two on a phone.
 .mantel-phones {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1rem;
-  justify-content: center;
   margin: 1rem 0;
 
-  figure { margin: 0; flex: 0 1 260px; }
+  figure { margin: 0; }
+  @media only screen and (max-width: 960px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media only screen and (max-width: 560px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   img { width: 100%; border: 1px solid $global-border-color; @include border-radius(12px); }
 }
 

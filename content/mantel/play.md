@@ -29,9 +29,9 @@ Chess|#chess
 - Play a quick 10 questions or go for 20, with politics and adult topics left out
 {{< /feature >}}
 
-{{< feature id="family-polls" label="Family polls" title="Settling Friday's dinner" clip="10-poll-vote" who="Ask by phone, vote on the screen" flip="true" howLabel="How to play." how="Ask on your phone, then tap Vote and your name on the screen. One vote each, on the honour system." >}}
+{{< feature id="family-polls" label="Family polls" title="Settling Friday's dinner" clip="10-poll-vote" who="Ask by phone, vote on the phone or the screen" flip="true" howLabel="How to play." how="Ask on your phone, then vote there or on the screen. One vote each, on the honour system." >}}
 - Tacos or pizza? Ask the whole family from your phone
-- Everyone taps their pick on the kitchen screen
+- Everyone votes from their own phone or taps their pick on the kitchen screen
 - Changed your mind? Vote again before the poll closes
 - See who picked what, so nobody can blame the cook
 {{< /feature >}}
