@@ -60,7 +60,7 @@ Build your own →|/mantel/setup/
 
 {{< clips layout="pair" >}}
 {{< clip src="15c-countdown-the-day" caption="The day itself, on the first wake of the morning." >}}
-{{< clip src="16-phone-add-countdown" shape="phone" caption="Adding a countdown from a phone." >}}
+{{< clip src="16-phone-add-countdown" shape="phone" caption="Adding a countdown from a phone, then a milestone." >}}
 {{< /clips >}}
 
 {{< feature id="kitchen-timers" label="Kitchen timers" title="Juggling three pots at once" clip="4-timer-from-meal" status="works" flip="true" how="Timers run on the screen itself, so they keep counting over a recipe, the slideshow or an app." >}}
@@ -91,7 +91,7 @@ Build your own →|/mantel/setup/
 
 <div class="mantel-phones"><figure><img src="/images/mantel/phone-home.jpg" alt="The phone Home page: today, tonight's dinner and what's coming up" loading="lazy"></figure><figure><img src="/images/mantel/phone-home-dark.jpg" alt="The phone Home page in dark mode" loading="lazy"></figure><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure><figure><img src="/images/mantel/phone-photos.jpg" alt="The phone Photos page: Add Photos, and the photos added today" loading="lazy"></figure><figure><img src="/images/mantel/phone-family.jpg" alt="The phone Family page: House, Notes, Polls and Countdowns" loading="lazy"></figure></div>
 
-{{< clip src="20-phone-tour" shape="phone" caption="A quick tour: Home, Calendar, Meals and Family." >}}
+{{< clip src="20-phone-tour" shape="phone" caption="A quick tour: Home, Calendar, Meals, Photos and Family." >}}
 
 {{< head id="enjoy-it" eyebrow="Enjoy it" title="Making the kitchen the fun room" >}}
 
@@ -104,7 +104,7 @@ Build your own →|/mantel/setup/
 - The screen sleeps at night and wakes on touch
 {{< /feature >}}
 
-{{< clip src="19-phone-add-photos" shape="phone" caption="Adding six photos from a phone. The wait for the screen to fetch them is cut." >}}
+{{< clip src="19-phone-add-photos" shape="phone" caption="Adding six photos from a phone. The wait for Mantel to fetch them is cut." >}}
 
 {{< feature id="today-in-history" label="Today in history" title="Learning something while the kettle boils" img="/images/mantel/still-history-card.jpg" alt="The screensaver with an \"On this day in 1925\" card at the top right, a poll note and a text note at the top left" status="works" how="Mantel's cloud worker reads Wikipedia's On This Day feed and keeps each date for 7 days. If Wikipedia can't be reached, the screen shows a list that was checked line by line before it shipped." >}}
 - An "On this day in ..." card at the top right of the screensaver, changing every 10 minutes
