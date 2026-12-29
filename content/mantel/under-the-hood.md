@@ -174,7 +174,7 @@ device's own state read back a moment later.
 
 ### Ask Mantel and Speak {#ask-mantel-and-speak}
 
-{{< status works "questions since 23 Dec, Speak since 28 Dec" >}} Both use Claude Sonnet 5.6, and in both Claude only fills in a form. There is no way
+{{< status works "questions since 23 Dec, Speak since 28 Dec" >}} Both use Claude, and in both Claude only fills in a form. There is no way
 for it to save one: it has no tool that writes, and a person's own tap goes through the same preview as any other change.
 
 ![Ask Mantel sends a question and the matching events to Claude and gets back an answer or a filled-in form. Speak sends up to 15 seconds of sound and first names to Whisper at Cloudflare, then the text to Claude. Nothing is saved until a person taps](/images/mantel/mantel-ask-and-speak.svg)
@@ -548,7 +548,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | --- | --- |
 | Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js | The screen: kiosk browser and the small local server. |
 | A 2015 Lenovo all-in-one, Debian 13, labwc, Chromium | The same screen on a touchscreen PC, as a trial. |
-| Claude API (Sonnet 5.6) | Ask Mantel's answers, and filling in forms for Ask Mantel and Speak (optional). |
+| Claude API | Ask Mantel's answers, and filling in forms for Ask Mantel and Speak (optional). |
 | Cloudflare Workers AI (Whisper) | Turns speech into text for Speak (optional). |
 | Google Docs | One document kept in step with the house guide (optional). |
 | Cloudflare Workers | Calendar, meal, thermostat and light reads and writes, plus texts, polls, trivia, countdowns and the phone website. |
