@@ -114,12 +114,13 @@ Build your own →|/mantel/setup/
 
 ![The app on a wide screen, with a side menu: Home, Calendar and Meals; then Family with Photos, Notes, Polls and Countdowns; then House with Lights and heat and House guide; then Settings](/images/mantel/app-wide-menu.jpg "The same app on a computer, with the side menu.")
 
-{{< feature id="ask-mantel" label="Ask Mantel" title="Asking instead of scrolling" clip="21-phone-ask-mantel" shape="phone" status="works" status2="changing a planned meal, and filling in notes, polls and house guide tasks; they are live, and we haven't used them for real yet" flip="true" how="Claude reads only the events, meals, countdowns and birthdays a question needs. It can fill in a form, but it can't save one. An AI writes the answers and they can be wrong, so the matching events and meals are listed underneath. [What is sent](/mantel/under-the-hood/#ask-mantel-and-speak)." >}}
+{{< feature id="ask-mantel" label="Ask Mantel" title="Asking instead of scrolling" clip="21-phone-ask-mantel" shape="phone" status="works" status2="changing a planned meal, changing or removing an event, removing a meal, and filling in notes, polls and house guide tasks; they are live, and we haven't used them for real yet" flip="true" how="Claude reads only the events, meals, countdowns and birthdays a question needs. It can fill in a form or find the one to delete, but only a person's tap saves or deletes. An AI writes the answers and they can be wrong, so the matching events and meals are listed underneath. [What is sent](/mantel/under-the-hood/#ask-mantel-and-speak)." >}}
 - Type a question on Home: "Which evenings is everyone free next week?" or "What do I need to buy for this week's meals?"
 - Or tell it something to add: "Dentist for me Tuesday at 3:30", "Grandma's birthday is June 9", "Count down to the beach on March 14"
 - Or something to change: "Change tonight's dinner to tacos", or a new day for a countdown
 - It fills in the form under the answer. You check it, and your own tap saves it
-- It can't remove a meal, or change or remove an event yet. That part is built, but not switched on
+- Or something to move or remove: "Move the dentist to 4", "Remove tonight's dinner". Removing shows the one it found with a Delete button, and nothing goes until you tap it
+- One thing at a time, and there is no undo. The day or place of a repeating event is still changed in the Skylight app
 - Off until you add a Claude key and pick who can use it. We started with the adults
 {{< /feature >}}
 

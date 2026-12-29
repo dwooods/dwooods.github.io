@@ -174,8 +174,8 @@ device's own state read back a moment later.
 
 ### Ask Mantel and Speak {#ask-mantel-and-speak}
 
-{{< status works "questions since 23 Dec, Speak since 28 Dec" >}} Both use Claude, and in both Claude only fills in a form. There is no way
-for it to save one: it has no tool that writes, and a person's own tap goes through the same preview as any other change.
+{{< status works "questions since 23 Dec, Speak since 28 Dec" >}} Both use Claude, which only fills in a form or, in Ask Mantel, points at the one to delete. There is no way
+for it to save or delete: it has no tool that writes, and a person's own tap goes through the same preview as any other change.
 
 ![Ask Mantel sends a question and the matching events to Claude and gets back an answer or a filled-in form. Speak sends up to 15 seconds of sound and first names to Whisper at Cloudflare, then the text to Claude. Nothing is saved until a person taps](/images/mantel/mantel-ask-and-speak.svg)
 
@@ -184,7 +184,7 @@ for it to save one: it has no tool that writes, and a person's own tap goes thro
 | | Ask Mantel | Speak |
 |---|---|---|
 | Where | The phone app, for the people you pick | A kitchen screen with a microphone, for anyone there |
-| What it does | Answers questions; fills in a new event, meal, meal change, birthday, countdown, note, poll or house guide task | Fills in a new event |
+| What it does | Answers questions; fills in a new event, event change, meal, meal change, birthday, countdown, note, poll or house guide task | Fills in a new event |
 | What is sent | The question, first names, the date, and the events, meals (with the recipe if asked), countdowns and birthdays it looks up | The sound and first names to Cloudflare; the words, names and date to Claude |
 | Never sent | The house guide, saved notes, polls and votes, photos, thermostats and lights, ids, keys and sign-ins. Email addresses are taken out, and links are cut to the site's name | Anything from the calendar |
 | What Mantel keeps | No question and no answer; only counts and cost | No sound and no words; only seconds and cost |
@@ -198,8 +198,8 @@ answer lists the events and meals it came from.
 **Why Speak listens only after a tap:** no wake word means no microphone open all day. It closes 1.8 seconds after the last word,
 or after 15 seconds. We don't yet know how well it copes with a noisy kitchen or unusual names.
 
-**Why it can't remove things yet:** adding came first because a wrong form costs nothing. Removing a meal, and changing or
-removing an event, are built and tested with stand-ins, but not switched on yet.
+**Why removing still takes a tap:** Claude can pick the wrong one, and there is no undo. So it shows the meal or event it
+found with a Delete button, and nothing goes until a person taps it.
 
 ### The house guide {#house-guide}
 
@@ -491,7 +491,6 @@ Plans, not promises.
 
 {{< tiles cards >}}
 {{< tile title="Paddle and bricks" label="Planned" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
-{{< tile title="Removing by asking" label="Built, not on yet" icon="fa-solid fa-comment-dots" >}}Ask Mantel to remove a meal, or to change or remove an event. A person's tap still does it.{{< /tile >}}
 {{< tile title="A tilt sensor" label="Planned" icon="fa-solid fa-rotate" >}}Turn the screen and Mantel turns with it, with no trip to Settings. [What it needs](#turning-the-screen-to-portrait).{{< /tile >}}
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
