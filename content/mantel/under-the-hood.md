@@ -50,7 +50,6 @@ command are the same. Where this page says "the Pi", the PC does the same job, a
 | Turning the screen off | The monitor goes to standby over HDMI | The built-in backlight goes off |
 | Microphone | None, so no Speak | Built in |
 | Wi-Fi watchdog and CPU log | Yes | Not needed; both are for the Pi's own parts |
-| Raspberry Pi Connect | Yes | Not available |
 {.wide}
 
 **Why not Google Chrome itself:** since version 137, Chrome ignores the switch that loads an extension from a folder. Mantel's

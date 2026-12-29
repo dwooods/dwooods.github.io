@@ -68,7 +68,7 @@ There are two ways to run the screen. Pick one:
 | Good for | A small, quiet build you put together | Reusing an old all-in-one; nothing to buy or wire |
 | Runs | Raspberry Pi OS | Debian 13 Linux, beside Windows on the same disk. Mantel does not run in Windows |
 | Microphone, for [Speak](#speak) | None on ours | Usually built in |
-| How long ours has run | In the kitchen since November | Since 28 Dec, as a trial |
+| How long ours has run | Since November, and in the kitchen since December | Since 28 Dec, as a trial |
 
 ### A touchscreen PC {#touchscreen-pc}
 
