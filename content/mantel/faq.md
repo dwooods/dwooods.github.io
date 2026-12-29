@@ -8,7 +8,7 @@ date: 2026-12-12
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-Mantel is something you build, not something you buy. Plan on about a day for the core, some work in a terminal, and Skylight and Cloudflare accounts. [Build your own](/mantel/setup/)
+Mantel is something you build, not something you buy. Plan on about a day for the core, some work in a terminal, a Cloudflare account, and Skylight or Google Calendar. [Build your own](/mantel/setup/)
 
 Tap a question to open it.
 
@@ -16,20 +16,23 @@ Tap a question to open it.
 
 {{< q "Is this a product I can buy?" >}}No. It's open source (MIT) as a reference build for one family's kitchen, with no installer or support.{{< /q >}}
 
-{{< q "Do I need to know how to code?" >}}You don't need to be a developer, but you do need to be comfortable using a terminal, editing configuration files, setting up cloud accounts (and a domain, if you want texts to Mantel) and deploying software to a Raspberry Pi. The setup guide walks through it; expect to troubleshoot when something doesn't work. Claude wrote most of the code; [the blog post](/posts/mantel-digital-calendar/) says how. Start at [Build your own](/mantel/setup/).{{< /q >}}
+{{< q "Do I need to know how to code?" >}}You don't need to be a developer, but you do need to be comfortable using a terminal, editing configuration files, setting up cloud accounts (and a domain, if you want texts to Mantel) and deploying software to a Raspberry Pi or a Linux PC. The setup guide walks through it; expect to troubleshoot when something doesn't work. Claude wrote most of the code; [the blog post](/posts/mantel-digital-calendar/) says how. Start at [Build your own](/mantel/setup/).{{< /q >}}
 
 {{< q "How long does it take to build one?" >}}About a day for the core (calendar, meals and the phone site), if you're comfortable with a Raspberry Pi and follow the setup guide. Turning on everything else takes about two days. Those are estimates, not a timed build. Creating Mantel in the first place took about five weeks.{{< /q >}}
 
-{{< q "Does it need a Skylight account?" >}}Yes. Events and calendar sync are on Skylight's free plan, and meals are a Skylight Plus feature. Mantel is built and tested with Plus, which we pay for. Meals can be switched off on the screen, in Settings > Display; a free Skylight account has not been tried.{{< /q >}}
+{{< q "Does it need a Skylight account?" >}}No, but it's the only way we've run it. Setup asks whether you have Skylight. Without it, events live in Google Calendar and meals are kept in Mantel only. You add repeating events in Google, and there are no chores or subscribed calendars. That path is tested against a stand-in for Google; [no real home has run it yet](/mantel/setup/#without-skylight).
+
+With Skylight, events and calendar sync are on its free plan, and meals are a Skylight Plus feature. Mantel is built and tested with Plus, which we pay for. Meals can be switched off on the screen, in Settings > Display; a free Skylight account has not been tried.{{< /q >}}
 
 {{< q "Is it allowed? Will Skylight break it?" >}}Skylight has no official API. The library is reverse-engineered and can stop working when Skylight changes things; using it may break Skylight's terms. The risk is yours. The same client also powers Duet, Claude's AI assistant: see [one Skylight integration, used two ways](/mantel/under-the-hood/#one-skylight-integration-used-two-ways).{{< /q >}}
 
-{{< q "What accounts and APIs do I need?" >}}Always: Skylight, and Cloudflare (Access for sign-in, Workers and Durable Objects, small locked cloud stores for sign-ins). Only for the features you want: a domain on Cloudflare with Email Routing, plus Google Voice and Gmail, for texts to Mantel; Google Cloud with the Places API for address search; Cloudflare R2 to add photos from the phone app and keep an off-site copy; Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts).{{< /q >}}
+{{< q "What accounts and APIs do I need?" >}}Always: Cloudflare (Access for sign-in, Workers and Durable Objects, small locked cloud stores for sign-ins), and either Skylight or a Google Cloud service account for Google Calendar. Only for the features you want: an Anthropic API key for Ask Mantel and Speak; a domain on Cloudflare with Email Routing, plus Google Voice and Gmail, for texts to Mantel; Google Cloud with the Places API for address search; Cloudflare R2 to add photos from the phone app and keep an off-site copy; Google Device Access and the Smart Device Management API for Nest, a Tuya Cloud project for Smart Life lights, and a Synology NAS for photos. Weather needs no account. The full list, with the gotchas, is in [Accounts and setup it took](/mantel/setup/#accounts).{{< /q >}}
 
 {{< q "What does it cost to run?" >}}Mantel itself has no subscription, and running it costs close to $0 a month on free tiers. What you may pay for:
 
 - **To build it:** the parts, once.
-- **For meals:** Skylight Plus. We pay for it, and a free account hasn't been tried.
+- **For meals with Skylight:** Skylight Plus. We pay for it, and a free account hasn't been tried.
+- **For Ask Mantel and Speak:** the Claude API, by use. Our test questions cost under a cent each, and Mantel stops at $40 a month. Without a key, both stay off.
 - **For texts:** your own domain, about $10 a year.
 - **For Nest:** a one-time $5 Google fee.
 - **For photos from the phone app and their off-site copy:** free up to 10 GB; Mantel stops adding at 8.5 GB.
@@ -45,9 +48,11 @@ Tap a question to open it.
 
 {{< head id="hardware" eyebrow="The build" title="Hardware" >}}
 
-{{< q "What hardware does it need?" >}}Only a Raspberry Pi 5, a touchscreen, the cables and power are required. Ours is a 15.6 inch USB touchscreen sharing one 12 V supply with the Pi through a converter; with two wall plugs instead, you can skip the converter. Everything plugs in; nothing to solder. The printed stand and case are optional. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's something I plan to try. See [Build your own](/mantel/setup/).{{< /q >}}
+{{< q "What hardware does it need?" >}}Either a Raspberry Pi 5 with a touchscreen, cables and power, or [a touchscreen PC](/mantel/setup/#touchscreen-pc) running Linux. Our Pi's screen is a 15.6 inch USB touchscreen sharing one 12 V supply with the Pi through a converter; with two wall plugs instead, you can skip the converter. Everything plugs in; nothing to solder. The printed stand and case are optional. Ours boots from an NVMe drive because I already had one; running from a microSD card is untested, and it's something I plan to try. See [Build your own](/mantel/setup/).{{< /q >}}
 
-{{< q "Will it work on a different screen?" >}}Any 16:9 screen should get the same layout, scaled, because text size follows the screen height. In a desktop browser, 1366x768, 4K and 1920x1200 all fit with nothing cut off; on real hardware, only our 15.6 inch 1080p screen has been used. Four catches: the window for apps and recipe links is a fixed 1920x960 and needs editing for other sizes; photos are stored at 1920 pixels, so they look soft on 4K; 4K on a Pi 5 is untested; and other shapes, like 4:3 or ultrawide, are untested. On a small screen, the buttons get small too.{{< /q >}}
+{{< q "Can I run it on a PC?" >}}Yes, on Linux. Ours is a 2015 Lenovo all-in-one touchscreen with Debian 13 installed beside Windows, so Windows still has its place on the disk. It has run Mantel since 28 Dec as a trial, and a few things are unchecked, such as a power cut and the doorbell. Mantel doesn't run in Windows itself. [What works and what isn't checked](/mantel/setup/#touchscreen-pc).{{< /q >}}
+
+{{< q "Will it work on a different screen?" >}}Any 16:9 screen should get the same layout, scaled, because text size follows the screen height. In a desktop browser, 1366x768, 4K and 1920x1200 all fit with nothing cut off; on real hardware, only our 15.6 inch 1080p screen and the Lenovo's built-in one have been used. Four catches: the window for apps and recipe links is a fixed 1920x960 and needs editing for other sizes; photos are stored at 1920 pixels, so they look soft on 4K; 4K on a Pi 5 is untested; and other shapes, like 4:3 or ultrawide, are untested. On a small screen, the buttons get small too.{{< /q >}}
 
 {{< q "Can I use a Pi 5 with less memory?" >}}Maybe, but only the 8 GB model has run it. For everything the screen does now I'd suggest 4 GB, untested. The calendar, meals and slideshow alone peaked at about 1 GB on ours in November, so 2 GB may do for just those. On a smaller board, turn off Apps in Settings > Display and leave the doorbell off, since each opens its own browser window.{{< /q >}}
 
@@ -66,6 +71,10 @@ Tap a question to open it.
 {{< q "Who can change the calendar?" >}}Anyone at the screen (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
 {{< q "Where do my photos go?" >}}They stay on things you own: the Pi, your NAS if you have one, and a private bucket in your own Cloudflare account if you set one up. A photo added in the phone app goes through that bucket. The small copy stays there with its location removed. The full-size photo keeps its date and location, because it's your original, and it's deleted from the bucket once your NAS has it. Photos you add through Synology Photos never go to Cloudflare.{{< /q >}}
+
+{{< q "What does the AI see?" >}}Only what a question needs. Ask Mantel sends Claude your question, first names, and the events, meals, countdowns or birthdays it looks up. It never sends photos, the house guide, saved notes, polls or sign-ins. Speak sends up to 15 seconds of sound and first names to Cloudflare, and the words, names and date to Claude. Mantel keeps none of it. Both are off until you add a key. [The full list](/mantel/under-the-hood/#ask-mantel-and-speak).{{< /q >}}
+
+{{< q "Can the AI change our calendar?" >}}No. It fills in a form, and a person checks it and saves it. It can also be wrong, so read the form before you tap.{{< /q >}}
 
 {{< q "Do I lose quality?" >}}Not from a phone, if you have a Synology NAS set up for it. The screen shows a 1920-pixel copy, and the original goes to the NAS. Three cases keep only the small copy: photos from a USB stick (the originals stay on the stick), PNG images such as screenshots, and photos over 30 MB.{{< /q >}}
 
@@ -90,12 +99,14 @@ Videos come along, but Mantel doesn't show them. Steps in the [setup guide](http
 - **Only meals can't be read:** the calendar stays current, and Meals says "Meals could not be read just now."
 - **Mantel is signed out of Skylight:** the banner says so right away. Sign in again from the Manage page.
 
-Photos, weather, timers, the house and the apps keep working through a Skylight outage. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back. If Skylight changes its API for good, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
+Photos, weather, timers, the house and the apps keep working through a Skylight outage. Adding or changing events and meals waits until Skylight is back, because every change is written to Skylight and read back.
+
+For a long outage, Manage has a **Run without Skylight** switch, if you connected Google Calendar. Events then go to Google, and meals come from Mantel's hourly copy. We've never needed it for real, and nothing is copied back to Skylight afterwards. If Skylight changes its API for good and you leave that switch off, the calendar and meals stop until skylight-mcp is updated.{{< /q >}}
 
 {{< q "What happens when the Wi-Fi drops?" >}}If the Pi has a second saved Wi-Fi network, the system switches to it by priority; Mantel has no setting for this. The first real switch, on 9 Dec, took about 20 seconds, and it doesn't switch back to the main network by itself. A watchdog also tests the connection every 15 minutes, reloads the Wi-Fi driver if it's slow, and reboots only if that didn't help.{{< /q >}}
 
 {{< head id="what-it-wont-do" eyebrow="Limits" title="What it won't do" >}}
 
-{{< q "What doesn't it do?" >}}On purpose: no chores or rewards, no shopping lists (we use another app), no camera, microphone or voice, no PIN on the screen, and no undo, because a confirm before delete is enough.{{< /q >}}
+{{< q "What doesn't it do?" >}}On purpose: no chores or rewards, no shopping lists (we use another app), no camera, no always-on microphone, no PIN on the screen, and no undo, because a confirm before delete is enough.{{< /q >}}
 
-{{< q "Is there voice control?" >}}No. The Pi has no microphone.{{< /q >}}
+{{< q "Is there voice control?" >}}One thing only: on a screen with a microphone, tap [Speak](/mantel/features/#speak) on Add event and say the event. It listens after a tap, for 15 seconds at most, and there is no wake word. Our Raspberry Pi has no microphone, so the button doesn't show there; the PC has one.{{< /q >}}

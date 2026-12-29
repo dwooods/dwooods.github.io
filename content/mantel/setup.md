@@ -9,10 +9,10 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 toc: false
 ---
 
-What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built once, for one family; nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
+What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built for one family, now on two machines: a Raspberry Pi 5, and an old touchscreen PC. Nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< admonition type="warning" title="Skylight is unofficial" open=true >}}
-Mantel reads and writes Skylight through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms.
+With Skylight, Mantel reads and writes through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms. You can also [build it without Skylight](#without-skylight).
 {{< /admonition >}}
 
 <nav class="mantel-steps" aria-label="Build steps">
@@ -25,7 +25,7 @@ Mantel reads and writes Skylight through a reverse-engineered private API. It ca
 <li><a href="#accounts"><span class="n">5</span><span class="t">Accounts</span></a></li>
 <li><a href="#domain-and-access"><span class="n">6</span><span class="t">The Worker and Access</span></a></li>
 <li><a href="#sign-ins"><span class="n">7</span><span class="t">Sign-ins</span></a></li>
-<li><a href="#deploy"><span class="n">8</span><span class="t">The Pi</span></a></li>
+<li><a href="#deploy"><span class="n">8</span><span class="t">The Pi or PC</span></a></li>
 <li><a href="#optional-features"><span class="n">9</span><span class="t">Optional features</span></a></li>
 <li><a href="#check-it-works"><span class="n">10</span><span class="t">Check it works</span></a></li>
 </ol>
@@ -37,10 +37,13 @@ The required rows are the core build. Each optional feature brings its own accou
 
 | Feature | What it needs | Required? |
 | --- | --- | --- |
-| Calendar | A Skylight account (no Skylight device needed). Ours has Skylight Plus; a free account hasn't been tried with Mantel | Yes |
+| Calendar | **Either** a Skylight account (no Skylight device needed; ours has Skylight Plus, and a free account hasn't been tried), **or** Google Calendar with a Google Cloud service account ([without Skylight](#without-skylight)) | Yes, one of them |
 | The screen and the phone site | Cloudflare and Cloudflare Zero Trust (both free plans), and GitHub to clone the repo | Yes |
 | Your computer, for deploying | Node.js 22.12 or newer and Git. Ours is a Mac; Linux should work the same; Windows is untested (it needs WSL, the Linux layer built into Windows, or Git Bash). The Pi gets its own Node.js, 24 LTS, in [Step 8](#deploy) | Yes |
-| Meals | Skylight Plus | Optional |
+| Meals | Skylight Plus with Skylight; nothing extra without it | Optional |
+| [Ask Mantel](#ask-mantel) | An Anthropic API key, paid by use (under a cent a question in our test) | Optional |
+| [Speak](#speak) | Ask Mantel, Cloudflare Workers AI (free at a family's use) and a screen with a microphone, such as a PC | Optional |
+| [House guide in a Google Doc](#house-guide-doc) | The same Google Cloud service account and the Docs API. The guide itself needs nothing | Optional |
 | [Photos from a NAS](#photos-and-texts) | A Synology NAS | Optional |
 | [Photos from the phone app, and an off-site copy](#photos-and-texts) | Cloudflare R2; ours runs on the free tier | Optional |
 | [Texts to Mantel](#texts) | A domain on Cloudflare (a yearly registration), Google Voice and Gmail (US only). Voice, Gmail and Email Routing are free | Optional |
@@ -57,6 +60,27 @@ The Pi 5's built-in Wi-Fi had slowdowns that only a reboot fixed. Mantel has wat
 {{< /admonition >}}
 
 {{< head id="parts" eyebrow="Step 2" title="Parts" >}}
+
+There are two ways to run the screen. Pick one:
+
+| | Raspberry Pi 5 and a touchscreen | A touchscreen PC you already have |
+| --- | --- | --- |
+| Good for | A small, quiet build you put together | Reusing an old all-in-one; nothing to buy or wire |
+| Runs | Raspberry Pi OS | Debian 13 Linux, beside Windows on the same disk. Mantel does not run in Windows |
+| Microphone, for [Speak](#speak) | None on ours | Usually built in |
+| How long ours has run | In the kitchen since November | Since 28 Dec, as a trial |
+
+### A touchscreen PC {#touchscreen-pc}
+
+{{< status parts "one PC, since 28 Dec" >}} Ours is a 2015 Lenovo all-in-one (IdeaCentre AIO 700-22ISH) with a two-core Pentium, 8 GB of memory, a built-in touchscreen and a spinning hard drive. It runs the same code and the same deploy command as the Pi. Mantel and the browser use about 1.1 GB of memory.
+
+- **Works on ours:** it starts to the calendar by itself; Sleep turns the backlight fully off and a touch wakes it; photos, timers and sound from the built-in speakers; YouTube, Plex and Spotify; Speak.
+- **Not checked yet:** a power cut, starting Windows from the menu, a USB stick, Prime Video, YouTube TV, adding a photo by QR code, a full night of sleep hours, and the doorbell.
+- **Before you start:** the install shrinks the Windows partition, so back up first. Other PCs may need different drivers. Ours is the only one tried.
+
+Follow [Debian beside Windows](https://github.com/dwooods/mantel/blob/main/docs/linux-pc.md) in place of the Pi's own setup, then skip to [Accounts](#accounts): the parts below, the stand and the wiring are for the Pi.
+
+### Raspberry Pi 5 {#raspberry-pi}
 
 | Part | What it does |
 | --- | --- |
@@ -102,17 +126,31 @@ A plain 5 V converter has no USB-PD, so the Pi 5 may limit USB current and warn 
 
 {{< head id="accounts" eyebrow="Step 5" title="Accounts" >}}
 
-The core build needs three: GitHub, to clone the repo, and these two.
+The core build needs three: GitHub, to clone the repo, Cloudflare, and one place for your events: Skylight or Google Calendar.
 
 **Cloudflare.** The Worker, its storage, and Access for sign-in. You set it up in the next step.
 
 **Skylight.** Signed in once through Mantel's own setup page, never by pasting a token anywhere. The same client also powers Duet, Claude's AI assistant: see [one Skylight integration, used two ways](/mantel/under-the-hood/#one-skylight-integration-used-two-ways).
 
+### Without Skylight {#without-skylight}
+
+{{< status built "tested against a stand-in for Google; no real home has run it yet" >}} `npm run setup` asks "Do you have Skylight?" and writes the settings for your answer.
+
+| | With Skylight | Without Skylight |
+| --- | --- | --- |
+| Events | Skylight | Google Calendar |
+| Repeating events | Added in Mantel or the phone app | Shown, but added and changed in Google Calendar |
+| Meals | Skylight Plus | Kept in Mantel only, with no other copy |
+| People | From Skylight | The names you type in setup |
+| Chores and subscribed calendars | From Skylight | Not available |
+| What you need | An account and its frame ID | A Google Cloud service account, and each calendar shared with it |
+{.wide}
+
 {{< admonition type="warning" title="One Skylight sign-in per app" open=true >}}
 Never copy a Skylight token from another app. Refresh tokens work once, so the first app to refresh signs the other out.
 {{< /admonition >}}
 
-The accounts for optional features are with each feature in Step 9: [photos and the NAS](#photos-and-texts), [texts](#texts), [address search](#address-search), [Nest](#nest), [Smart Life](#smart-life) and [Ring](#ring-doorbell).
+The accounts for optional features are with each feature in Step 9: [photos and the NAS](#photos-and-texts), [texts](#texts), [address search](#address-search), [Nest](#nest), [Smart Life](#smart-life), [Ring](#ring-doorbell), and [Ask Mantel](#ask-mantel) with [Speak](#speak).
 
 {{< head id="domain-and-access" eyebrow="Step 6" title="Deploy the Worker, turn on Access" >}}
 
@@ -135,9 +173,10 @@ The domain and Email Routing in the diagram are only for [texts](#texts), and th
    npm ci
    ```
 
-2. **Make your config.** Sign Wrangler (Cloudflare's command-line tool) in, then copy `wrangler.example.jsonc` to
-   `wrangler.local.jsonc`, which git ignores. Your real values go there. Set your time zone now and leave the other
-   placeholders.
+2. **Make your config.** Sign Wrangler (Cloudflare's command-line tool) in, then run `npm run setup`. It asks
+   whether you have Skylight, your time zone, and then your Skylight frame ID, or your family's names and Google
+   Calendar ID. It writes `wrangler.local.jsonc`, which git ignores, and lists your next steps. It never asks for a
+   password or a key.
 3. **Deploy the Worker** to `mantel-worker.your-subdomain.workers.dev`. With Access not yet configured, it refuses
    everything, which is the point.
 4. **Turn on Access for the `workers.dev` route** and add a **Family** policy: an email list, signing in with a
@@ -148,7 +187,7 @@ The domain and Email Routing in the diagram are only for [texts](#texts), and th
    Put the token's Client ID in `DISPLAY_CLIENT_ID` and deploy once more. Without it, the screen can't add events and
    Manage never shows it as green. Save the Client Secret for the Pi; Cloudflare shows it once.
 
-[Guide, step 4](https://github.com/dwooods/mantel/blob/main/docs/setup.md#4-the-worker-cloudflare) has the commands. An excerpt of the config template, placeholders and all:
+[Guide, step 4](https://github.com/dwooods/mantel/blob/main/docs/setup.md#4-the-worker-cloudflare) has the commands. An excerpt of the config with Skylight, placeholders and all:
 
 ```jsonc
 "vars": {
@@ -165,19 +204,22 @@ Until the Access values are real, the Worker refuses every request. That's your 
 
 {{< head id="sign-ins" eyebrow="Step 7" title="Sign-ins" >}}
 
-Do this before the Pi. The Pi's first deploy ends with a check that reads your calendar, and it fails until Skylight is signed in and has a default calendar.
+Do this before the Pi or PC. Its first deploy ends with a check that reads your calendar, and it fails until Skylight or Google Calendar is connected.
 
-1. **Skylight:** find your frame ID, put it in the config and deploy, then sign the Worker in from `/app/setup/skylight` in a desktop browser. Pick a default calendar on the same page. Check: `/app/week` shows `sources.skylight` as `ok`. [Guide, step 5](https://github.com/dwooods/mantel/blob/main/docs/setup.md#5-skylight).
-2. **Family:** add each person's email to the Zero Trust list. [Guide, step 6](https://github.com/dwooods/mantel/blob/main/docs/setup.md#6-who-can-sign-in).
+1. **With Skylight:** find your frame ID, put it in the config and deploy, then sign the Worker in from `/app/setup/skylight` in a desktop browser. Pick a default calendar on the same page. Check: `/app/week` shows `sources.skylight` as `ok`. [Guide, with Skylight](https://github.com/dwooods/mantel/blob/main/docs/setup.md#with-skylight).
+2. **Without Skylight:** make a Google service account, share each calendar with its address, and save its key in the Worker. Check: Google Calendar is green on `/app/setup`. [Guide, without Skylight](https://github.com/dwooods/mantel/blob/main/docs/setup.md#without-skylight-google-calendar).
+3. **Family:** add each person's email to the Zero Trust list. [Guide, step 6](https://github.com/dwooods/mantel/blob/main/docs/setup.md#6-who-can-sign-in).
 
-{{< head id="deploy" eyebrow="Step 8" title="The Pi" >}}
+{{< head id="deploy" eyebrow="Step 8" title="The Pi or PC" >}}
+
+On a PC, follow [Debian beside Windows](https://github.com/dwooods/mantel/blob/main/docs/linux-pc.md) instead of step 1, and ship it with `MANTEL_PI_HOST=wallpc npm run deploy:pi`, where `wallpc` is the name you gave the PC.
 
 1. **Set up the Pi:** flash Raspberry Pi OS (64-bit) with desktop, the Debian 13 release with the labwc desktop; turn on desktop autologin; install Node.js 24 LTS from NodeSource (the Pi's version, separate from the one on your computer); then the services, the kiosk and the Access token. [Guide, step 7](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi).
 2. **Ship it:** `npm run deploy:pi` from your computer builds, copies, restarts and runs a smoke check.
 
 {{< admonition type="success" title="Your core build is done when" open=true >}}
 - The screen shows this week.
-- A test event you add on the screen reaches Skylight.
+- A test event you add on the screen reaches Skylight or Google Calendar.
 - Your phone's Manage page shows the screen as green.
 
 Want only the calendar? Skip Step 9, but do [lock down the Pi](#lock-down-the-pi) before you start using it.
@@ -186,6 +228,24 @@ Want only the calendar? Skip Step 9, but do [lock down the Pi](#lock-down-the-pi
 {{< head id="optional-features" eyebrow="Step 9" title="Optional features" >}}
 
 Add these in any order, whenever you like. Turn off what you skip in Settings > Display. The commands for all of them are in the [guide's optional features](https://github.com/dwooods/mantel/blob/main/docs/setup.md#9-optional-features).
+
+### Ask Mantel {#ask-mantel}
+
+An API key from the [Claude Console](https://platform.claude.com/), saved in the Worker. You pay Anthropic by use: our test questions cost under a cent each. Mantel stops at 20 questions a person and 40 a household a day, and at $40 a month. Set a lower spend limit in the Console too.
+
+```bash
+npx wrangler secret put ANTHROPIC_API_KEY -c wrangler.local.jsonc
+```
+
+Then, in the phone app, tap the profile icon in the upper right corner, then **Ask Mantel**, and pick who can use it. Nobody can until you do. Anthropic has extra rules for people under 18, so we kept it to adults. [What is sent](/mantel/under-the-hood/#ask-mantel-and-speak).
+
+### Speak {#speak}
+
+Set up Ask Mantel first. Speak needs a screen with a microphone, so it's for a PC; our Pi has none. Check that your config has the `"ai"` line, deploy the Worker, then let the kitchen browser use the microphone. Cloudflare's free daily allowance covers far more than a family says. The off switch is on the same **Ask Mantel** page in the phone app. [Guide, Speak](https://github.com/dwooods/mantel/blob/main/docs/runbook.md#speak-set-up).
+
+### House guide in a Google Doc {#house-guide-doc}
+
+The house guide works with no setup: in the phone app, Family, then House guide. To edit it on a computer or share it with a sitter, link one Google Doc. Turn on the Google Docs API, share a blank document with your service account as an Editor, and paste its link on the phone. Mantel looks at it every two minutes. Share it with a sitter by name as a Viewer, not with "Anyone with the link", because your contacts are in it. [Guide, the house guide Doc](https://github.com/dwooods/mantel/blob/main/docs/setup.md#the-house-guide-as-a-google-doc).
 
 ### Photos {#photos-and-texts}
 
@@ -264,8 +324,8 @@ A mount that turns, and the window-rule install (`labwc-install.sh`) from [the g
 {{< head id="check-it-works" eyebrow="Step 10" title="Check it works" >}}
 
 - `npm run deploy:pi` ends with `smoke: passed`.
-- The screen shows this week from Skylight, with dinner on each day if you use meals.
-- Add a test event from the screen's + button, see it in the Skylight app, then delete it from the screen.
+- The screen shows this week from Skylight or Google Calendar, with dinner on each day if you use meals.
+- Add a test event from the screen's + button, see it in the Skylight app or Google Calendar, then delete it from the screen.
 - Leave the screen alone for 5 minutes (the default; change it in Settings > Display > Screensaver): the slideshow starts, if you use photos.
 - On a phone, Manage shows the screen as green.
 

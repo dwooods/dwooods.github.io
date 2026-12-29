@@ -26,7 +26,7 @@ Build your own →|/mantel/setup/
 {{< head id="why-mantel" eyebrow="Why Mantel" title="Built for families like ours. Better for it." >}}
 
 {{< tiles values >}}
-{{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel itself adds no monthly fee. You need a Skylight account, and meals need Skylight Plus. Texting needs your own domain, about $10 a year.{{< /tile >}}
+{{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel itself adds no monthly fee. With Skylight, meals need Skylight Plus. Without it, Mantel uses Google Calendar; that path is built, but no real home has run it yet. Texting needs your own domain, about $10 a year. Ask Mantel is optional and paid by use, under a cent a question in our test.{{< /tile >}}
 {{< tile title="Your photos, your storage" icon="fa-solid fa-house-lock" >}}On the Pi, your NAS and your own Cloudflare storage. Never through Google, and never uploaded to Skylight.{{< /tile >}}
 {{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one screen.{{< /tile >}}
 {{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Add it to the Home Screen and it opens like an app. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
@@ -42,18 +42,34 @@ Build your own →|/mantel/setup/
 - Add an event with repeats, and see exactly what will save before it does
 {{< /feature >}}
 
-{{< feature id="meals" label="Meals" title="Ending \"what's for dinner?\"" clip="1-week-with-dinner" status="works" flip="true" how="Meals come from Skylight, the same way as events, and every meal change gets the same preview." >}}
+{{< feature id="speak" label="Speak" title="Adding it with your hands full" clip="22-speak-add-event" status="works" flip="true" how="The sound goes to Whisper, a speech-to-text model at Cloudflare, and the words go to Claude, which fills in the form. Nothing from the calendar is sent, and Mantel keeps neither the sound nor the words. [What goes where](/mantel/under-the-hood/#ask-mantel-and-speak)." >}}
+- Tap + Add, then Speak, and say "Dentist for Casey on Tuesday at 3"
+- It stops by itself when you do, and the form is filled in with what it heard at the top
+- Fix anything, then Preview and Add it, the same as always
+- New events only: it doesn't answer questions or change what's there
+- It needs a screen with a microphone, like our touchscreen PC. The Raspberry Pi has none, so the button doesn't show there
+- Anyone in the kitchen can use it. The people who have Ask Mantel can turn it off from their phones
+{{< /feature >}}
+
+{{< feature id="meals" label="Meals" title="Ending \"what's for dinner?\"" clip="1-week-with-dinner" status="works" status2="a photo of the dish showing on the kitchen screen" how="Meals come from Skylight, the same way as events, and every meal change gets the same preview." >}}
 - Two weeks of meals, by kind
 - Dinner always shows on the calendar, every day
 - A recipe link opens the real recipe page right on the screen
 - Add a recipe link from your phone, or move a dinner to another day
 - Follow a cooking video from the meal while you prep
 - Start a kitchen timer straight from a meal
+- Each person gives a dish a like or a dislike on their phone, and both screens show who liked it
+- Add a photo of the dish from your phone
+- Edit a meal's instructions in the kitchen, not only on the phone
+- A recipe from a new site asks once, then opens with one tap from then on
 {{< /feature >}}
 
-{{< feature id="countdowns" label="Countdowns" title="Counting the sleeps to Christmas" clip="15a-countdown-chip-and-sheet" status="works" how="Mantel keeps counting even if the internet drops. The details are on [Under the hood](/mantel/under-the-hood/#countdowns)." >}}
+<div class="mantel-phones"><figure><img src="/images/mantel/phone-meal-likes.jpg" alt="A meal on the phone: Like 3, Dislike 1, who liked it, and Add Photo" loading="lazy"></figure><figure><img src="/images/mantel/phone-birthdays.jpg" alt="The Birthdays list on the phone: each person's birthday and the day its countdown starts" loading="lazy"></figure></div>
+
+{{< feature id="countdowns" label="Countdowns" title="Counting the sleeps to Christmas" clip="15a-countdown-chip-and-sheet" status="works" status2="birthdays counting down by themselves; our first starts on 1 January" flip="true" how="Mantel keeps counting even if the internet drops. The details are on [Under the hood](/mantel/under-the-hood/#countdowns)." >}}
 - Anyone can add one from their phone, in days or in sleeps
 - The nearest one sits beside today's date; tap it to see how far there is to go
+- Birthdays count down by themselves from the 1st of their month. Enter the day once, for people on the calendar or anyone else; no year is asked for
 - In December, Christmas gets an advent row with 24 doors
 - On the big day, the screen celebrates with snow, confetti or fireworks
 {{< /feature >}}
@@ -63,7 +79,7 @@ Build your own →|/mantel/setup/
 {{< clip src="16-phone-add-countdown" shape="phone" caption="Adding a countdown from a phone, then a milestone." >}}
 {{< /clips >}}
 
-{{< feature id="kitchen-timers" label="Kitchen timers" title="Juggling three pots at once" clip="4-timer-from-meal" status="works" flip="true" how="Timers run on the screen itself, so they keep counting over a recipe, the slideshow or an app." >}}
+{{< feature id="kitchen-timers" label="Kitchen timers" title="Juggling three pots at once" clip="4-timer-from-meal" status="works" how="Timers run on the screen itself, so they keep counting over a recipe, the slideshow or an app." >}}
 - Up to three at once
 - Start one from a Timer tile or from a meal
 - The card floats over everything; drag it anywhere
@@ -81,17 +97,35 @@ Build your own →|/mantel/setup/
 {{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" how="A family website behind Cloudflare Access. Add it to the Home Screen and it opens full screen, like an app." >}}
 - Home shows today, tonight's dinner and what's coming up
 - Five tabs: Home, Calendar, Meals, Photos and Family
+- Ask Mantel sits at the top of Home, for the people you pick
+- On a computer or tablet the tabs become a side menu, grouped into Family and House
 - Calendar as a list, a week or a month, for everyone or one person
 - Add an event or a meal, with the same preview as the screen
-- House, notes, polls and countdowns are under Family
+- Lights and heat, the house guide, notes, polls and countdowns are under Family
+- Settings are switches that save when you tap them, with no Save button
 - Get a notification 30 minutes before an event, when someone leaves a note, or when someone votes
 - Light and dark, and it follows the phone's text size
 - A Manage page shows whether the screen itself is healthy
 {{< /feature >}}
 
-<div class="mantel-phones"><figure><img src="/images/mantel/phone-home.jpg" alt="The phone Home page: today, tonight's dinner and what's coming up" loading="lazy"></figure><figure><img src="/images/mantel/phone-home-dark.jpg" alt="The phone Home page in dark mode" loading="lazy"></figure><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure><figure><img src="/images/mantel/phone-photos.jpg" alt="The phone Photos page: Add Photos, and the photos added today" loading="lazy"></figure><figure><img src="/images/mantel/phone-family.jpg" alt="The phone Family page: House, Notes, Polls and Countdowns" loading="lazy"></figure></div>
+<div class="mantel-phones"><figure><img src="/images/mantel/phone-home.jpg" alt="The phone Home page: the Ask Mantel field, the next event, tonight's dinner and what's coming up" loading="lazy"></figure><figure><img src="/images/mantel/phone-home-dark.jpg" alt="The phone Home page in dark mode" loading="lazy"></figure><figure><img src="/images/mantel/phone-calendar.jpg" alt="The phone Calendar page: today's events with each person's initial, and dinner" loading="lazy"></figure><figure><img src="/images/mantel/phone-meals.jpg" alt="The phone Meals page: a dinner for each day" loading="lazy"></figure><figure><img src="/images/mantel/phone-photos.jpg" alt="The phone Photos page: Add Photos, and the photos added today" loading="lazy"></figure><figure><img src="/images/mantel/phone-family.jpg" alt="The phone Family page: Lights and heat, House guide, Notes, Polls and Countdowns" loading="lazy"></figure></div>
 
 {{< clip src="20-phone-tour" shape="phone" caption="A quick tour: Home, Calendar, Meals, Photos and Family." >}}
+
+![The app on a wide screen, with a side menu: Home, Calendar and Meals; then Family with Photos, Notes, Polls and Countdowns; then House with Lights and heat and House guide; then Settings](/images/mantel/app-wide-menu.jpg "The same app on a computer, with the side menu.")
+
+{{< feature id="ask-mantel" label="Ask Mantel" title="Asking instead of scrolling" clip="21-phone-ask-mantel" shape="phone" status="works" status2="changing a planned meal, and filling in notes, polls and house guide tasks; they are live, and we haven't used them for real yet" flip="true" how="Claude reads only the events, meals, countdowns and birthdays a question needs. It can fill in a form, but it can't save one. An AI writes the answers and they can be wrong, so the matching events and meals are listed underneath. [What is sent](/mantel/under-the-hood/#ask-mantel-and-speak)." >}}
+- Type a question on Home: "Which evenings is everyone free next week?" or "What do I need to buy for this week's meals?"
+- Or tell it something to add: "Dentist for me Tuesday at 3:30", "Grandma's birthday is June 9", "Count down to the beach on March 14"
+- Or something to change: "Change tonight's dinner to tacos", or a new day for a countdown
+- It fills in the form under the answer. You check it, and your own tap saves it
+- It can't remove a meal, or change or remove an event yet. That part is built, but not switched on
+- Off until you add a Claude key and pick who can use it. We started with the adults
+{{< /feature >}}
+
+<div class="mantel-phones"><figure><img src="/images/mantel/phone-ask-answer.jpg" alt="Ask Mantel on the phone: a question about this week's dinners, the answer, and the meals it came from" loading="lazy"></figure><figure><img src="/images/mantel/phone-ask-event.jpg" alt="Ask Mantel on the phone: a new event filled in, waiting for a person to check it" loading="lazy"></figure></div>
+
+In these pictures and the clip, demo mode stands in for Claude, so the wording of the answers is ours.
 
 {{< head id="enjoy-it" eyebrow="Enjoy it" title="Making the kitchen the fun room" >}}
 
@@ -151,8 +185,22 @@ Build your own →|/mantel/setup/
 {{< feature id="house" label="House" title="Dimming the lights without getting up" clip="7-thermostat-tap" status="works" flip="true" how="One tap goes straight to Nest or Smart Life through Mantel's cloud worker. No preview, because these aren't calendar changes." >}}
 - Nest thermostats: heat, cool and the set point
 - Smart Life lights and plugs, on or off
-- The same controls on the screen and the phone
+- The same controls on the screen and the phone, where the page is called Lights and heat
+- The guest Wi-Fi code is on the House screen: point a phone's camera at it to join
 {{< /feature >}}
+
+{{< feature id="house-guide" label="House guide" title="Leaving the house to a sitter" img="/images/mantel/still-house-guide.jpg" alt="House instructions and contacts on the screen: contacts and instructions on the left, the guest Wi-Fi code and today's to-do list on the right" status="works" status2="a sitter's phone joining with the code, and a change in the Google Doc reaching Mantel" how="The family writes it once on a phone. The Pi or PC keeps a copy, so it opens with the internet down. It can also stay in step with one Google Doc, to edit on a computer or share with a sitter." >}}
+- One page with contacts, instructions, a weekly to-do list and the guest Wi-Fi code
+- Tick things off in the kitchen as they're done
+- Turn on Here now when a sitter arrives: a line on the calendar opens the guide, and it turns itself off at 6 AM. For a longer stay, pick the days
+- The rest of the time it's a tile on Apps
+- Anyone who can touch the screen can scan the Wi-Fi code, so use a guest network
+{{< /feature >}}
+
+{{< clips layout="pair" >}}
+<figure><img src="/images/mantel/still-calendar-sitter.jpg" alt="The calendar with a line across the top, House instructions and contacts, and today's to-do list" loading="lazy"><figcaption>While a sitter is here, a line on the calendar opens the guide.</figcaption></figure>
+<figure><img src="/images/mantel/phone-house-guide.jpg" alt="The House guide page on the phone: Here now, Staying longer, contacts and instructions" loading="lazy"><figcaption>The same guide on a phone, where the family writes it.</figcaption></figure>
+{{< /clips >}}
 
 {{< feature id="settings" label="Settings" title="Making it yours" img="/images/mantel/still-settings-display.jpg" alt="Settings, Display tab: switches for each section and the sleep hours" status="works" how="Four tabs: Display, Calendar, Meals and General. The screensaver starts after 5 minutes by default." >}}
 - Turn off what your household doesn't use: Meals, Weather, Photos, House or Apps
@@ -170,8 +218,8 @@ Build your own →|/mantel/setup/
 {{< head id="day-to-day" eyebrow="Day to day" title="A day in your kitchen" sub="What it's used for most." >}}
 
 {{< tiles steps >}}
-{{< tile title="Putting the week on Mantel" >}}Tap + Add on the calendar or the meals, fill it in, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
-{{< tile title="Planning from the couch" >}}Sign in to the family Mantel address to add an event or a meal, with the same preview as the screen. For photos, tap Photos, then Add Photos; they appear on the screen within a minute or two.{{< /tile >}}
+{{< tile title="Putting the week on Mantel" >}}Tap + Add on the calendar or the meals, fill it in, or tap Speak and say it if your screen has a microphone, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}
+{{< tile title="Planning from the couch" >}}Open the phone app to add an event or a meal, or type it into Ask Mantel and check the form it fills in. For photos, tap Photos, then Add Photos; they appear on the screen within a minute or two.{{< /tile >}}
 {{< tile title="Leaving each other notes" >}}Send a text to Mantel's number. Within a minute or two it drops onto today.{{< /tile >}}
 {{< tile title="Rescuing the garlic bread" >}}Tap Timer on a meal, or open Apps and tap Timer. Pick a time. Drag the card wherever you like; tap Stop when it rings.{{< /tile >}}
 {{< /tiles >}}

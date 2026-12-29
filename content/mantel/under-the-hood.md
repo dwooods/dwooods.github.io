@@ -23,17 +23,41 @@ Every host name, address and id on this page is a placeholder or a public vendor
 ## The big picture
 
 The main path is short: the kitchen screen and the phones talk to one Cloudflare Worker, and the Worker talks to
-Skylight. The Worker sits behind Cloudflare Access, holds the Skylight, Google, Nest and Tuya sign-ins, and is the only
-part that calls those services for Mantel.
+Skylight, or to Google Calendar in a home without Skylight. The Worker sits behind Cloudflare Access, holds the Skylight,
+Google, Nest, Tuya and Claude keys, and is the only part that calls those services for Mantel.
 
 The exceptions are the few things the Pi calls directly: weather, the doorbell, and the web apps on the Apps screen.
 
 ![The screen and phones reach one Cloudflare Worker through Access; the Worker alone calls Skylight, Google, Nest, Tuya and Places, while the Pi calls weather, the doorbell and apps directly](/images/mantel/mantel-big-picture.svg)
 
+Two services joined after this drawing: Claude, for [Ask Mantel and Speak](#ask-mantel-and-speak), and Cloudflare's own
+speech-to-text for Speak. The Worker calls both.
+
 Inside the Pi, each job is its own small service, so one crashing does not take the screen with it. Everything listens
 on 127.0.0.1 except the photo upload page, which is the only port open to the home network.
 
 ![Services on the Pi: calendar page, Mantel server, screen service, viewer, upload listener, photo job, doorbell service and watchdogs](/images/mantel/mantel-inside-the-pi.svg)
+
+### The same thing on a PC {#on-a-pc}
+
+{{< status parts "one PC, since 28 Dec" >}} Mantel also runs on a 2015 Lenovo all-in-one touchscreen, on Debian 13 Linux installed
+beside Windows. The Pi's system is Debian 13 with the labwc desktop too, so the code, the services and the deploy
+command are the same. Where this page says "the Pi", the PC does the same job, apart from these:
+
+| | Raspberry Pi | PC |
+|---|---|---|
+| Video apps | The system's own Chromium plays protected video | Debian's Chromium, with the Widevine part borrowed from Google Chrome |
+| Turning the screen off | The monitor goes to standby over HDMI | The built-in backlight goes off |
+| Microphone | None, so no Speak | Built in |
+| Wi-Fi watchdog and CPU log | Yes | Not needed; both are for the Pi's own parts |
+| Raspberry Pi Connect | Yes | Not available |
+{.wide}
+
+**Why not Google Chrome itself:** since version 137, Chrome ignores the switch that loads an extension from a folder. Mantel's
+page guard and full-screen bar are extensions like that. Debian's Chromium still loads them.
+
+**Why not Windows:** the Pi's services would have needed Windows versions. With Linux, almost nothing had to be written. The PC is
+still a trial: the doorbell, USB sticks and new photos stay on the Pi for now. [How to set one up](/mantel/setup/#touchscreen-pc).
 
 ## One Skylight integration, used two ways
 
@@ -92,13 +116,14 @@ Free and Plus come from Skylight's support articles, checked 31 Oct 2026. Skylig
 | Nest client secret and refresh token, Tuya access secret | `HomeSession` Durable Object | Only that object. Typed once into password fields on Manage > Home |
 | Google Places key, optional Google service account key | Wrangler secrets | The Worker |
 | Google access token (an hour long, traded for with the service account key; no refresh token) | `GoogleSession` Durable Object | Only that object |
+| Claude API key | Wrangler secret | The Worker |
 | Who may text Mantel | `TextsBox` Durable Object | The Worker. Numbers never appear in a URL or a log |
 | Account ids, team domain, Access audience tag | A config file that git ignores | Deploys from the Mac |
 | The Pi's Access service token | A root-only file on the Pi, loaded into the Mantel server when it starts | The Mantel server |
 {.wide}
 
-One more Durable Object, `FamilyRoom`, holds no credential at all: it's the shared room for polls and trivia, and
-it keeps the Today in history lines. Daily word games, chess games and the arcade best scores stay on the Pi.
+One more Durable Object, `FamilyRoom`, holds no account credential: it's the shared room for polls, trivia, countdowns,
+birthdays, meal likes and the house guide, and it keeps the Today in history lines. The one password in it is the guest Wi-Fi's. Daily word games, chess games and the arcade best scores stay on the Pi.
 
 A stolen Pi holds no Skylight, Nest or Tuya credential and none of Mantel's Google keys. Its service token only lets it
 ask the Worker. Revoke that token in Cloudflare and the Worker stops answering it.
@@ -148,6 +173,48 @@ this and later, all); Mantel never guesses.
 Thermostats and lights are the one exception: a tap applies at once with no preview, because the tile shows the
 device's own state read back a moment later.
 
+### Ask Mantel and Speak {#ask-mantel-and-speak}
+
+{{< status works "questions since 23 Dec, Speak since 28 Dec" >}} Both use Claude Sonnet 5.6, and in both Claude only fills in a form. There is no way
+for it to save one: it has no tool that writes, and a person's own tap goes through the same preview as any other change.
+
+![Ask Mantel sends a question and the matching events to Claude and gets back an answer or a filled-in form. Speak sends up to 15 seconds of sound and first names to Whisper at Cloudflare, then the text to Claude. Nothing is saved until a person taps](/images/mantel/mantel-ask-and-speak.svg)
+
+{{< flow steps="person:Type \"Change tonight's dinner to tacos\"|cloud:The Worker asks Claude, and looks up only the meals it needs|outside:Claude picks the meal and fills in the form|person:Check it, then Preview and Save|cloud:Written and read back, like any change" >}}
+
+| | Ask Mantel | Speak |
+|---|---|---|
+| Where | The phone app, for the people you pick | A kitchen screen with a microphone, for anyone there |
+| What it does | Answers questions; fills in a new event, meal, meal change, birthday, countdown, note, poll or house guide task | Fills in a new event |
+| What is sent | The question, first names, the date, and the events, meals (with the recipe if asked), countdowns and birthdays it looks up | The sound and first names to Cloudflare; the words, names and date to Claude |
+| Never sent | The house guide, saved notes, polls and votes, photos, thermostats and lights, ids, keys and sign-ins. Email addresses are taken out, and links are cut to the site's name | Anything from the calendar |
+| What Mantel keeps | No question and no answer; only counts and cost | No sound and no words; only seconds and cost |
+| Limits | 20 a person and 40 a household a day, $40 a month | 20 a day, out of the same 40 and the same $40 |
+{.wide}
+
+**How good is it:** on 23 Dec we asked 32 questions with known answers about the made-up family. All 32 were right, for under a
+cent each, in about 2.3 seconds. The filled-in forms came later and are not in that test. It can still be wrong, so every
+answer lists the events and meals it came from.
+
+**Why Speak listens only after a tap:** no wake word means no microphone open all day. It closes 1.8 seconds after the last word,
+or after 15 seconds. We don't yet know how well it copes with a noisy kitchen or unusual names.
+
+**Why it can't remove things yet:** adding came first because a wrong form costs nothing. Removing a meal, and changing or
+removing an event, are built and tested with stand-ins, but not switched on yet.
+
+### The house guide {#house-guide}
+
+{{< status works >}} The guide is written on a phone and kept in the `FamilyRoom` Durable Object. The Pi or PC keeps its own copy, so a sitter can still
+read it with the internet down.
+
+{{< flow steps="person:Write contacts, instructions and to-dos on a phone|cloud:Kept in the family room|home:The kitchen keeps a copy for offline|person:A sitter opens it and ticks things off" >}}
+
+**With a Google Doc:** Mantel and one document keep each other up to date. Mantel looks at the document every two minutes. Anyone who can
+edit it can change what the kitchen shows, so a sitter gets Viewer. {{< status unproven "a change in the Doc reaching the phone" >}}
+
+**The guest Wi-Fi code** is drawn by Mantel, not by a website that would see the password. Anyone who can touch the screen can scan it, which
+is why it should be a guest network. {{< status unproven "a sitter's phone joining with it" >}}
+
 ### Calendar subscriptions by link
 
 {{< status works >}} From the phone, a family member can paste a calendar feed's link, preview it, subscribe, pick
@@ -163,6 +230,7 @@ trivia. The screen reads them every 5 minutes and keeps counting on its own cloc
 
 - **Adding one:** a name, a day up to two years ahead, one of 32 icons, and Days or Sleeps. Up to 12 at a time, and each
   one disappears the day after.
+- **Birthdays:** each one becomes a countdown by itself on the 1st of its month. No birth year is kept. {{< status unproven "the first starts on 1 January" >}}
 - **Extras:** an optional time of day, and up to three milestones ("Book the cabin"), shown as "Next stop" on the way.
 - **On the calendar:** the nearest one is a chip beside today's date. A tap opens it big, with a path of stepping stones
   from the day it was added. In December, Christmas gets an advent row of 24 doors instead.
@@ -338,10 +406,13 @@ If you build one, don't leave a remote screen share open on the screen. Twice it
 The rule everywhere is fail closed: show a clear stale or signed-out state, never quietly switch to another sign-in, and
 never say "Nothing planned" when the truth is "couldn't read".
 
-**The optional Google calendar is not an automatic backup.** If you connect one, Mantel reads it beside Skylight on every
-refresh, so its events still show when Skylight is signed out, with a line on the screen saying so. Changes go to Skylight
-or to that Google calendar, whichever one the `WRITE_BACKEND` setting names. Switching means changing the setting and
-deploying again; Mantel never does it by itself.
+**A switch for a long Skylight outage.** {{< status unproven "using it in a real outage" >}} If you connect Google Calendar, the phone's Manage page has a **Run without
+Skylight** switch. A person turns it on; Mantel never does it by itself. While it's on, events are read from and added to Google Calendar, and meals come from
+Mantel's own copy, which it makes every hour (a week back and eight weeks ahead). Two costs: repeating events have to be
+added in Google, and nothing you add is copied back to Skylight when you turn the switch off.
+
+**Google beside Skylight.** With the switch off, a connected Google calendar is still read on every refresh, so its events show when Skylight is signed
+out, with a line on the screen saying so.
 
 **When only part of a read fails:** if meals can't be read, the calendar stays current and Meals says so. If Skylight's
 events can't be read and no Google calendar is connected, the screen treats it like an outage: "Can't reach the calendar
@@ -368,6 +439,8 @@ doorbell and the apps stop, and the viewer says "No internet". Changes are refus
 | Skylight sign-in lost (a refresh token spent) | "Signed out" at once | Sign in again on the Manage page |
 | Skylight changes its private API | Meals say they could not be read, or the calendar says it can't be reached, depending on what changed | A skylight-mcp fix and release, then a Mantel version bump |
 | A change may or may not have landed | "Check the calendar before trying again" | Look, then retry by hand |
+| Claude is busy, slow, or out of credit | Ask Mantel or Speak says so; everything else works as usual | Try again, or fill in the form by hand |
+| Skylight is down for days | The last good week for up to 6 hours, then no events | Turn on Run without Skylight on Manage, if Google Calendar is connected (never used in a real outage) |
 | Nest refuses a token refresh | House shows signed out | Connect Nest again on the Manage page |
 | 800 Tuya calls used today | Lights shown as busy | The cap resets at midnight UTC |
 | Tuya free plan lapses | Lights signed out or unavailable (inferred from code; not yet seen) | Extend the trial on Tuya's site weeks before it ends (Tuya reviews each request; ours took up to 4 days). Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead |
@@ -406,6 +479,10 @@ Pi's files change, but waits while someone is using it.
 | ring.com in a hidden browser | Polling Ring, or the Android-style library alerts | The only route we found that still delivers in real time |
 | Synology Photos on the NAS, copied to the Pi | Skylight's photos, or streaming from the NAS | Skylight's photo links expire within about a week; a local copy works with the NAS off or the internet down |
 | Delete the waiting photo after reading it back from the NAS | Delete it once it's handed over | Handed over isn't the same as arrived |
+| Claude fills in the form, a person saves it | Letting the AI write to the calendar | A wrong answer costs a tap, not a wrong event on everyone's phone |
+| Tap to speak | A wake word that is always listening | No microphone open all day |
+| Whisper at Cloudflare | Speech recognition in the browser | Chromium's built-in one doesn't work without Google's keys |
+| Linux beside Windows on the PC | Mantel on Windows | The Pi's code runs as it is |
 | A website on the Home Screen | An App Store app, TestFlight | No store account, no review, and every phone has the new version at once |
 {.wide}
 
@@ -415,12 +492,21 @@ Plans, not promises.
 
 {{< tiles cards >}}
 {{< tile title="Paddle and bricks" label="Planned" icon="fa-solid fa-gamepad" >}}The third touch game of our own design. Not started yet. No emulators, for any of them.{{< /tile >}}
+{{< tile title="Removing by asking" label="Built, not on yet" icon="fa-solid fa-comment-dots" >}}Ask Mantel to remove a meal, or to change or remove an event. A person's tap still does it.{{< /tile >}}
 {{< tile title="A tilt sensor" label="Planned" icon="fa-solid fa-rotate" >}}Turn the screen and Mantel turns with it, with no trip to Settings. [What it needs](#turning-the-screen-to-portrait).{{< /tile >}}
 {{< tile title="A smaller Pi" label="Planned" icon="fa-solid fa-microchip" >}}Once Pi prices come down, a [4 GB Pi 5](/mantel/faq/#can-i-use-a-pi-5-with-less-memory) running from a [microSD card](/mantel/faq/#what-hardware-does-it-need).{{< /tile >}}
 {{< /tiles >}}
 
 ## Recently shipped
 
+- {{< status live >}} [Speak](/mantel/features/#speak): say a new event in the kitchen and check the form it fills in. Needs a screen with a microphone. Since 28 Dec.
+- {{< status parts >}} [Mantel on a touchscreen PC](/mantel/setup/#touchscreen-pc), on Linux beside Windows. A trial on one PC since 28 Dec.
+- {{< status live >}} [Ask Mantel](/mantel/features/#ask-mantel): questions about the calendar and meals since 23 Dec; filling in forms since 27 Dec.
+- {{< status live >}} A [side menu](/mantel/features/#the-phone-app) grouped into Family and House when the phone app is open on a wide screen. Since 28 Dec.
+- {{< status live >}} [House guide](/mantel/features/#house-guide): contacts, instructions, a to-do list and the guest Wi-Fi code, for a sitter.
+- {{< status live >}} [Likes and dish photos](/mantel/features/#meals) on meals, and editing a meal's instructions in the kitchen.
+- {{< status built >}} [Birthday countdowns](/mantel/features/#countdowns) that start by themselves. The first is on 1 January.
+- {{< status built >}} [Setup without Skylight](/mantel/setup/#without-skylight), on Google Calendar, and a [switch for a Skylight outage](#when-things-fail-and-what-the-screen-shows).
 - {{< status live >}} [Volume in every app, and full screen for video](/mantel/features/#apps-and-music). On our screen since 24 Dec.
 - {{< status live >}} [Photos from anywhere](/mantel/features/#photos-and-the-slideshow): add them in the phone app, and the full-size original is filed on the NAS. On our screen since 23 Dec.
 - {{< status live >}} A redesigned [phone app](/mantel/features/#the-phone-app) that goes on the Home Screen, with Photos as one of its five tabs. Since 23 Dec.
@@ -454,19 +540,25 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | 20–29 Nov | Meals, weather, holiday themes, photos from phones. |
 | 1–8 Dec | Photos from USB, smart home, apps, texts to Mantel, the doorbell, the phone website, timers and music. All work moves to the public repo. |
 | 9 Dec | Demo mode, used for every clip on these pages. |
+| 23 Dec | The redesigned phone app and Ask Mantel. |
+| 28 Dec | Mantel runs on a touchscreen PC, and Speak goes live. |
 
 ## Systems used
 
 | System | What Mantel uses it for |
 | --- | --- |
 | Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js | The screen: kiosk browser and the small local server. |
+| A 2015 Lenovo all-in-one, Debian 13, labwc, Chromium | The same screen on a touchscreen PC, as a trial. |
+| Claude API (Sonnet 5.6) | Ask Mantel's answers, and filling in forms for Ask Mantel and Speak (optional). |
+| Cloudflare Workers AI (Whisper) | Turns speech into text for Speak (optional). |
+| Google Docs | One document kept in step with the house guide (optional). |
 | Cloudflare Workers | Calendar, meal, thermostat and light reads and writes, plus texts, polls, trivia, countdowns and the phone website. |
 | Cloudflare Durable Objects | One home per secret, so a sign-in never leaves its box. |
 | Cloudflare Access | Family sign-in and the Pi's service token. |
 | Cloudflare Email Routing | Receives forwarded texts on the domain. |
 | Cloudflare R2 | Photos added in the phone app, and an off-site copy of the small versions. |
-| Skylight + skylight-mcp | Events and meals; the library is the only way in. |
-| Google Calendar | Gets events through Skylight's own sync. Optionally, one calendar Mantel reads beside Skylight, or writes to instead of Skylight if you [set it that way](#when-things-fail-and-what-the-screen-shows). |
+| Skylight + skylight-mcp | Events and meals, in a home with Skylight; the library is the only way in. |
+| Google Calendar | Gets events through Skylight's own sync. Optionally read beside Skylight, used in its place [during an outage](#when-things-fail-and-what-the-screen-shows), or used from the start in a home [without Skylight](/mantel/setup/#without-skylight). |
 | Google Voice + Gmail | The number family text, and the forward to email. |
 | Google Places | Address search when adding an event. |
 | Google Nest Device Access | Thermostats. |
