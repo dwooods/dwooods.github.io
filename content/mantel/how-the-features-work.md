@@ -275,7 +275,7 @@ The NAS and the bucket are both optional: without a NAS, phone uploads and USB s
 
 {{< status works "since 20 Dec" >}} **What happens:** the volume can be set from the screen or a phone, and it holds.
 
-{{< flow steps="person:Tap − or + on the phone's House page|cloud:The Worker keeps the request|home:The Pi picks it up, checking every 10 seconds|home:The sound output changes" >}}
+{{< flow steps="person:Tap − or + on the phone's Lights and heat page|cloud:The Worker keeps the request|home:The Pi picks it up, checking every 10 seconds|home:The sound output changes" >}}
 
 **How it works:** the level is a screen setting saved on the Pi, so it survives a reboot. A small service on the Pi sets the main sound output (`wpctl`), checks the level every 10 seconds and puts it back if it moved: a monitor that reconnects comes back at full. Pause and Play reach only the music app's own browser window, never the doorbell's.
 

@@ -4,7 +4,7 @@ hero: true
 wide: true
 toc: false
 heroTitle: "More of the family's day, on one screen"
-tagline: "The week, dinner and family notes on a touchscreen made for the kitchen. Add to it from any phone. Every clip and picture here is from Mantel's demo mode, with a made-up family."
+tagline: "The week, dinner, family polls and notes on a touchscreen made for the kitchen. Add to it from any phone. Every clip and picture here is from Mantel's demo mode, with a made-up family."
 description: "What Mantel shows on the screen and the phone, how each feature works, and how a family uses it day to day."
 weight: 2
 type: mantel
@@ -19,7 +19,8 @@ Stay in touch|#stay-in-touch
 Enjoy it|#enjoy-it
 Play together|#play-together
 Run the house|#run-the-house
-Day to day|#day-to-day
+What you need|#what-you-need
+How-tos|#day-to-day
 Build your own →|/mantel/setup/
 {{< /chips >}}
 
@@ -39,6 +40,8 @@ Build your own →|/mantel/setup/
 - Week and Month views, each event in its person's colour
 - Tap a person to see only their events
 - Tap a day for its day sheet
+- Change or delete an event right there in the kitchen
+- Follow a school or team calendar by its link
 - Add an event with repeats, and see exactly what will save before it does
 {{< /feature >}}
 
@@ -47,7 +50,7 @@ Build your own →|/mantel/setup/
 - It stops by itself when you do, and the form is filled in with what it heard at the top
 - Fix anything, then Preview and Add it, the same as always
 - New events only: it doesn't answer questions or change what's there
-- It needs a screen with a microphone, like our touchscreen PC. The Raspberry Pi has none, so the button doesn't show there
+- It needs a screen with a microphone. We tried it on our touchscreen PC, which is paused until its new drive arrives. The Raspberry Pi in our kitchen has none, so the button doesn't show there
 - Anyone in the kitchen can use it. The people who have Ask Mantel can turn it off from their phones
 {{< /feature >}}
 
@@ -88,8 +91,16 @@ Build your own →|/mantel/setup/
 
 {{< head id="stay-in-touch" eyebrow="Stay in touch" title="Checking in from wherever you are" >}}
 
-{{< feature id="notes-from-texts" label="Notes from texts" title="Texting the kitchen from anywhere" clip="5-text-note-drops" status="works" flip="true" how="Google Voice forwards the text to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. It shows on the screen within a minute or two." >}}
-- Anyone on the family list texts Mantel's number
+{{< feature id="polls" label="Polls" title="Settling Friday's dinner" clip="10-poll-vote" status="works" how="A poll is a sticky note on today until it closes. The phone and the screen share one set of votes. [More on Play](/mantel/play/#family-polls)." >}}
+- Ask the whole family a question from your phone
+- Everyone votes from their own phone, or taps a choice and their name in the kitchen
+- See who picked what, and change your vote until it closes
+- Get a notification when someone votes
+- When everyone has voted, the poll closes and shows the winner
+{{< /feature >}}
+
+{{< feature id="notes-from-texts" label="Notes" title="Texting the kitchen from anywhere" clip="5-text-note-drops" status="works" flip="true" how="A note written in the app needs no texting setup. For a text, Google Voice forwards it to email, Cloudflare Email Routing hands it to Mantel, and Mantel checks the sender is on the family list. It shows on the screen within a minute or two." >}}
+- Anyone on the family list texts Mantel's number, or writes a note in the phone app
 - The words drop onto today as a sticky note, in a handwriting font
 - Tap the x to dismiss it
 {{< /feature >}}
@@ -114,7 +125,30 @@ Build your own →|/mantel/setup/
 
 ![The app on a wide screen, with a side menu: Home, Calendar and Meals; then Family with Photos, Notes, Polls and Countdowns; then House with Lights and heat and House guide; then Settings](/images/mantel/app-wide-menu.jpg "The same app on a computer, with the side menu.")
 
-{{< feature id="ask-mantel" label="Ask Mantel" title="Asking instead of scrolling" clip="21-phone-ask-mantel" shape="phone" status="works" status2="changing a planned meal or an event, and filling in notes, polls and house guide tasks; they are live, and we haven't used them for real yet" flip="true" how="Claude reads only the events, meals, countdowns and birthdays a question needs. It can fill in a form or find the one to delete, but only a person's tap saves or deletes. An AI writes the answers and they can be wrong, so the matching events and meals are listed underneath. [What is sent](/mantel/how-the-features-work/#ask-mantel-and-speak)." >}}
+### Your phone and the kitchen, together {#phone-and-kitchen}
+
+The phone is where you add things from anywhere. The kitchen screen is where everyone sees them.
+
+| On a phone | In the kitchen | How soon |
+| --- | --- | --- |
+| Ask a poll, or vote in one | The poll note on today, with the bars moving | Under 5 minutes, sometimes within a minute |
+| Write a note in the app | A sticky note on today | Under 5 minutes, sometimes within a minute |
+| Like or dislike a dinner | The count and who liked it, when you open the meal | Under 5 minutes, sometimes within a minute |
+| Text Mantel's number | The same sticky note | A minute or two |
+| Answer a trivia question | The scores | About a second |
+| Add a photo | It joins the slideshow | A minute or two |
+| Add or change an event or a meal | The week changes | Within about 6 minutes, often sooner |
+| Add a countdown | It sits beside today's date | Within about 6 minutes |
+| Change the house guide | The new version of the guide | Under 5 minutes, sometimes within a minute |
+| Turn the volume up or down | The sound changes | Within about 10 seconds |
+{.wide}
+
+Polls, notes, likes and the house guide are what we see at home. The rest come from how often Mantel checks. It works the other way too: a vote, an event or a light changed in the kitchen shows on a phone the next time that page opens.
+
+- **Only on the phone:** Ask Mantel, asking a poll, liking a meal, adding a countdown, and writing the house guide.
+- **Only in the kitchen:** timers, music and apps, starting trivia, and the other games.
+
+{{< feature id="ask-mantel" label="Ask Mantel" title="Asking instead of scrolling" clip="21-phone-ask-mantel" shape="phone" status="works" status2="changing a planned meal to another dish, and filling in a house guide task; they are live, and we haven't confirmed them in real use yet" flip="true" how="Claude reads only the events, meals, countdowns and birthdays a question needs. It can fill in a form or find the one to delete, but only a person's tap saves or deletes. An AI writes the answers and they can be wrong, so the matching events and meals are listed underneath. [What is sent](/mantel/how-the-features-work/#ask-mantel-and-speak)." >}}
 - Type a question on Home: "Which evenings is everyone free next week?" or "What do I need to buy for this week's meals?"
 - Or tell it something to add: "Dentist for me Tuesday at 3:30", "Grandma's birthday is June 9", "Count down to the beach on March 14"
 - Or something to change: "Change tonight's dinner to tacos", or a new day for a countdown
@@ -144,6 +178,7 @@ In these pictures and the clip, demo mode stands in for Claude, so the wording o
 {{< feature id="today-in-history" label="Today in history" title="Learning something while the kettle boils" img="/images/mantel/still-history-card.jpg" alt="The screensaver with an \"On this day in 1925\" card at the top right, a poll note and a text note at the top left" status="works" how="Mantel's cloud worker reads Wikipedia's On This Day feed and keeps each date for 7 days. If Wikipedia can't be reached, the screen shows a list that was checked line by line before it shipped." >}}
 - An "On this day in ..." card at the top right of the screensaver, changing every 10 minutes
 - Each card credits its source
+- The same corner takes turns with dad jokes, quotes and your countdowns
 - Lines pass a family keyword filter first, with no person reading them, so an odd one can slip through
 - Turn it off in Settings
 {{< /feature >}}
@@ -216,7 +251,24 @@ In these pictures and the clip, demo mode stands in for Claude, so the wording o
 - Every screen has a portrait layout, and text and buttons stay the same size as in landscape
 {{< /feature >}}
 
-{{< head id="day-to-day" eyebrow="Day to day" title="A day in your kitchen" sub="What it's used for most." >}}
+{{< head id="what-you-need" eyebrow="Good to know" title="What works without the extras" sub="Most of what a family does together needs none of them." >}}
+
+With no Nest, Smart Life, Ring, NAS, microphone or Claude key, you still get the calendar, meals, photos, weather, timers, notes, polls, countdowns, games, apps, holiday themes and the house guide.
+
+| If you don't have | You go without | You still get |
+| --- | --- | --- |
+| Skylight | Calendars followed by a link | Events from Google Calendar, and meals kept in Mantel. Built, but no real home has run it yet |
+| Nest | The thermostats | Smart Life lights and plugs |
+| Smart Life | The lights and plugs | Nest thermostats |
+| Ring | The doorbell on the screen | Everything else |
+| A NAS | The shared photo folder and the full-size copies at home | Photos from phones, a QR code or a USB stick |
+| A microphone | Speak | Typing the same thing into Ask Mantel |
+| A Claude key | Ask Mantel and Speak | Every form, filled in by hand |
+{.wide}
+
+**Who can join in:** a grandparent, guest or sitter can use the kitchen screen without signing in, for the house guide, the photos, chess, Daily word, Lightkeeper and Duck Dash. Trivia needs a phone signed in to the family app, and poll votes go to the people on the calendar.
+
+{{< head id="day-to-day" eyebrow="How-tos" title="Four quick how-tos" >}}
 
 {{< tiles steps >}}
 {{< tile title="Putting the week on Mantel" >}}Tap + Add on the calendar or the meals, fill it in, or tap Speak and say it if your screen has a microphone, then Preview and Add it. For photos, tap Photos, + Add, and pick a USB stick or a phone.{{< /tile >}}

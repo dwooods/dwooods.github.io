@@ -582,6 +582,11 @@ a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
   .mantel-feature-status { display: flex; flex-wrap: wrap; gap: .4rem; }
 }
 
+// Six steps on the Overview sit three across.
+@media only screen and (min-width: 961px) {
+  .mantel-overview .mantel-tiles.mantel-tiles-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .mantel-tiles.mantel-tiles-steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   counter-reset: mstep;

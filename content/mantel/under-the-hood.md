@@ -61,7 +61,7 @@ Each job is its own small service, so one crashing does not take the screen with
 
 ### The same thing on a PC {#on-a-pc}
 
-{{< status parts "one PC, since 28 Dec" >}} Mantel also runs on a 2015 Lenovo all-in-one touchscreen, on Debian 13 Linux installed
+{{< status parts "one PC, on 28 Dec" >}} We also tried Mantel on a 2015 Lenovo all-in-one touchscreen, on Debian 13 Linux installed
 beside Windows. The Pi's system is Debian 13 with the labwc desktop too, so the code, the services and the deploy
 command are the same. Where these pages say "the Pi", the PC does the same job, apart from these:
 
@@ -77,7 +77,7 @@ command are the same. Where these pages say "the Pi", the PC does the same job, 
 page guard and full-screen bar are extensions like that. Debian's Chromium still loads them.
 
 **Why not Windows:** the Pi's services would have needed Windows versions. With Linux, almost nothing had to be written. The PC is
-still a trial: the doorbell, USB sticks and new photos stay on the Pi for now. [How to set one up](/mantel/setup/#touchscreen-pc).
+paused until a new drive arrives, and the Pi runs the kitchen. The doorbell and USB sticks aren't checked on the PC yet. [How to set one up](/mantel/setup/#touchscreen-pc).
 
 {{< back >}}
 
@@ -183,7 +183,7 @@ Plans, not promises.
 The newest eight.
 
 - {{< status live >}} [Speak](/mantel/features/#speak): say a new event in the kitchen and check the form it fills in. Needs a screen with a microphone. Since 28 Dec.
-- {{< status parts >}} [Mantel on a touchscreen PC](/mantel/setup/#touchscreen-pc), on Linux beside Windows. A trial on one PC since 28 Dec.
+- {{< status parts >}} [Mantel on a touchscreen PC](/mantel/setup/#touchscreen-pc), on Linux beside Windows. Tried on one PC on 28 Dec; paused until a new drive arrives.
 - {{< status live >}} [Ask Mantel](/mantel/features/#ask-mantel): questions about the calendar and meals since 23 Dec; filling in forms since 27 Dec.
 - {{< status live >}} A [side menu](/mantel/features/#the-phone-app) grouped into Family and House when the phone app is open on a wide screen. Since 28 Dec.
 - {{< status live >}} [House guide](/mantel/features/#house-guide): contacts, instructions, a to-do list and the guest Wi-Fi code, for a sitter.
@@ -206,7 +206,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | 1–8 Dec | Photos from USB, smart home, apps, texts to Mantel, the doorbell, the phone website, timers and music. All work moves to the public repo. |
 | 9 Dec | Demo mode, used for every clip on these pages. |
 | 23 Dec | The redesigned phone app and Ask Mantel. |
-| 28 Dec | Mantel runs on a touchscreen PC, and Speak goes live. |
+| 28 Dec | First run on a touchscreen PC, and Speak goes live. |
 
 {{< back >}}
 
@@ -215,7 +215,7 @@ Mantel was built with Claude in about five weeks. Claude wrote nearly all of the
 | System | What Mantel uses it for |
 | --- | --- |
 | Raspberry Pi 5, Raspberry Pi OS (Debian 13) booting from NVMe, labwc (Wayland), Chromium, Node.js | The screen: kiosk browser and the small local server. |
-| A 2015 Lenovo all-in-one, Debian 13, labwc, Chromium | The same screen on a touchscreen PC, as a trial. |
+| A 2015 Lenovo all-in-one, Debian 13, labwc, Chromium | The same screen on a touchscreen PC. Tried, and paused for now. |
 | Claude API | Ask Mantel's answers, and filling in forms for Ask Mantel and Speak (optional). |
 | Cloudflare Workers AI (Whisper) | Turns speech into text for Speak (optional). |
 | Google Docs | One document kept in step with the house guide (optional). |
