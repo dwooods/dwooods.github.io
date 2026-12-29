@@ -42,7 +42,7 @@ Build your own →|/mantel/setup/
 - Add an event with repeats, and see exactly what will save before it does
 {{< /feature >}}
 
-{{< feature id="speak" label="Speak" title="Adding it with your hands full" clip="22-speak-add-event" status="works" flip="true" how="The sound goes to Whisper, a speech-to-text model at Cloudflare, and the words go to Claude, which fills in the form. Nothing from the calendar is sent, and Mantel keeps neither the sound nor the words. [What goes where](/mantel/under-the-hood/#ask-mantel-and-speak)." >}}
+{{< feature id="speak" label="Speak" title="Adding it with your hands full" clip="22-speak-add-event" status="works" flip="true" how="The sound goes to Whisper, a speech-to-text model at Cloudflare, and the words go to Claude, which fills in the form. Nothing from the calendar is sent, and Mantel keeps neither the sound nor the words. [What goes where](/mantel/how-the-features-work/#ask-mantel-and-speak)." >}}
 - Tap + Add, then Speak, and say "Dentist for Casey on Tuesday at 3"
 - It stops by itself when you do, and the form is filled in with what it heard at the top
 - Fix anything, then Preview and Add it, the same as always
@@ -66,7 +66,7 @@ Build your own →|/mantel/setup/
 
 <div class="mantel-phones"><figure><img src="/images/mantel/phone-meal-likes.jpg" alt="A meal on the phone: Like 3, Dislike 1, who liked it, and Add Photo" loading="lazy"></figure><figure><img src="/images/mantel/phone-birthdays.jpg" alt="The Birthdays list on the phone: each person's birthday and the day its countdown starts" loading="lazy"></figure></div>
 
-{{< feature id="countdowns" label="Countdowns" title="Counting the sleeps to Christmas" clip="15a-countdown-chip-and-sheet" status="works" status2="birthdays counting down by themselves; our first starts on 1 January" flip="true" how="Mantel keeps counting even if the internet drops. The details are on [Under the hood](/mantel/under-the-hood/#countdowns)." >}}
+{{< feature id="countdowns" label="Countdowns" title="Counting the sleeps to Christmas" clip="15a-countdown-chip-and-sheet" status="works" status2="birthdays counting down by themselves; our first starts on 1 January" flip="true" how="Mantel keeps counting even if the internet drops. The details are on [How the features work](/mantel/how-the-features-work/#countdowns)." >}}
 - Anyone can add one from their phone, in days or in sleeps
 - The nearest one sits beside today's date; tap it to see how far there is to go
 - Birthdays count down by themselves from the 1st of their month. Enter the day once, for people on the calendar or anyone else; no year is asked for
@@ -114,7 +114,7 @@ Build your own →|/mantel/setup/
 
 ![The app on a wide screen, with a side menu: Home, Calendar and Meals; then Family with Photos, Notes, Polls and Countdowns; then House with Lights and heat and House guide; then Settings](/images/mantel/app-wide-menu.jpg "The same app on a computer, with the side menu.")
 
-{{< feature id="ask-mantel" label="Ask Mantel" title="Asking instead of scrolling" clip="21-phone-ask-mantel" shape="phone" status="works" status2="changing a planned meal, changing or removing an event, removing a meal, and filling in notes, polls and house guide tasks; they are live, and we haven't used them for real yet" flip="true" how="Claude reads only the events, meals, countdowns and birthdays a question needs. It can fill in a form or find the one to delete, but only a person's tap saves or deletes. An AI writes the answers and they can be wrong, so the matching events and meals are listed underneath. [What is sent](/mantel/under-the-hood/#ask-mantel-and-speak)." >}}
+{{< feature id="ask-mantel" label="Ask Mantel" title="Asking instead of scrolling" clip="21-phone-ask-mantel" shape="phone" status="works" status2="changing a planned meal, changing or removing an event, removing a meal, and filling in notes, polls and house guide tasks; they are live, and we haven't used them for real yet" flip="true" how="Claude reads only the events, meals, countdowns and birthdays a question needs. It can fill in a form or find the one to delete, but only a person's tap saves or deletes. An AI writes the answers and they can be wrong, so the matching events and meals are listed underneath. [What is sent](/mantel/how-the-features-work/#ask-mantel-and-speak)." >}}
 - Type a question on Home: "Which evenings is everyone free next week?" or "What do I need to buy for this week's meals?"
 - Or tell it something to add: "Dentist for me Tuesday at 3:30", "Grandma's birthday is June 9", "Count down to the beach on March 14"
 - Or something to change: "Change tonight's dinner to tacos", or a new day for a countdown

@@ -1,0 +1,2 @@
+{{- /* Link back to the list at the top of the page. Usage: {{< back >}} (the Contents box) or {{< back to="feature-list" text="Back to the feature list" >}} */ -}}
+<p class="mantel-back"><a href="#{{ .Get "to" | default "toc-static" }}">&uarr; {{ .Get "text" | default "Back to contents" }}</a></p>

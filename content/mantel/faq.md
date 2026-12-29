@@ -72,7 +72,7 @@ With Skylight, events and calendar sync are on its free plan, and meals are a Sk
 
 {{< q "Where do my photos go?" >}}They stay on things you own: the Pi, your NAS if you have one, and a private bucket in your own Cloudflare account if you set one up. A photo added in the phone app goes through that bucket. The small copy stays there with its location removed. The full-size photo keeps its date and location, because it's your original, and it's deleted from the bucket once your NAS has it. Photos you add through Synology Photos never go to Cloudflare.{{< /q >}}
 
-{{< q "What does the AI see?" >}}Only what a question needs. Ask Mantel sends Claude your question, first names, and the events, meals, countdowns or birthdays it looks up. It never sends photos, the house guide, saved notes, polls or sign-ins. Speak sends up to 15 seconds of sound and first names to Cloudflare, and the words, names and date to Claude. Mantel keeps none of it. Both are off until you add a key. [The full list](/mantel/under-the-hood/#ask-mantel-and-speak).{{< /q >}}
+{{< q "What does the AI see?" >}}Only what a question needs. Ask Mantel sends Claude your question, first names, and the events, meals, countdowns or birthdays it looks up. It never sends photos, the house guide, saved notes, polls or sign-ins. Speak sends up to 15 seconds of sound and first names to Cloudflare, and the words, names and date to Claude. Mantel keeps none of it. Both are off until you add a key. [The full list](/mantel/how-the-features-work/#ask-mantel-and-speak).{{< /q >}}
 
 {{< q "Can the AI change our calendar?" >}}Not by itself. It fills in a form, or shows the one to delete, and a person's tap does the rest. It can also be wrong, so read the form before you tap.{{< /q >}}
 

@@ -1,0 +1,16 @@
+{{- /* Grouped list of links to sections on this page. Inner: a group line "Name|#anchor|icon classes",
+       then its links as "- Text|#anchor". Usage: {{< directory id="feature-list" label="Features on this page" >}} */ -}}
+{{- $out := "" -}}{{- $open := false -}}
+{{- range split (trim .Inner "\n ") "\n" -}}
+    {{- $line := trim . " " -}}
+    {{- $p := split (strings.TrimPrefix "- " $line) "|" -}}
+    {{- if hasPrefix $line "- " -}}
+        {{- $out = printf `%s<li><a href="%s">%s</a></li>` $out (index $p 1) (index $p 0) -}}
+    {{- else if ge (len $p) 3 -}}
+        {{- if $open -}}{{- $out = printf `%s</ul></div>` $out -}}{{- end -}}
+        {{- $out = printf `%s<div class="mantel-dir-group"><span class="mantel-dir-head"><i class="%s" aria-hidden="true"></i>%s</span><ul>` $out (index $p 2) (index $p 0) -}}
+        {{- $open = true -}}
+    {{- end -}}
+{{- end -}}
+{{- if $open -}}{{- $out = printf `%s</ul></div>` $out -}}{{- end -}}
+{{- printf `<nav class="mantel-dir" id="%s" aria-label="%s">%s</nav>` (.Get "id") (.Get "label") $out | safeHTML -}}

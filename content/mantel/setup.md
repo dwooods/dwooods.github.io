@@ -9,7 +9,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 toc: false
 ---
 
-What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [How it all fits together](/mantel/under-the-hood/#how-it-all-fits-together) on Under the hood. Built for one family, now on two machines: a Raspberry Pi 5, and an old touchscreen PC. Nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
+What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [The big picture](/mantel/under-the-hood/#the-big-picture) on Under the hood. Built for one family, now on two machines: a Raspberry Pi 5, and an old touchscreen PC. Nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< admonition type="warning" title="Skylight is unofficial" open=true >}}
 With Skylight, Mantel reads and writes through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms. You can also [build it without Skylight](#without-skylight).
@@ -237,7 +237,7 @@ An API key from the [Claude Console](https://platform.claude.com/), saved in the
 npx wrangler secret put ANTHROPIC_API_KEY -c wrangler.local.jsonc
 ```
 
-Then, in the phone app, tap the profile icon in the upper right corner, then **Ask Mantel**, and pick who can use it. Nobody can until you do. Anthropic has extra rules for people under 18, so we kept it to adults. [What is sent](/mantel/under-the-hood/#ask-mantel-and-speak).
+Then, in the phone app, tap the profile icon in the upper right corner, then **Ask Mantel**, and pick who can use it. Nobody can until you do. Anthropic has extra rules for people under 18, so we kept it to adults. [What is sent](/mantel/how-the-features-work/#ask-mantel-and-speak).
 
 ### Speak {#speak}
 
@@ -295,13 +295,13 @@ Use its own Cloud project, restrict the key, cap the quotas and set a budget ale
 
 ### Nest thermostats {#nest}
 
-A Device Access project (a one-time $5 registration fee, not a subscription), a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. [Why it works this way](/mantel/under-the-hood/#nest-thermostats).
+A Device Access project (a one-time $5 registration fee, not a subscription), a Google Cloud project with the Smart Device Management API on, and a sign-in client for the Worker. [Why it works this way](/mantel/how-the-features-work/#nest-thermostats).
 
 Use a Personal-type Google client, because a Testing one signs you out every 7 days. Add the Worker's address as the client's redirect URI (`/app/setup/home/nest/done`), then paste the keys on the setup page, `/app/setup/home`, and connect. [Guide, home control](https://github.com/dwooods/mantel/blob/main/docs/runbook.md#home-control-set-up-thermostats-and-lights).
 
 ### Smart Life lights and plugs {#smart-life}
 
-A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. Paste its keys on the same setup page, `/app/setup/home`. [Why it works this way](/mantel/under-the-hood/#smart-life-lights-and-plugs).
+A Tuya Cloud project linked to the Smart Life account, so the lights already in the app show up. Paste its keys on the same setup page, `/app/setup/home`. [Why it works this way](/mantel/how-the-features-work/#smart-life-lights-and-plugs).
 
 Tuya's free IoT Core plan is a trial you extend by hand every six months. Tuya reviews each extension (ours took up to 4 days), so apply weeks before it ends. Mantel shows a yellow warning a week ahead, and can notify your phone two weeks ahead.
 
@@ -311,7 +311,7 @@ The free IoT Core plan ends on its date unless you extend it. On platform.tuya.c
 
 ### Ring doorbell {#ring-doorbell}
 
-A Chromium window on the Pi signed in to ring.com, with Web Push Notifications turned on (Control Center > Notification Preferences > Web Push Notifications), Ring on and Motion off for the doorbell. [Why it works this way](/mantel/under-the-hood/#the-doorbell).
+A Chromium window on the Pi signed in to ring.com, with Web Push Notifications turned on (Control Center > Notification Preferences > Web Push Notifications), Ring on and Motion off for the doorbell. [Why it works this way](/mantel/how-the-features-work/#the-doorbell).
 
 ### An easier address for the phone app {#phone-address}
 
@@ -342,6 +342,6 @@ Before you start using it:
 7. Give the NAS account SMB access only, with no DSM or app access, so its password is useless from outside.
 8. Use Node.js 24 LTS on the Pi, not 20.
 
-When something isn't right, [what the screen shows when things fail](/mantel/under-the-hood/#when-things-fail-and-what-the-screen-shows) says what each state means and what fixes it.
+When something isn't right, [what the screen shows when things fail](/mantel/when-something-breaks/) says what each state means and what fixes it.
 
 <p class="mantel-cta-row"><a class="mantel-btn mantel-btn-primary" href="https://github.com/dwooods/mantel/blob/main/docs/setup.md"><i class="fa-brands fa-github" aria-hidden="true"></i> Full setup guide</a></p>
