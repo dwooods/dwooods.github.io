@@ -723,7 +723,32 @@ body:has(.mantel-page) #back-to-top {
   .mantel-faq-a { padding: 0 1rem .9rem; p:last-child { margin-bottom: 0; } }
 }
 
-.mantel-page h2[id] { scroll-margin-top: 5rem; }
+.mantel-page h2[id], .mantel-page h3[id], .mantel-page h4[id] { scroll-margin-top: 5rem; }
+
+// Grouped list of links at the top of the deep-dive pages, and the link back to it.
+.mantel-page .content .mantel-dir {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+  scroll-margin-top: 5rem;
+
+  .mantel-dir-group {
+    padding: .9rem 1rem;
+    border: 1px solid $global-border-color;
+    border-radius: 12px;
+    [theme=dark] & { border-color: $global-border-color-dark; }
+  }
+  .mantel-dir-head { display: block; font-weight: 700; margin-bottom: .35rem; }
+  .mantel-dir-head i { width: 1.4rem; margin-right: .35rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; }
+  li a { display: block; padding: .25rem 0; line-height: 1.4; }
+}
+// Deep-dive pages: a rule above each group, so groups read as bigger than the write-ups inside them.
+.mantel-deep .content h2[id] { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid $global-border-color; }
+[theme=dark] .mantel-deep .content h2[id] { border-top-color: $global-border-color-dark; }
+.mantel-back { margin: 1.5rem 0 0; font-size: .9rem; }
 
 // Buttons and pills inside page content: LoveIt colours every content link #2d96bd (pink on hover),
 // which made the primary button's text vanish into its own background. Set each state explicitly.
@@ -856,6 +881,15 @@ a.lightgallery[href$="mantel-shipping-a-change.svg"] img { width: 100%; max-widt
   .mantel-page .content table.mantel-stack td::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
   .mantel-page .content table.mantel-stack td:first-child { font-weight: 600; }
   .mantel-page .content table.mantel-stack td:first-child::before { display: none; }
+}
+// Failure tables on phones: the heading runs on in front of its value, so each card is shorter.
+@media only screen and (max-width: 680px) {
+  .mantel-page .content table.mantel-stack.mantel-brief td::before { content: attr(data-label) ": "; display: inline; font-size: inherit; letter-spacing: 0; text-transform: none; opacity: .75; }
+  .mantel-page .content table.mantel-stack.mantel-brief td:first-child::before,
+  .mantel-page .content table.mantel-stack.mantel-brief td:nth-child(2):last-child::before { display: none; }
+  .mantel-page .content .mantel-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .mantel-page .content .mantel-dir .mantel-dir-group { padding: .8rem; }
+  .mantel-page .content .mantel-dir li a { padding: .45rem 0; }
 }
 
 // Phones: wrap the Mantel sub-bar onto two lines instead of hiding links off-screen.

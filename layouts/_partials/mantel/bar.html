@@ -3,11 +3,13 @@
 <nav class="mantel-bar" aria-label="Mantel pages">
     <span class="mantel-bar-name">MANTEL</span>
     {{- range partial "mantel/pages.html" . -}}
+        {{- /* A page with navParent (such as How the features work) stays out of the bar and marks its parent instead. */ -}}
+        {{- if .Params.navParent -}}{{- continue -}}{{- end -}}
         {{- $label := .Params.navTitle | default .Title -}}
         {{- if eq .RelPermalink $current.RelPermalink -}}
             <a href="{{ .RelPermalink }}" class="mantel-bar-link current" aria-current="page">{{ $label }}</a>
         {{- else -}}
-            <a href="{{ .RelPermalink }}" class="mantel-bar-link">{{ $label }}</a>
+            <a href="{{ .RelPermalink }}" class="mantel-bar-link{{ if eq $current.Params.navParent .File.ContentBaseName }} current{{ end }}">{{ $label }}</a>
         {{- end -}}
     {{- end -}}
 </nav>

@@ -11,7 +11,7 @@
 
 {{- /* No floating sidebar TOC on Mantel pages: it was placed once on load and overlapped the content
        after a window resize. The collapsible Contents box under the title is used at every width. */ -}}
-<article class="page single mantel-page{{ if or .IsSection .Params.wide }} mantel-overview{{ end }}">
+<article class="page single mantel-page{{ if or .IsSection .Params.wide }} mantel-overview{{ end }}{{ if .Params.navParent }} mantel-deep{{ end }}">
     {{- partial "mantel/bar.html" . -}}
 
     {{- if or .IsSection .Params.hero -}}
@@ -70,6 +70,20 @@
 
     {{- partial "mantel/prevnext.html" . -}}
 </article>
+{{- /* Sections that moved to another page: a link to the old #section goes on to the new one. */ -}}
+{{- with .Params.movedAnchors -}}
+<script>
+(function () {
+  var moved = {{ . | jsonify | safeJS }};
+  function go() {
+    var id = location.hash.slice(1);
+    if (id && Object.prototype.hasOwnProperty.call(moved, id) && !document.getElementById(id)) location.replace(moved[id]);
+  }
+  go();
+  window.addEventListener('hashchange', go);
+})();
+</script>
+{{- end -}}
 {{- /* Phones: each table row becomes a card. Labels each cell with its column heading so the CSS can show it. */ -}}
 <script>
 document.querySelectorAll('.mantel-page .content table').forEach(function (t) {
