@@ -74,7 +74,7 @@ With Skylight, events and calendar sync are on its free plan, and meals are a Sk
 
 {{< q "What does the AI see?" >}}Only what a question needs. Ask Mantel sends Claude your question, first names, and the events, meals, countdowns or birthdays it looks up. It never sends photos, the house guide, saved notes, polls or sign-ins. Speak sends up to 15 seconds of sound and first names to Cloudflare, and the words, names and date to Claude. Mantel keeps none of it. Both are off until you add a key. [The full list](/mantel/under-the-hood/#ask-mantel-and-speak).{{< /q >}}
 
-{{< q "Can the AI change our calendar?" >}}No. It fills in a form, and a person checks it and saves it. It can also be wrong, so read the form before you tap.{{< /q >}}
+{{< q "Can the AI change our calendar?" >}}Not by itself. It fills in a form, or shows the one to delete, and a person's tap does the rest. It can also be wrong, so read the form before you tap.{{< /q >}}
 
 {{< q "Do I lose quality?" >}}Not from a phone, if you have a Synology NAS set up for it. The screen shows a 1920-pixel copy, and the original goes to the NAS. Three cases keep only the small copy: photos from a USB stick (the originals stay on the stick), PNG images such as screenshots, and photos over 30 MB.{{< /q >}}
 
