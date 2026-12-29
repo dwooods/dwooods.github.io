@@ -9,7 +9,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 toc: false
 ---
 
-What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [The big picture](/mantel/under-the-hood/#the-big-picture) on Under the hood. Built for one family, now on two machines: a Raspberry Pi 5, and an old touchscreen PC. Nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
+What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [The big picture](/mantel/under-the-hood/#the-big-picture) on Under the hood. Built for one family, on a Raspberry Pi 5, and tried on an old touchscreen PC. Nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< admonition type="warning" title="Skylight is unofficial" open=true >}}
 With Skylight, Mantel reads and writes through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms. You can also [build it without Skylight](#without-skylight).
@@ -68,13 +68,13 @@ There are two ways to run the screen. Pick one:
 | Good for | A small, quiet build you put together | Reusing an old all-in-one; nothing to buy or wire |
 | Runs | Raspberry Pi OS | Debian 13 Linux, beside Windows on the same disk. Mantel does not run in Windows |
 | Microphone, for [Speak](#speak) | None on ours | Usually built in |
-| How long ours has run | Since November, and in the kitchen since December | Since 28 Dec, as a trial |
+| How long ours has run | Since November, and in the kitchen since December | Tried on 28 Dec; paused until a new drive arrives |
 
 ### A touchscreen PC {#touchscreen-pc}
 
-{{< status parts "one PC, since 28 Dec" >}} Ours is a 2015 Lenovo all-in-one (IdeaCentre AIO 700-22ISH) with a two-core Pentium, 8 GB of memory, a built-in touchscreen and a spinning hard drive. It runs the same code and the same deploy command as the Pi. Mantel and the browser use about 1.1 GB of memory.
+{{< status parts "one PC, on 28 Dec" >}} Ours is paused until a new drive arrives. It's a 2015 Lenovo all-in-one (IdeaCentre AIO 700-22ISH) with a two-core Pentium, 8 GB of memory, a built-in touchscreen and a spinning hard drive. It ran the same code and the same deploy command as the Pi. Mantel and the browser used about 1.1 GB of memory.
 
-- **Works on ours:** it starts to the calendar by itself; Sleep turns the backlight fully off and a touch wakes it; photos, timers and sound from the built-in speakers; YouTube, Plex and Spotify; Speak.
+- **Worked on ours:** it starts to the calendar by itself; Sleep turns the backlight fully off and a touch wakes it; photos, timers and sound from the built-in speakers; YouTube, Plex and Spotify; Speak.
 - **Not checked yet:** a power cut, starting Windows from the menu, a USB stick, Prime Video, YouTube TV, adding a photo by QR code, a full night of sleep hours, and the doorbell.
 - **Before you start:** the install shrinks the Windows partition, so back up first. Other PCs may need different drivers. Ours is the only one tried.
 
