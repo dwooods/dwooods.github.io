@@ -9,9 +9,9 @@ heroChips:
   - { label: "Photos", icon: "fa-regular fa-image", href: "/mantel/features/#photos-and-the-slideshow" }
   - { label: "Thermostat", icon: "fa-solid fa-temperature-half", href: "/mantel/features/#house" }
   - { label: "Doorbell", icon: "fa-regular fa-bell", href: "/mantel/under-the-hood/#the-doorbell" }
-heroNote: "Works with your Skylight account. Open source; you build it on a Raspberry Pi 5."
+heroNote: "Works with your Skylight account. Open source; you build it on a Raspberry Pi 5 or a touchscreen PC."
 tagline: "A kitchen touchscreen that shows who's where and what's for dinner."
-description: "A family digital calendar and photo display on a Raspberry Pi touchscreen, built with Claude."
+description: "A family digital calendar and photo display on a touchscreen, run by a Raspberry Pi or a PC, built with Claude."
 weight: 1
 type: mantel
 draft: false
@@ -30,7 +30,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 
 <div class="mantel-badges"><span>No new subscription</span><span>Your photos, your storage</span><span>No app to install</span><span>Open source</span></div>
 
-{{< head id="what-it-does" eyebrow="Features" title="One screen, nine jobs" sub="Tap any tile for the details." >}}
+{{< head id="what-it-does" eyebrow="Features" title="One screen, eleven jobs" sub="Tap any tile for the details." >}}
 
 {{< tiles >}}
 {{< tile label="Calendar and meals" title="Seeing who's where" img="/images/mantel/tile-calendar.jpg" href="/mantel/features/#calendar" >}}Everyone's week and every dinner in one glance. Add a soccer practice or Friday's dinner, and check the details before it saves.{{< /tile >}}
@@ -42,16 +42,18 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< tile label="Apps and music" title="Dancing while you cook" img="/images/mantel/tile-apps.jpg" href="/mantel/features/#apps-and-music" >}}Spotify, Pandora, Plex or Prime Video while dinner cooks. The music keeps going behind the calendar.{{< /tile >}}
 {{< tile label="Holiday themes" title="Decorating for every holiday" img="/images/mantel/tile-holiday.jpg" href="/mantel/features/#holiday-themes" >}}Mantel dresses up for the holidays all on its own.{{< /tile >}}
 {{< tile label="Mantel on your phone" title="Taking Mantel with you" img="/images/mantel/tile-phone.jpg" href="/mantel/features/#the-phone-app" >}}Add events and meals from anywhere. No app store, just sign in.{{< /tile >}}
+{{< tile label="Ask Mantel" title="Asking instead of scrolling" img="/images/mantel/tile-ask.jpg" href="/mantel/features/#ask-mantel" >}}Ask who's free on Thursday, or say what to add. It fills in the form and you save it.{{< /tile >}}
+{{< tile label="House guide" title="Leaving the house to a sitter" img="/images/mantel/tile-house-guide.jpg" href="/mantel/features/#house-guide" >}}Contacts, instructions, a to-do list and the guest Wi-Fi, on one page.{{< /tile >}}
 {{< /tiles >}}
 
 {{< admonition type="note" title="Good to know" open=true >}}
-Runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client. The limits are in the [FAQ](/mantel/faq/).
+Ours runs on Skylight through [skylight-mcp](https://github.com/dwooods/skylight-mcp), a reverse-engineered client. It can be set up on Google Calendar instead, though no real home has done that yet. The limits are in the [FAQ](/mantel/faq/).
 {{< /admonition >}}
 
 {{< head id="explore-mantel" eyebrow="Go deeper" title="Explore Mantel" >}}
 
 {{< tiles cards >}}
-{{< tile title="Build your own" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}A Raspberry Pi 5, a 15.6 inch touchscreen, the printed cradle and Pi case, and the accounts it takes.{{< /tile >}}
+{{< tile title="Build your own" href="/mantel/setup/" icon="fa-solid fa-screwdriver-wrench" cta="See the parts" >}}A Raspberry Pi 5 with a 15.6 inch touchscreen, or a touchscreen PC you already have, and the accounts it takes.{{< /tile >}}
 {{< tile title="Under the hood" href="/mantel/under-the-hood/" icon="fa-solid fa-diagram-project" cta="See how it works" >}}The architecture and how each feature flows, for builders.{{< /tile >}}
 {{< tile title="The story" href="/posts/mantel-digital-calendar/" icon="fa-solid fa-book-open" cta="Read the story" >}}Why we wanted it, the calls I made, and how Claude built it.{{< /tile >}}
 {{< tile title="Get the code" href="https://github.com/dwooods/mantel" icon="fa-brands fa-github" cta="Open on GitHub" >}}Open source under MIT. Read Build your own first: some things are hard-coded for our house.{{< /tile >}}

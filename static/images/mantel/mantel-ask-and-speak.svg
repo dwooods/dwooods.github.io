@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="trebuchet ms,verdana,arial,sans-serif" font-size="17" role="img" aria-label="Ask Mantel and Speak: what goes where">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#666"/></marker></defs>
+<rect width="1200" height="520" fill="#fff"/>
+<g fill="#fcfcfc" stroke="#707070"><rect x="20" y="20" width="270" height="480"/><rect x="420" y="20" width="330" height="480"/><rect x="900" y="20" width="280" height="480"/></g>
+<g text-anchor="middle" fill="#333" font-weight="bold"><text x="155" y="48">The family</text><text x="585" y="48">Mantel's Worker</text><text x="1040" y="48">Outside services</text></g>
+<g fill="#eee" stroke="#999"><rect x="45" y="80" width="220" height="90"/><rect x="45" y="330" width="220" height="90"/><rect x="445" y="80" width="280" height="120"/><rect x="445" y="330" width="280" height="90"/><rect x="925" y="80" width="230" height="120"/><rect x="925" y="330" width="230" height="90"/></g>
+<g text-anchor="middle" fill="#000"><text x="155" y="118">Ask Mantel</text><text x="155" y="143">typed on a phone</text><text x="155" y="368">Speak</text><text x="155" y="393">said in the kitchen</text>
+<text x="585" y="112">Looks up only what</text><text x="585" y="137">the question needs</text><text x="585" y="162">Checks the filled-in form</text><text x="585" y="368">Passes the sound on,</text><text x="585" y="393">keeps no copy</text>
+<text x="1040" y="118">Claude</text><text x="1040" y="143">answers, or picks</text><text x="1040" y="168">the form's words</text><text x="1040" y="368">Whisper at Cloudflare</text><text x="1040" y="393">turns sound into text</text></g>
+<g fill="none" stroke="#666" stroke-width="1.5" marker-end="url(#a)"><path d="M265 110H443"/><path d="M445 150H267"/><path d="M725 110H923"/><path d="M925 170H727"/><path d="M265 375H443"/><path d="M725 360H923"/><path d="M925 395H727"/><path d="M585 330V202"/></g>
+<g text-anchor="middle" fill="#333" font-size="14"><text x="355" y="102">question</text><text x="355" y="170">answer or form</text><text x="825" y="102">question, those events</text><text x="825" y="190">answer</text><text x="355" y="367">up to 15 seconds</text><text x="825" y="352">sound, first names</text><text x="825" y="413">text</text><text x="592" y="255" text-anchor="start">the text, first names</text><text x="592" y="274" text-anchor="start">and the date</text></g>
+<text x="585" y="456" text-anchor="middle" font-size="15" fill="#333">Nothing is saved until a person</text><text x="585" y="476" text-anchor="middle" font-size="15" fill="#333">taps Add, Save or Send.</text>
+</svg>
