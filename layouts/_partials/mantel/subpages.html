@@ -1,0 +1,12 @@
+{{- /* Row of links under the title, for a page that has deep-dive pages (navParent) and on those pages. Current one marked. */ -}}
+{{- $current := . -}}
+{{- $parentName := .Params.navParent | default .File.ContentBaseName -}}
+{{- $children := where (site.GetPage "/mantel").Pages.ByWeight "Params.navparent" $parentName -}}
+{{- if $children -}}
+    {{- $parent := site.GetPage (printf "/mantel/%s" $parentName) -}}
+<nav class="mantel-subnav" aria-label="{{ $parent.Title }} pages">
+    {{- range $p := slice $parent | append $children -}}
+        <a href="{{ $p.RelPermalink }}"{{ if eq $p.RelPermalink $current.RelPermalink }} class="current" aria-current="page"{{ end }}>{{ $p.Params.subnavTitle | default $p.Title }}</a>
+    {{- end -}}
+</nav>
+{{- end -}}

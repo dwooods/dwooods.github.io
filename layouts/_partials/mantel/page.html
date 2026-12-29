@@ -51,6 +51,7 @@
     {{- with $params.subtitle -}}
         <h2 class="single-subtitle">{{ . }}</h2>
     {{- end -}}
+    {{- if not .IsSection -}}{{- partial "mantel/subpages.html" . -}}{{- end -}}
 
     {{- if and (ne $toc.enable false) (strings.Contains .TableOfContents "<li>") -}}
         <div class="details toc" id="toc-static" data-kept="true">
