@@ -2,6 +2,7 @@
 title: "Under the hood"
 description: "How Mantel is built: the screen, the phone, the cloud Worker, the services behind them, and why."
 weight: 6
+subnavTitle: "The design"
 type: mantel
 draft: false
 date: 2026-12-12
