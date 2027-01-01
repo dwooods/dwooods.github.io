@@ -129,6 +129,8 @@ Build your own →|/mantel/setup/
 
 The phone is where you add things from anywhere. The kitchen screen is where everyone sees them.
 
+![The kitchen screen with the Dinner on Friday poll on today, beside a phone showing the same poll and votes](/images/mantel/together-poll.jpg "The same poll in the kitchen and on a phone.")
+
 | On a phone | In the kitchen | How soon |
 | --- | --- | --- |
 | Ask a poll, or vote in one | The poll note on today, with the bars moving | Under 5 minutes, sometimes within a minute |
@@ -201,7 +203,7 @@ In these pictures and the clip, demo mode stands in for Claude, so the wording o
 - In December, a tree always sits in the calendar's corner
 {{< /feature >}}
 
-{{< feature id="play-together" flip="true" label="Play together" title="Family games night, any night" img="/images/mantel/12-trivia-poster.jpg" alt="Family trivia on the screen: a question with four answers and the scores" how="See every game in action on [Play](/mantel/play/)." >}}
+{{< feature id="play-together" flip="true" label="Play together" title="Family games night, any night" img="/images/mantel/together-trivia.jpg" alt="A trivia question with four answers on the kitchen screen, beside a phone showing the same question" how="See every game in action on [Play](/mantel/play/)." >}}
 - Family polls, voted on a phone or the screen, by name
 - Daily word, one five-letter puzzle a day for each person
 - Family trivia, answered on everyone's phone
@@ -224,6 +226,10 @@ In these pictures and the clip, demo mode stands in for Claude, so the wording o
 - The same controls on the screen and the phone, where the page is called Lights and heat
 - The guest Wi-Fi code is on the House screen: point a phone's camera at it to join
 {{< /feature >}}
+
+### The doorbell {#doorbell}
+
+{{< status works >}} When someone presses the Ring doorbell, a picture of who's there pops up on the kitchen screen, with a chime. A game pauses and waits for you. It's optional, and it needs no Ring subscription. [How it works](/mantel/how-the-features-work/#the-doorbell).
 
 {{< feature id="house-guide" label="House guide" title="Leaving the house to a sitter" img="/images/mantel/still-house-guide.jpg" alt="House instructions and contacts on the screen: contacts and instructions on the left, the guest Wi-Fi code and today's to-do list on the right" status="works" status2="a sitter's phone joining with the code, and a change in the Google Doc reaching Mantel" how="The family writes it once on a phone. The Pi or PC keeps a copy, so it opens with the internet down. It can also stay in step with one Google Doc, to edit on a computer or share with a sitter." >}}
 - One page with contacts, instructions, a weekly to-do list and the guest Wi-Fi code
