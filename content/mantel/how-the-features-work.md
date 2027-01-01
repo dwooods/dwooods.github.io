@@ -136,7 +136,7 @@ The Skylight password never touches Mantel. The pasted address goes in a POST bo
 - **On the calendar:** the nearest one is a chip beside today's date. A tap opens it big, with a path of stepping stones from the day it was added. In December, Christmas gets an advent row of 24 doors instead. On the last day it counts hours and minutes.
 - **On the screensaver:** countdowns take a turn on the corner card ("Counting down").
 - **The day itself:** from 6 AM, a silent full-screen celebration for 10 seconds: snow for Christmas, confetti or fireworks for others. Then the countdown screen opens and stays until someone taps Close, and the slideshow waits for it. Countdowns with the Plain look skip both. Today's tile takes the countdown's colour.
-- **Birthdays:** each one becomes a countdown by itself on the 1st of its month. No birth year is kept. {{< status unproven "not yet seen on a real birthday" >}}
+- **Birthdays:** each one becomes a countdown by itself on the 1st of its month. No birth year is kept. {{< status works "since 1 Jan" >}}
 
 **Limits:** up to 12 at a time, and each one disappears the day after.
 

@@ -69,7 +69,7 @@ Build your own →|/mantel/setup/
 
 <div class="mantel-phones"><figure><img src="/images/mantel/phone-meal-likes.jpg" alt="A meal on the phone: Like 3, Dislike 1, who liked it, and Add Photo" loading="lazy"></figure><figure><img src="/images/mantel/phone-birthdays.jpg" alt="The Birthdays list on the phone: each person's birthday and the day its countdown starts" loading="lazy"></figure></div>
 
-{{< feature id="countdowns" label="Countdowns" title="Counting down to the big day" clip="15a-countdown-chip-and-sheet" status="works" status2="birthdays counting down by themselves; not yet seen on a real birthday" flip="true" how="Mantel keeps counting even if the internet drops. The details are on [How the features work](/mantel/how-the-features-work/#countdowns)." >}}
+{{< feature id="countdowns" label="Countdowns" title="Counting down to the big day" clip="15a-countdown-chip-and-sheet" status="works" flip="true" how="Mantel keeps counting even if the internet drops. The details are on [How the features work](/mantel/how-the-features-work/#countdowns)." >}}
 - Anyone can add one from their phone, in days or in sleeps
 - The nearest one sits beside today's date; tap it to see how far there is to go
 - Birthdays count down by themselves during their month. Enter the day once, for people on the calendar or anyone else; no year is asked for

@@ -187,7 +187,7 @@ The newest eight.
 - {{< status live >}} A [side menu](/mantel/features/#the-phone-app) grouped into Family and House when the phone app is open on a wide screen. Since 28 Dec.
 - {{< status live >}} [House guide](/mantel/features/#house-guide): contacts, instructions, a to-do list and the guest Wi-Fi code, for a sitter.
 - {{< status live >}} [Likes and dish photos](/mantel/features/#meals) on meals, and editing a meal's instructions in the kitchen.
-- {{< status built >}} [Birthday countdowns](/mantel/features/#countdowns) that start by themselves. Not yet seen on a real birthday.
+- {{< status live >}} [Birthday countdowns](/mantel/features/#countdowns) that start by themselves. Since 1 Jan.
 - {{< status built >}} [Setup without Skylight](/mantel/setup/#without-skylight), on Google Calendar, and a [switch for a Skylight outage](/mantel/when-something-breaks/#a-long-skylight-outage).
 
 {{< back >}}
