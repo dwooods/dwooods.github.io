@@ -175,7 +175,7 @@ In these pictures and the clip, demo mode stands in for Claude, so the wording o
 - The screen sleeps at night and wakes on touch
 {{< /feature >}}
 
-{{< clip src="19-phone-add-photos" shape="phone" caption="Adding six photos from a phone. The wait for Mantel to fetch them is cut." >}}
+{{< clip src="25-photo-to-slideshow" shape="solo" caption="A photo added on a phone reaches the kitchen and plays full screen. The wait is cut." >}}
 
 {{< feature id="today-in-history" label="Today in history" title="Learning something while the kettle boils" img="/images/mantel/still-history-card.jpg" alt="The screensaver with an \"On this day in 1925\" card at the top right, a poll note and a text note at the top left" status="works" how="Mantel's cloud worker reads Wikipedia's On This Day feed and keeps each date for 7 days. If Wikipedia can't be reached, the screen shows a list that was checked line by line before it shipped." >}}
 - An "On this day in ..." card at the top right of the screensaver, changing every 10 minutes
