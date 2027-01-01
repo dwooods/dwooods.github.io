@@ -15,8 +15,8 @@
     {{- partial "mantel/bar.html" . -}}
 
     {{- if or .IsSection .Params.hero -}}
-        <section class="mantel-hero{{ with .Params.heroClip }} mantel-hero-split{{ end }}">
-            {{- if .Params.heroClip }}<div class="mantel-hero-copy">{{ end -}}
+        <section class="mantel-hero{{ if or .Params.heroImage .Params.heroClip }} mantel-hero-split{{ end }}">
+            {{- if or .Params.heroImage .Params.heroClip }}<div class="mantel-hero-copy">{{ end -}}
             {{- with .Params.kicker -}}<p class="mantel-kicker">{{ . }}</p>{{- end -}}
             <h1 class="mantel-hero-title">{{ .Params.heroTitle | default .Title | safeHTML }}</h1>
             {{- with .Params.tagline -}}<p class="mantel-hero-tagline">{{ . | markdownify }}</p>{{- end -}}
@@ -32,7 +32,13 @@
                 {{- range . -}}<li><a href="{{ .href }}"><i class="{{ .icon }}" aria-hidden="true"></i>{{ .label }}</a></li>{{- end -}}
             </ul>
             {{- end -}}
-            {{- with .Params.heroClip -}}
+            {{- with .Params.heroImage -}}
+            </div>
+            <div class="mantel-hero-media">
+                <img class="mantel-hero-photo" src="{{ .src }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" fetchpriority="high">
+                <p class="mantel-hero-caption">{{ .caption }}</p>
+            </div>
+            {{- else with .Params.heroClip -}}
             </div>
             <div class="mantel-hero-media">
                 <div class="mantel-hero-screen">

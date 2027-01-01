@@ -290,6 +290,20 @@ a.mantel-tile:hover { border-color: currentColor; }
 
 a.mantel-tile.mantel-tile-pic:hover .mantel-tile-img { opacity: .92; }
 
+// The phone and the kitchen screen in one picture: two side by side, stacked on a phone.
+.mantel-together {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2.5rem;
+
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; @include border-radius(12px); }
+  figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.45; text-align: center; opacity: .8; }
+
+  @media only screen and (max-width: 680px) { grid-template-columns: 1fr; }
+}
+
 // Six phone screenshots: one row on a wide screen, then three across, then two on a phone.
 .mantel-phones {
   display: grid;
@@ -1000,6 +1014,15 @@ a.lightgallery[href$="mantel-shipping-a-change.svg"] img { width: 100%; max-widt
     @include border-radius(8px);
     background: #000;
   }
+}
+
+// A real photo in the hero, in place of the framed clip.
+.mantel-hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  @include border-radius(14px);
+  box-shadow: 0 30px 60px -20px rgba(22, 24, 29, .45);
 }
 
 .mantel-hero-caption {
