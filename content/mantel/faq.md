@@ -70,6 +70,8 @@ With Skylight, events and calendar sync are on its free plan, and meals are a Sk
 
 {{< q "Who can change the calendar?" >}}Anyone at the screen (no PIN, by design) and anyone on the family's sign-in list on their phone. Every change shows a preview first.{{< /q >}}
 
+{{< q "What can a teenager do from their phone?" >}}The same as an adult. Mantel has no separate accounts for teenagers, so anyone signed in can vote, write notes, play trivia, add photos, change events and meals, and use the lights and the heat. Ask Mantel is the exception: you pick who has it, and we started with the adults.{{< /q >}}
+
 {{< q "Where do my photos go?" >}}They stay on things you own: the Pi, your NAS if you have one, and a private bucket in your own Cloudflare account if you set one up. A photo added in the phone app goes through that bucket. The small copy stays there with its location removed. The full-size photo keeps its date and location, because it's your original, and it's deleted from the bucket once your NAS has it. Photos you add through Synology Photos never go to Cloudflare.{{< /q >}}
 
 {{< q "What does the AI see?" >}}Only what a question needs. Ask Mantel sends Claude your question, first names, and the events, meals, countdowns or birthdays it looks up. It never sends photos, the house guide, saved notes, polls or sign-ins. Speak sends up to 15 seconds of sound and first names to Cloudflare, and the words, names and date to Claude. Mantel keeps none of it. Both are off until you add a key. [The full list](/mantel/how-the-features-work/#ask-mantel-and-speak).{{< /q >}}

@@ -27,11 +27,11 @@ Build your own →|/mantel/setup/
 {{< head id="why-mantel" eyebrow="Why Mantel" title="Built for families like ours. Better for it." >}}
 
 {{< tiles values >}}
-{{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel itself adds no monthly fee. With Skylight, meals need Skylight Plus. Without it, Mantel uses Google Calendar; that path is built, but no real home has run it yet. Texting needs your own domain, about $10 a year. Ask Mantel is optional and paid by use, under a cent a question in our test.{{< /tile >}}
-{{< tile title="Your photos, your storage" icon="fa-solid fa-house-lock" >}}On the Pi, your NAS and your own Cloudflare storage. Never through Google, and never uploaded to Skylight.{{< /tile >}}
-{{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the thermostats and your shows share one screen.{{< /tile >}}
-{{< tile title="No app to install" icon="fa-solid fa-mobile-screen" >}}Every phone gets the family website. Add it to the Home Screen and it opens like an app. Sign in with a PIN sent by email, then save a passkey.{{< /tile >}}
-{{< tile title="Open source" icon="fa-solid fa-code" >}}MIT licensed. Turn off what you don't use, change what you want.{{< /tile >}}
+{{< tile title="No new subscription" icon="fa-solid fa-wallet" >}}Mantel adds no monthly fee. [What it costs to run](/mantel/faq/#what-does-it-cost-to-run).{{< /tile >}}
+{{< tile title="Your photos, your storage" icon="fa-solid fa-house-lock" >}}Kept on things you own. [Where they go](/mantel/faq/#where-do-my-photos-go).{{< /tile >}}
+{{< tile title="One screen for everything" icon="fa-solid fa-tv" >}}The week, dinner, the heat and your shows.{{< /tile >}}
+{{< tile title="No app store needed" icon="fa-solid fa-mobile-screen" >}}Add the family app to any phone's [Home Screen](#the-phone-app).{{< /tile >}}
+{{< tile title="Open source" icon="fa-solid fa-code" >}}Turn off what you don't use, change what you want.{{< /tile >}}
 {{< /tiles >}}
 
 {{< head id="plan-the-week" eyebrow="Plan the week" title="Herding the family's week" >}}
@@ -105,10 +105,10 @@ Build your own →|/mantel/setup/
 - Tap the x to dismiss it
 {{< /feature >}}
 
-{{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" how="A family website behind Cloudflare Access. Add it to the Home Screen and it opens full screen, like an app." >}}
+{{< feature id="the-phone-app" label="Mantel on your phone" title="Taking Mantel with you" clip="3a-phone-add-event" shape="phone" status="works" how="A family website behind Cloudflare Access. Add it to the Home Screen and it opens full screen, like an app. Sign in with a PIN sent by email, then save a passkey." >}}
 - Home shows today, tonight's dinner and what's coming up
 - Five tabs: Home, Calendar, Meals, Photos and Family
-- Ask Mantel sits at the top of Home, for the people you pick
+- Everyone signed in gets the same app, teenagers included. Ask Mantel is the exception: you pick who has it, and it sits at the top of Home
 - On a computer or tablet the tabs become a side menu, grouped into Family and House
 - Calendar as a list, a week or a month, for everyone or one person
 - Add an event or a meal, with the same preview as the screen
@@ -157,7 +157,7 @@ Polls, notes, likes and the house guide are what we see at home. The rest come f
 - It fills in the form under the answer. You check it, and your own tap saves it
 - Or something to move or remove: "Move the dentist to 4", "Remove tonight's dinner". Removing shows the one it found with a Delete button, and nothing goes until you tap it
 - One thing at a time, and there is no undo. The day or place of a repeating event is still changed in the Skylight app
-- Off until you add a Claude key and pick who can use it. We started with the adults
+- Off until you add a Claude key and pick who can use it. We started with the adults; everyone else still has the rest of the app
 {{< /feature >}}
 
 <div class="mantel-phones"><figure><img src="/images/mantel/phone-ask-answer.jpg" alt="Ask Mantel on the phone: a question about this week's dinners, the answer, and the meals it came from" loading="lazy"></figure><figure><img src="/images/mantel/phone-ask-event.jpg" alt="Ask Mantel on the phone: a new event filled in, waiting for a person to check it" loading="lazy"></figure></div>

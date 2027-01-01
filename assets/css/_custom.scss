@@ -1037,6 +1037,14 @@ a.lightgallery[href$="mantel-shipping-a-change.svg"] img { width: 100%; max-widt
 
 @media only screen and (max-width: 680px) {
   .mantel-hero.mantel-hero-split .mantel-hero-title { font-size: 2.5rem; }
+  // The picture comes before the buttons, so it's on the first screen.
+  .mantel-hero.mantel-hero-split { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 1rem; }
+  .mantel-hero-split .mantel-hero-copy { display: contents; }
+  .mantel-hero-split .mantel-hero-tagline { margin-bottom: 1.1rem; }
+  .mantel-hero-split .mantel-hero-media { order: 1; margin-bottom: 1.4rem; }
+  .mantel-hero-split .mantel-hero-ctas { order: 2; }
+  .mantel-hero-split .mantel-hero-note { order: 3; }
+  .mantel-hero-split .mantel-hero-chips { order: 4; }
 }
 
 // Narrow sequence: keep it near its natural size instead of stretching it.

@@ -26,18 +26,14 @@ outputs: ["HTML"]
 images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 ---
 
-{{< head id="see-it-working" eyebrow="In action" title="More than a calendar" sub="It shows the week. It's also where the family decides, plays and leaves each other notes." >}}
+{{< head id="a-day-in-the-kitchen" eyebrow="For example" title="A day in the kitchen" sub="With our made-up family: Avery, Blake, Casey and Drew." >}}
 
-{{< clips >}}
-{{< clip src="25-photo-to-slideshow" caption="Add a photo on your phone and it joins the kitchen slideshow. The wait, a minute or two, is cut." >}}
-{{< clip src="5-text-note-drops" caption="Text Mantel, and it lands on today as a sticky note." >}}
+{{< clips layout="together" >}}
+{{< clip src="23-poll-from-phones" caption="After school: votes come in from two phones, and tacos win." >}}
+{{< clip src="24-trivia-from-phones" caption="After dinner: the question is on the kitchen screen, and everyone answers on a phone." >}}
 {{< /clips >}}
 
 <p class="mantel-credits">Every clip and picture of the screen and the app is from Mantel's demo mode, with a made-up family.</p>
-
-<div class="mantel-badges"><span>No new subscription</span><span>Your photos, your storage</span><span>No app to install</span><span>Open source</span></div>
-
-{{< head id="a-day-in-the-kitchen" eyebrow="For example" title="A day in the kitchen" sub="With our made-up family: Avery, Blake, Casey and Drew." >}}
 
 {{< tiles steps >}}
 {{< tile title="Before school" >}}Casey taps their name and sees only their day: soccer at 4:30. The trip to the lake is 20 sleeps away.{{< /tile >}}
@@ -48,11 +44,6 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< tile title="When it goes quiet" >}}The family photos take over, with the ones Drew added from the game this afternoon.{{< /tile >}}
 {{< /tiles >}}
 
-{{< clips layout="together" >}}
-{{< clip src="23-poll-from-phones" caption="After school: votes come in from two phones, and tacos win." >}}
-{{< clip src="24-trivia-from-phones" caption="After dinner: the question is on the kitchen screen, and everyone answers on a phone." >}}
-{{< /clips >}}
-
 {{< feature id="the-family-app" label="The family app" title="Joining in from anywhere" img="/images/mantel/phone-home.jpg" shape="phone" alt="The phone Home page: the next event, tonight's dinner, notes and what's coming up" howLabel="Getting it." how="Nothing to download. Someone at home adds your email, you sign in with a PIN sent to it, and you add the page to your Home Screen. [More about the app](/mantel/features/#the-phone-app)." >}}
 - **Check your own day** without walking to the kitchen
 - **Vote on dinner**, then like or dislike what you got
@@ -60,6 +51,15 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 - **Leave a note, add photos or start a countdown** from wherever you are
 - **For a teenager**, that means a say in Friday's dinner and a reminder 30 minutes before practice
 {{< /feature >}}
+
+{{< head id="see-it-working" eyebrow="In action" title="More than a calendar" sub="It shows the week. It's also where the family decides, plays and leaves each other notes." >}}
+
+{{< clips >}}
+{{< clip src="25-photo-to-slideshow" caption="Add a photo on your phone and it joins the kitchen slideshow. The wait, a minute or two, is cut." >}}
+{{< clip src="5-text-note-drops" caption="Text Mantel, and it lands on today as a sticky note." >}}
+{{< /clips >}}
+
+<div class="mantel-badges"><span>No new subscription</span><span>Your photos, your storage</span><span>No app store needed</span><span>Open source</span></div>
 
 {{< head id="what-it-does" eyebrow="Together" title="What the family does with it" sub="Tap any tile for the details." >}}
 
