@@ -9,7 +9,7 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 toc: false
 ---
 
-What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [The big picture](/mantel/under-the-hood/#the-big-picture) on Under the hood. Built for one family, on a Raspberry Pi 5, and tried on an old touchscreen PC. Nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
+What it takes to build one, in the order you'd do it. This page is the map; every command is in the [full setup guide](https://github.com/dwooods/mantel/blob/main/docs/setup.md). Steps 1 to 8 get you a working calendar. Everything optional waits in Step 9. Want the why behind each piece? See [The big picture](/mantel/under-the-hood/#the-big-picture) on Under the hood. Built for one family, on a Raspberry Pi 5, with an old touchscreen PC as a second one for testing. Nobody else has followed it end to end. How that build went is in [the blog post](/posts/mantel-digital-calendar/).
 
 {{< admonition type="warning" title="Skylight is unofficial" open=true >}}
 With Skylight, Mantel reads and writes through a reverse-engineered private API. It can break whenever Skylight changes, and using it may break Skylight's terms. You can also [build it without Skylight](#without-skylight).
@@ -66,19 +66,19 @@ There are two ways to run the screen. Pick one:
 | | Raspberry Pi 5 and a touchscreen | A touchscreen PC you already have |
 | --- | --- | --- |
 | Good for | A small, quiet build you put together | Reusing an old all-in-one; nothing to buy or wire |
-| Runs | Raspberry Pi OS | Debian 13 Linux, beside Windows on the same disk. Mantel does not run in Windows |
+| Runs | Raspberry Pi OS | Debian 13 Linux, alone or beside Windows. Mantel does not run in Windows |
 | Microphone, for [Speak](#speak) | None on ours | Usually built in |
-| How long ours has run | Since November, and in the kitchen since December | Tried on 28 Dec; paused until a new drive arrives |
+| How long ours has run | Since November, and in the kitchen since December | First run on 28 Dec, then set up again on a new SSD on 1 Jan. It's our test system |
 
 ### A touchscreen PC {#touchscreen-pc}
 
-{{< status parts "one PC, on 28 Dec" >}} Ours is paused until a new drive arrives. It's a 2015 Lenovo all-in-one (IdeaCentre AIO 700-22ISH) with a two-core Pentium, 8 GB of memory, a built-in touchscreen and a spinning hard drive. It ran the same code and the same deploy command as the Pi. Mantel and the browser used about 1.1 GB of memory.
+{{< status parts "one PC" >}} Ours is a second system for testing; the Raspberry Pi stays the main one, in the kitchen. It's a 2015 Lenovo all-in-one (IdeaCentre AIO 700-22ISH) with a two-core Pentium, 8 GB of memory, a built-in touchscreen and a new SSD with Debian alone. Before that, it ran beside Windows on the old spinning drive. It runs the same code and the same deploy command as the Pi. Mantel and the browser used about 1.1 GB of memory.
 
-- **Worked on ours:** it starts to the calendar by itself; Sleep turns the backlight fully off and a touch wakes it; photos, timers and sound from the built-in speakers; YouTube, Plex and Spotify; Speak.
-- **Not checked yet:** a power cut, starting Windows from the menu, a USB stick, Prime Video, YouTube TV, adding a photo by QR code, a full night of sleep hours, and the doorbell.
-- **Before you start:** the install shrinks the Windows partition, so back up first. Other PCs may need different drivers. Ours is the only one tried.
+- **Worked on ours:** it starts to the calendar by itself; Sleep turns the backlight fully off and a touch wakes it; photos, timers and sound from the built-in speakers; YouTube, Plex, Spotify, Prime Video and YouTube TV; Speak.
+- **Not checked yet:** a power cut, a full night of sleep hours, starting Windows from the menu, and adding a photo by QR code. The doorbell and USB sticks stay on our Pi, so they aren't checked on the PC either.
+- **Before you start:** back up first. Debian alone erases the whole disk; Debian beside Windows shrinks the Windows partition. Other PCs may need different drivers. Ours is the only one tried.
 
-Follow [Debian beside Windows](https://github.com/dwooods/mantel/blob/main/docs/linux-pc.md) in place of the Pi's own setup, then skip to [Accounts](#accounts): the parts below, the stand and the wiring are for the Pi.
+Follow [the PC guide](https://github.com/dwooods/mantel/blob/main/docs/linux-pc.md) in place of the Pi's own setup, then skip to [Accounts](#accounts): the parts below, the stand and the wiring are for the Pi.
 
 ### Raspberry Pi 5 {#raspberry-pi}
 
@@ -212,7 +212,7 @@ Do this before the Pi or PC. Its first deploy ends with a check that reads your 
 
 {{< head id="deploy" eyebrow="Step 8" title="The Pi or PC" >}}
 
-On a PC, follow [Debian beside Windows](https://github.com/dwooods/mantel/blob/main/docs/linux-pc.md) instead of step 1, and ship it with `MANTEL_PI_HOST=wallpc npm run deploy:pi`, where `wallpc` is the name you gave the PC.
+On a PC, follow [the PC guide, with or without Windows](https://github.com/dwooods/mantel/blob/main/docs/linux-pc.md) instead of step 1, and ship it with `MANTEL_PI_HOST=wallpc npm run deploy:pi`, where `wallpc` is the name you gave the PC.
 
 1. **Set up the Pi:** flash Raspberry Pi OS (64-bit) with desktop, the Debian 13 release with the labwc desktop; turn on desktop autologin; install Node.js 24 LTS from NodeSource (the Pi's version, separate from the one on your computer); then the services, the kiosk and the Access token. [Guide, step 7](https://github.com/dwooods/mantel/blob/main/docs/setup.md#7-the-pi).
 2. **Ship it:** `npm run deploy:pi` from your computer builds, copies, restarts and runs a smoke check.

@@ -135,8 +135,8 @@ The Skylight password never touches Mantel. The pasted address goes in a POST bo
 - **Adding one:** a name, a day up to two years ahead, one of 32 icons, and Days or Sleeps, with an optional time of day. Up to three milestones ("Book the cabin") show as "Next stop" on the way.
 - **On the calendar:** the nearest one is a chip beside today's date. A tap opens it big, with a path of stepping stones from the day it was added. In December, Christmas gets an advent row of 24 doors instead. On the last day it counts hours and minutes.
 - **On the screensaver:** countdowns take a turn on the corner card ("Counting down").
-- **The day itself:** a full-screen celebration on the first wake of the morning, silent and gone in 10 seconds: snow for Christmas, confetti or fireworks for others. Today's tile takes the countdown's colour.
-- **Birthdays:** each one becomes a countdown by itself on the 1st of its month. No birth year is kept. {{< status unproven "the first starts on 1 January" >}}
+- **The day itself:** from 6 AM, a silent full-screen celebration for 10 seconds: snow for Christmas, confetti or fireworks for others. Then the countdown screen opens and stays until someone taps Close, and the slideshow waits for it. Countdowns with the Plain look skip both. Today's tile takes the countdown's colour.
+- **Birthdays:** each one becomes a countdown by itself on the 1st of its month. No birth year is kept. {{< status works "since 1 Jan" >}}
 
 **Limits:** up to 12 at a time, and each one disappears the day after.
 
@@ -211,6 +211,12 @@ The Skylight password never touches Mantel. The pasted address goes in a POST bo
 **Why the odd route:** Mantel uses the open-source [ring-client-api](https://github.com/dgreif/ring) library (pinned to 14.3.0) for the Ring sign-in and live view. For alerts, though, the library registers as if it were an Android phone, and Ring stopped sending to that. We tested it on 6 and 7 Dec, even with its push receiver fixed. A real browser signed in to ring.com still gets them, and it's the only route we found that delivers in real time. Polling Ring for rings was rejected.
 
 **The picture:** a battery doorbell without a Ring plan has no snapshot of the ring itself. So on each ring, the doorbell service opens live view through the library, and ffmpeg turns the first whole frame into a JPEG. A picture is shown only if it was taken at or after the ring, so an old frame never passes for the person at the door. It's kept in memory for 10 minutes and never saved to disk.
+
+**What the popup does:** it says "Someone's at the door", with the doorbell's name, the time and the one picture, and a chime plays. Close puts it away, or it goes by itself after 2 minutes. There is no live video and no talking to the visitor. We see the popup in daily use; the cases below are how it's built, and we haven't checked each one.
+
+- **During the slideshow:** the photos stop, and the calendar comes up with the popup on top.
+- **During a game:** the popup covers it. Lightkeeper and Duck Dash pause. Trivia doesn't, so its clock keeps running on the phones.
+- **With the screen asleep:** the screen wakes, and the chime follows about two seconds later. At night it goes dark again afterwards.
 
 **If it breaks:** [smart home and doorbell](/mantel/when-something-breaks/#smart-home-and-doorbell).
 

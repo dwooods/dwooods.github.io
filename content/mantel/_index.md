@@ -29,8 +29,8 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< head id="see-it-working" eyebrow="In action" title="More than a calendar" sub="It shows the week. It's also where the family decides, plays and leaves each other notes." >}}
 
 {{< clips >}}
-{{< clip src="2-slideshow" caption="Photos take over when the calendar's quiet." >}}
-{{< clip src="3a-phone-add-event" caption="Anyone can add to the week from their phone." >}}
+{{< clip src="25-photo-to-slideshow" caption="Add a photo on your phone and it joins the kitchen slideshow. The wait, a minute or two, is cut." >}}
+{{< clip src="5-text-note-drops" caption="Text Mantel, and it lands on today as a sticky note." >}}
 {{< /clips >}}
 
 <p class="mantel-credits">Every clip and picture of the screen and the app is from Mantel's demo mode, with a made-up family.</p>
@@ -48,7 +48,10 @@ images: ["/images/mantel/1-week-with-dinner-poster.jpg"]
 {{< tile title="When it goes quiet" >}}The family photos take over, with the ones Drew added from the game this afternoon.{{< /tile >}}
 {{< /tiles >}}
 
-<div class="mantel-together"><figure><img src="/images/mantel/together-poll.jpg" width="1600" height="900" alt="The kitchen screen with the Dinner on Friday poll on today, beside a phone showing the same poll and votes" loading="lazy"><figcaption>After school: three votes in, and Drew is about to vote from a phone.</figcaption></figure><figure><img src="/images/mantel/together-trivia.jpg" width="1600" height="900" alt="A trivia question with four answers on the kitchen screen, beside a phone showing the same question" loading="lazy"><figcaption>After dinner: the question is on the kitchen screen, and everyone answers on a phone.</figcaption></figure></div>
+{{< clips layout="together" >}}
+{{< clip src="23-poll-from-phones" caption="After school: votes come in from two phones, and tacos win." >}}
+{{< clip src="24-trivia-from-phones" caption="After dinner: the question is on the kitchen screen, and everyone answers on a phone." >}}
+{{< /clips >}}
 
 {{< feature id="the-family-app" label="The family app" title="Joining in from anywhere" img="/images/mantel/phone-home.jpg" shape="phone" alt="The phone Home page: the next event, tonight's dinner, notes and what's coming up" howLabel="Getting it." how="Nothing to download. Someone at home adds your email, you sign in with a PIN sent to it, and you add the page to your Home Screen. [More about the app](/mantel/features/#the-phone-app)." >}}
 - **Check your own day** without walking to the kitchen

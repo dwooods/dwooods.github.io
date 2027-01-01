@@ -22,14 +22,14 @@ Duck Dash|#duck-dash
 Chess|#chess
 {{< /chips >}}
 
-{{< feature id="family-trivia" label="Family trivia" title="Racing to answer first" clip="12-trivia" caption="From demo mode; the QR code is a placeholder." who="The whole family at once, on your phones" howLabel="How to play." how="Start a game on the screen, scan the code with a phone that's signed in to the family app and get ready to race." >}}
+{{< feature id="family-trivia" label="Family trivia" title="Racing to answer first" clip="24-trivia-from-phones" caption="From demo mode; the QR code is a placeholder and the waits are cut." who="The whole family at once, on your phones" howLabel="How to play." how="Start a game on the screen, scan the code with a phone that's signed in to the family app and get ready to race." >}}
 - Everyone plays at once, each on their own phone
 - The faster you get it right, the more you score
 - Pick a favourite, like animals, movies or science, or mix them all
 - Play a quick 10 questions or go for 20, with politics and adult topics left out
 {{< /feature >}}
 
-{{< feature id="family-polls" label="Family polls" title="Settling Friday's dinner" clip="10-poll-vote" who="Ask by phone, vote on the phone or the screen" flip="true" howLabel="How to play." how="Ask on your phone, then vote there or on the screen. One vote each, on the honour system." >}}
+{{< feature id="family-polls" label="Family polls" title="Settling Friday's dinner" clip="23-poll-from-phones" caption="From demo mode, with the waits cut." who="Ask by phone, vote on the phone or the screen" flip="true" howLabel="How to play." how="Ask on your phone, then vote there or on the screen. One vote each, on the honour system." >}}
 - Tacos or pizza? Ask the whole family from your phone
 - Everyone votes from their own phone or taps their pick on the kitchen screen
 - Changed your mind? Vote again before the poll closes

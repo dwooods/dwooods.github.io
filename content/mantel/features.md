@@ -50,7 +50,7 @@ Build your own →|/mantel/setup/
 - It stops by itself when you do, and the form is filled in with what it heard at the top
 - Fix anything, then Preview and Add it, the same as always
 - New events only: it doesn't answer questions or change what's there
-- It needs a screen with a microphone. We tried it on our touchscreen PC, which is paused until its new drive arrives. The Raspberry Pi in our kitchen has none, so the button doesn't show there
+- It needs a screen with a microphone. We use it on our second Mantel, a touchscreen PC. The Raspberry Pi in our kitchen has none, so the button doesn't show there
 - Anyone in the kitchen can use it. The people who have Ask Mantel can turn it off from their phones
 {{< /feature >}}
 
@@ -69,16 +69,16 @@ Build your own →|/mantel/setup/
 
 <div class="mantel-phones"><figure><img src="/images/mantel/phone-meal-likes.jpg" alt="A meal on the phone: Like 3, Dislike 1, who liked it, and Add Photo" loading="lazy"></figure><figure><img src="/images/mantel/phone-birthdays.jpg" alt="The Birthdays list on the phone: each person's birthday and the day its countdown starts" loading="lazy"></figure></div>
 
-{{< feature id="countdowns" label="Countdowns" title="Counting the sleeps to Christmas" clip="15a-countdown-chip-and-sheet" status="works" status2="birthdays counting down by themselves; our first starts on 1 January" flip="true" how="Mantel keeps counting even if the internet drops. The details are on [How the features work](/mantel/how-the-features-work/#countdowns)." >}}
+{{< feature id="countdowns" label="Countdowns" title="Counting down to the big day" clip="15a-countdown-chip-and-sheet" status="works" flip="true" how="Mantel keeps counting even if the internet drops. The details are on [How the features work](/mantel/how-the-features-work/#countdowns)." >}}
 - Anyone can add one from their phone, in days or in sleeps
 - The nearest one sits beside today's date; tap it to see how far there is to go
-- Birthdays count down by themselves from the 1st of their month. Enter the day once, for people on the calendar or anyone else; no year is asked for
+- Birthdays count down by themselves during their month. Enter the day once, for people on the calendar or anyone else; no year is asked for
 - In December, Christmas gets an advent row with 24 doors
-- On the big day, the screen celebrates with snow, confetti or fireworks
+- On the big day, the screen celebrates with snow, confetti or fireworks, then shows the countdown until someone taps Close
 {{< /feature >}}
 
 {{< clips layout="pair" >}}
-{{< clip src="15c-countdown-the-day" caption="The day itself, on the first wake of the morning." >}}
+{{< clip src="15c-countdown-the-day" caption="The day itself: a celebration, then the countdown stays up until someone taps Close." >}}
 {{< clip src="16-phone-add-countdown" shape="phone" caption="Adding a countdown from a phone, then a milestone." >}}
 {{< /clips >}}
 
@@ -175,7 +175,7 @@ In these pictures and the clip, demo mode stands in for Claude, so the wording o
 - The screen sleeps at night and wakes on touch
 {{< /feature >}}
 
-{{< clip src="19-phone-add-photos" shape="phone" caption="Adding six photos from a phone. The wait for Mantel to fetch them is cut." >}}
+{{< clip src="25-photo-to-slideshow" shape="solo" caption="A photo added on a phone reaches the kitchen and plays full screen. The wait is cut." >}}
 
 {{< feature id="today-in-history" label="Today in history" title="Learning something while the kettle boils" img="/images/mantel/still-history-card.jpg" alt="The screensaver with an \"On this day in 1925\" card at the top right, a poll note and a text note at the top left" status="works" how="Mantel's cloud worker reads Wikipedia's On This Day feed and keeps each date for 7 days. If Wikipedia can't be reached, the screen shows a list that was checked line by line before it shipped." >}}
 - An "On this day in ..." card at the top right of the screensaver, changing every 10 minutes
@@ -227,9 +227,12 @@ In these pictures and the clip, demo mode stands in for Claude, so the wording o
 - The guest Wi-Fi code is on the House screen: point a phone's camera at it to join
 {{< /feature >}}
 
-### The doorbell {#doorbell}
-
-{{< status works >}} When someone presses the Ring doorbell, a picture of who's there pops up on the kitchen screen, with a chime. A game pauses and waits for you. It's optional, and it needs no Ring subscription. [How it works](/mantel/how-the-features-work/#the-doorbell).
+{{< feature id="doorbell" label="Doorbell" title="Seeing who's at the door" img="/images/mantel/still-doorbell.jpg" alt="A popup on the kitchen screen: Someone's at the door, with the time and a drawing of a delivery person on a porch" status="works" how="It needs a Ring doorbell, and no Ring subscription. It's optional. The picture here is a drawing that stands in for the camera. [How the doorbell works](/mantel/how-the-features-work/#the-doorbell)." >}}
+- A chime, and a popup with the time and a picture of who's there
+- It opens over whatever is on the screen, and Lightkeeper and Duck Dash pause for it
+- It closes with a tap, or by itself after 2 minutes
+- One still picture: no live video, and no talking to the visitor
+{{< /feature >}}
 
 {{< feature id="house-guide" label="House guide" title="Leaving the house to a sitter" img="/images/mantel/still-house-guide.jpg" alt="House instructions and contacts on the screen: contacts and instructions on the left, the guest Wi-Fi code and today's to-do list on the right" status="works" status2="a sitter's phone joining with the code, and a change in the Google Doc reaching Mantel" how="The family writes it once on a phone. The Pi or PC keeps a copy, so it opens with the internet down. It can also stay in step with one Google Doc, to edit on a computer or share with a sitter." >}}
 - One page with contacts, instructions, a weekly to-do list and the guest Wi-Fi code
