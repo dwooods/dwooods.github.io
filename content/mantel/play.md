@@ -22,7 +22,7 @@ Duck Dash|#duck-dash
 Chess|#chess
 {{< /chips >}}
 
-{{< feature id="family-trivia" label="Family trivia" title="Racing to answer first" clip="12-trivia" caption="From demo mode; the QR code is a placeholder." who="The whole family at once, on your phones" howLabel="How to play." how="Start a game on the screen, scan the code with a phone that's signed in to the family app and get ready to race." >}}
+{{< feature id="family-trivia" label="Family trivia" title="Racing to answer first" clip="24-trivia-from-phones" caption="From demo mode; the QR code is a placeholder and the waits are cut." who="The whole family at once, on your phones" howLabel="How to play." how="Start a game on the screen, scan the code with a phone that's signed in to the family app and get ready to race." >}}
 - Everyone plays at once, each on their own phone
 - The faster you get it right, the more you score
 - Pick a favourite, like animals, movies or science, or mix them all
